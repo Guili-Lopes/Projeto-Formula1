@@ -10,16 +10,15 @@ Na raiz do repositório, siga a [preparação do ambiente](../README.md). Os tem
 | --- | --- | --- |
 | `python -m src.etapa0.executar` | Roda a etapa inteira | menos de 1 min |
 | `python -m src.etapa0.executar --corte minutos:30` | Troca o corte por 30 minutos antes da largada | menos de 1 min |
-| `python -m unittest discover -s tests` | Roda todos os testes | cerca de 2 min |
-| `python -m src.etapa0.legado pipelines` | Reproduz a avaliação antiga dos Pipelines 1 e 2 | cerca de 4 min |
-| `python -m src.etapa0.legado m0` | Reproduz o M0 em 2024 | cerca de 4 min |
-| `python -m src.etapa0.legado m0_publicado` | Repete o M0 com os pilotos da execução publicada | cerca de 4 min |
+| `python -m pytest` | Roda todos os testes | cerca de 2 min |
 
 Testado com Python 3.12.10, numpy 2.5.5, pandas 3.1.2 e PyYAML 6.0.5.
 
+Os comandos que refazem a avaliação antiga (Pipelines 1 e 2 e M0) ficaram na tag `legado/etapa-0-v1.9`.
+
 ## O que cada execução grava
 
-Cada execução do comando principal cria uma pasta nova em `artifacts/etapa_0/`, que o Git ignora. Os comandos de legado reutilizam nomes de arquivo. Use `--saida` com uma pasta diferente em cada reprodução do legado.
+Cada execução do comando principal cria uma pasta nova em `artifacts/etapa_0/`, que o Git ignora.
 
 | Arquivo | Conteúdo |
 | --- | --- |
@@ -47,7 +46,7 @@ Cada execução do comando principal cria uma pasta nova em `artifacts/etapa_0/`
 | `controles.py` | Comparação com os valores de controle |
 | `relatorio.py` | Relatórios em Markdown |
 | `executar.py` | Comando principal |
-| `legado.py` | Avaliação antiga, com a definição original |
+| `pilotos.py` | Nome do piloto nos CSVs e sua sigla de três letras |
 
 Os dados da etapa ficam em `data/etapa_0/`. Os CSVs históricos não foram alterados.
 

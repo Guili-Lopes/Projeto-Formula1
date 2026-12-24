@@ -1,6 +1,6 @@
 # Leituras e decisões de pesquisa
 
-As 13 fichas completas ficam no caderno de pesquisa do autor. Este índice liga cada obra à pergunta que ela ajuda a formular. Os PDFs apontam para a versão consultada no repositório. As perguntas são aplicações propostas ao TCC.
+As 13 fichas completas ficam no caderno de pesquisa do autor. Este índice liga cada obra à pergunta que ela ajuda a formular. Os PDFs saíram da `main`, e os links abrem a versão consultada, guardada no histórico do repositório. As perguntas são aplicações propostas ao projeto.
 
 | Tema | Ordem sugerida | Uso |
 | --- | --- | --- |

@@ -603,7 +603,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--incremental", action="store_true",
                         help="Baixa apenas o que ainda não existe em disco.")
     parser.add_argument("--from-local-cache", action="store_true",
-                        help="Importa o cache plano legado sem chamar a API.")
+                        help="Usa só os arquivos locais, sem chamar a API.")
     parser.add_argument("--rebuild-context", action="store_true",
                         help="Regenera data/openf1/processed/race_context_*.csv "
                              "a partir do cache (sem rede quando possível).")

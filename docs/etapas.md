@@ -2,6 +2,8 @@
 
 [Início](../README.md) · [Protocolo](protocolo.md) · [Modelo de registro](experimento.md)
 
+> **Este é o plano da v1.9.** As decisões de 24/12/2026 mudaram o objetivo e as etapas. O texto abaixo ainda será atualizado.
+
 **Situação atual.** A Etapa 0 prepara a medição e aguarda aceite local. A Etapa 1 compara três pipelines. O Pipeline 4 é desenvolvido nas Etapas 2–6. O número do notebook indica ordem de leitura.
 
 | Etapa | Pergunta e comparação | Evidência de saída |

@@ -2,6 +2,8 @@
 
 [Início](../README.md) · [Dicionário](dados.md) · [Plano](etapas.md)
 
+> **Este é o protocolo da v1.9.** As decisões de 24/12/2026 mudaram a regra de adoção e incluíram a previsão do campeonato. O texto abaixo ainda será atualizado.
+
 ## Participantes e tempo · D1, D2, D4 e D8
 
 1. Fixar ano, rodada, cenário e instante UTC. Antes da classificação, usar somente informação anterior à sessão. No cenário principal, usar a primeira publicação do grid final da FIA. Revisões posteriores ficam no histórico de auditoria.

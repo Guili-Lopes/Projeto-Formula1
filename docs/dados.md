@@ -39,4 +39,4 @@ A FIA documenta o grid final. A Fórmula 1 fornece classificações, grids e not
 
 ## Exemplo de auditoria
 
-Em 2024, rodada 21, localize ALB e STR. Confira `RETIRADO_ANTES` e `DNS` no arquivo de casos e a hora em `corridas.csv`. No cenário principal, a previsão do grid tem 19 linhas. STR aparece com S e ALB fica fora. Antes da classificação os dois continuam elegíveis. O [notebook 01](../notebooks/01_F1_regras_basicas.ipynb) mostra a comparação individual.
+Em 2024, rodada 21, localize ALB e STR. Confira `RETIRADO_ANTES` e `DNS` no arquivo de casos e a hora em `corridas.csv`. No cenário principal, a previsão do grid tem 19 linhas. STR aparece com S e ALB fica fora. Antes da classificação os dois continuam elegíveis. O arquivo `inspecao_2024.md`, gravado em cada execução, mostra o previsto e o oficial lado a lado.
