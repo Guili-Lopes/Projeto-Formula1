@@ -4,7 +4,7 @@ Esta etapa monta a base por piloto e GP de 2019 a 2024, com as correções aplic
 
 ## Como rodar
 
-Na raiz do repositório, com numpy, pandas e PyYAML instalados:
+Na raiz do repositório, siga a [preparação do ambiente](../README.md). Os tempos abaixo são estimativas da entrega original:
 
 | Comando | O que faz | Tempo |
 | --- | --- | --- |
@@ -19,7 +19,7 @@ Testado com Python 3.12.10, numpy 2.5.5, pandas 3.1.2 e PyYAML 6.0.5.
 
 ## O que cada execução grava
 
-Cada execução cria uma pasta nova em `artifacts/etapa_0/`, que o Git ignora. Nada é sobrescrito.
+Cada execução do comando principal cria uma pasta nova em `artifacts/etapa_0/`, que o Git ignora. Os comandos de legado reutilizam nomes de arquivo. Use `--saida` com uma pasta diferente em cada reprodução do legado.
 
 | Arquivo | Conteúdo |
 | --- | --- |
@@ -34,7 +34,7 @@ Cada execução cria uma pasta nova em `artifacts/etapa_0/`, que o Git ignora. N
 | `controles.csv` | Comparação com os valores calculados antes em Node |
 | `entradas.json` e `manifest.json` | Hash dos arquivos usados, commit, versões e corte |
 
-**A execução para com erro** se um controle passar de 0,00001 de diferença em algum GP, se um caso não for conciliado ou se houver linha sem posição e sem status. Nesse caso, a pasta fica só com o `manifest.json`, que registra o erro.
+**A execução para com erro** se um controle passar de 0,00001 de diferença em algum GP, se um caso não for conciliado ou se houver linha sem posição e sem status. Se essas verificações falharem antes da gravação das tabelas, a pasta fica só com o `manifest.json`, que registra o erro.
 
 ## Onde está cada parte
 

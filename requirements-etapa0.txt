@@ -1,0 +1,7 @@
+# Python 3.12 | Etapa 0 e notebooks 00–02
+numpy>=1.26
+pandas>=2.2
+PyYAML>=6.0.1
+matplotlib>=3.8
+notebook>=7.0
+ipykernel>=6.0

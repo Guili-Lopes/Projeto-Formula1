@@ -1,97 +1,54 @@
-# Projeto Fórmula 1 — Previsão Probabilística de Rankings
+# Previsão probabilística de resultados na Fórmula 1
 
-Projeto que investiga a previsão probabilística de resultados de corridas de Fórmula 1 por meio de modelos estatísticos de ranking.
+**TCC · Guilherme Lourenço Lopes · Protocolo v1.9**
 
----
+Quando a FIA publica o grid final, quanto o histórico de pilotos e equipes e o risco de ficar sem posição oficial acrescentam à previsão de cada piloto?
 
-## Problema
+**Etapa 0 implementada, em revisão para aceite local.** Em 90 GPs de 2021 a 2024, a referência baseada no grid obteve RPS médio de **0,13064** e o Plackett–Luce global, **0,13485**. Menor é melhor. Essa comparação ainda não mede o ganho de combinar grid e histórico.
 
-O resultado de uma corrida de Fórmula 1 é naturalmente um **ranking** de competidores. Tratá-lo como classificação binária (vence ou não vence) desperdiça a maior parte da informação disponível. Este projeto trata a previsão como um problema ordinal e probabilístico: em vez de prever apenas o vencedor, o modelo estima uma **distribuição de probabilidades sobre posições** para cada piloto.
+## Comece pelos notebooks
 
----
+| Ordem | Pergunta | O que conferir |
+| --- | --- | --- |
+| [00 · Pesquisa](notebooks/00_projeto_overview.ipynb) | Qual referência prevê melhor? | Cinco referências, diferenças anuais e extremos por GP |
+| [01 · Regras](notebooks/01_F1_regras_basicas.ipynb) | Quem deve entrar na previsão? | Albon e Stroll em São Paulo, abandonos classificados e RPS |
+| [02 · Dados](notebooks/02_data_sources.ipynb) | Como conferir a base? | Chaves, horários, 165 tratamentos e probabilidades |
 
-## Abordagem
+As saídas incorporadas permitem leitura direta no GitHub. Os notebooks 03–07 preservam análises anteriores. O antigo M0, em [pipeline científico comparativo](src/pipeline_cientifico_comparativo/README.md), tem outro protocolo. Use os comandos abaixo para a Etapa 0 atual.
 
-O projeto combina dois modelos probabilísticos de ranking:
+## Reprodução local
 
-**Modelo de Mallows** — agrupa corridas históricas com padrões de resultado similares, identificando contextos competitivos distintos (ex: eras de dominância de diferentes equipes).
+Na raiz do repositório, com Python 3.12, em PowerShell:
 
-**Modelo de Plackett–Luce** — estima parâmetros de habilidade relativa para cada piloto, globalmente e dentro de cada contexto identificado pelo Mallows.
-
-O sistema opera de forma **incremental**: a previsão de cada corrida é feita antes de seu resultado ser incorporado ao modelo, respeitando a ordem temporal e evitando vazamento de informação.
-
-A qualidade do modelo é avaliada tanto por métricas de concordância ordinal (Top-N accuracy, Kendall tau) quanto por métricas probabilísticas (Ranked Probability Score).
-
----
-
-## Dados
-
-Duas fontes complementares:
-
-**CSVs históricos** — resultados de corridas, qualificação, sprint e informações de pilotos para as temporadas de 2019 a 2025, organizados em `data/Season<ano>/`.
-
-**API OpenF1** — dados contextuais de sessão (eventos de corrida, grade de largada, status de abandono) a partir de 2023, armazenados em cache local em `data/openf1/`.
-
----
-
-## Organização do Repositório
-
-```
-Projeto-Formula1/
-├── artigos/          # Base bibliográfica do projeto
-├── data/             # Dados históricos (CSVs) e cache da OpenF1
-├── notebooks/        # Narrativa progressiva do projeto (00 → 07)
-├── src/              # Módulos Python
-│   ├── data/             # Carregamento e transformação dos CSVs
-│   ├── data_openf1/      # Acesso, cache e features da API OpenF1
-│   ├── engine/           # Treinamento e predição (compartilhado)
-│   ├── evaluation/       # Métricas de avaliação (compartilhado)
-│   ├── models/           # Mallows, Plackett-Luce, pesos (compartilhado)
-│   └── pipeline_*/
-├── requirements.txt
-└── README.md
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements-etapa0.txt
+python -m unittest discover -s tests -p "test_etapa0*.py"
+python -m src.etapa0.executar
+python -m notebook
 ```
 
-Os módulos em `src/data/`, `src/data_openf1/`, `src/engine/`, `src/evaluation/` e `src/models/` são **compartilhados entre todos os pipelines**. As pastas `pipeline_*/` apenas orquestram esses módulos para cada experimento específico.
+No Linux ou macOS, use `python3 -m venv .venv` e `source .venv/bin/activate`. Para o conjunto completo do legado, instale também `python -m pip install -r requirements.txt` e rode `python -m unittest discover -s tests`.
 
----
+Abra a pasta `notebooks/` no Jupyter. A execução grava uma pasta por rodada em `artifacts/etapa_0/desenvolvimento/referencias/seed_42/`. Guarde o nome da pasta e o `manifest.json`. Para comparar os cadernos, fixe o mesmo `RUN_ID` nos três. Se não houver execução compatível, rode o comando da Etapa 0 antes de abrir as análises. Nenhum notebook precisa baixar dados.
 
-## Como Executar
+## Documentação
 
-```bash
-# 1. Clone e configure o ambiente
-git clone https://github.com/Guili-Lopes/Projeto-Formula1.git
-cd Projeto-Formula1
-python -m venv venv
-source venv/bin/activate      # Linux/macOS
-# venv\Scripts\activate       # Windows
-pip install -r requirements.txt
+| Para | Consulte |
+| --- | --- |
+| Entender o alvo, as métricas e o critério de adoção | [Protocolo científico](docs/protocolo.md) |
+| Rastrear uma linha e conferir exclusões | [Fontes e dicionário](docs/dados.md) |
+| Localizar módulos, opções de corte e saídas | [Manual da Etapa 0](docs/etapa_0.md) |
+| Conferir a reprodução e as pendências | [Evidências e aceite](docs/validacao_etapa0.md) |
+| Relacionar os 13 artigos às hipóteses | [Guia de leitura](docs/leituras.md) |
+| Preparar a etapa seguinte | [Etapas 0–8](docs/etapas.md) · [Ficha de experimento](docs/experimento.md) |
 
-# 2. Explore os notebooks em ordem
-jupyter notebook notebooks/
+## Organização
 
-# 3. Execute os pipelines individualmente
-python -m src.pipeline_mallows_plackett_luce.run_experiment
-python -m src.pipeline_score_rules.run_pipeline_score_rules
-python -m src.pipeline_openf1.run_pipeline_openf1
-```
+- `data/SeasonAAAA/` contém os CSVs originais. A Etapa 0 lê apenas resultados de 2019–2024. [Entradas de auditoria](data/etapa_0/) ficam separadas.
+- [src/etapa0](src/etapa0/) monta a base, prevê e avalia. [Leitor dos notebooks](src/etapa0_leitura.py) abre saídas prontas.
+- [tests](tests/) reúne testes atuais e anteriores. [notebooks](notebooks/) apresenta os resultados. [artigos](artigos/) preserva o acervo.
+- O caderno de pesquisa no Notion reúne as decisões, os fichamentos completos e o aceite do autor. Aqui ficam a versão executável e as instruções de reprodução.
 
-Os notebooks de análise (05, 06, 07) dependem dos arquivos `.pkl` gerados pelos scripts acima.
-
----
-
-## Referências
-
-As principais referências teóricas estão disponíveis em `artigos/` e cobrem:
-
-- Plackett–Luce e modelos de ranking probabilístico
-- Modelo de Mallows para rankings parciais
-- Inferência bayesiana e algoritmos MM
-- Score rules e Ranked Probability Score
-- Previsão probabilística e calibração
-
----
-
-## Autor
-
-**Guilherme Lopes** — [github.com/Guili-Lopes](https://github.com/Guili-Lopes)
+**Separação temporal.** 2025 é retrospectivo após congelamento. 2026 é reservado para uma avaliação única. O [registro de acesso](docs/registro_acesso_reservados.md) permanece vazio no desenvolvimento.
