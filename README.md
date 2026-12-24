@@ -2,13 +2,13 @@
 
 Trabalho de Conclusão de Curso em Engenharia de Computação de [Guilherme Lourenço Lopes](https://github.com/Guili-Lopes).
 
-**Quanto o histórico de pilotos e equipes acrescenta à informação do grid de largada?** O projeto investiga essa pergunta estimando, para cada piloto, a probabilidade de ocupar cada posição na classificação oficial de um Grande Prêmio e a chance de ficar sem posição oficial.
+O objetivo deste TCC é **prever a classificação final dos pilotos em corridas de Fórmula 1 usando modelos estatísticos**. O projeto combina resultados de corridas anteriores com informações disponíveis antes de cada Grande Prêmio.
 
 ## Como a pesquisa funciona
 
-A previsão principal usa as informações disponíveis quando a FIA publica o grid final. Os experimentos seguem a ordem das corridas. Primeiro o modelo prevê o resultado do GP, depois o resultado observado pode integrar o histórico das próximas provas.
+Os resultados históricos permitem construir variáveis que descrevem o desempenho recente de pilotos e equipes. A pesquisa explora diferentes combinações dessas variáveis com informações do circuito e do fim de semana de corrida.
 
-O estudo compara referências simples e modelos estatísticos de ordenação, como Plackett–Luce e Mallows. A avaliação considera a distribuição completa das posições, a probabilidade de eventos como vitória e pódio e a concordância entre as ordens prevista e observada.
+O estudo investiga modelos de ranking, como Plackett–Luce e Mallows, para estimar a ordem final e a probabilidade de cada piloto ocupar cada posição ou ficar sem classificação oficial. As previsões são avaliadas em ordem cronológica, comparando a classificação prevista com o resultado observado em provas posteriores às usadas no ajuste.
 
 ## Por onde começar
 
