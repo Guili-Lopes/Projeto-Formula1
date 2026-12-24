@@ -14,11 +14,11 @@ O estudo compara referências simples e modelos estatísticos de ordenação, co
 
 | Notebook | Pergunta |
 | --- | --- |
-| [00 · Visão geral](notebooks/00_projeto_overview.ipynb) | O que queremos prever e como comparamos os modelos? |
-| [01 · Regras da Fórmula 1](notebooks/01_F1_regras_basicas.ipynb) | Como retiradas, abandonos e desclassificações afetam a previsão? |
-| [02 · Fontes de dados](notebooks/02_data_sources.ipynb) | Como os registros históricos se transformam em observações por piloto e GP? |
+| [00 · Visão geral](notebooks/00_projeto_overview.ipynb) | Qual é a pergunta do TCC e como a pesquisa está organizada? |
+| [01 · Regras da Fórmula 1](notebooks/01_F1_regras_basicas.ipynb) | Como funcionam os treinos, a classificação, a corrida e os campeonatos? |
+| [02 · Fontes de dados](notebooks/02_data_sources.ipynb) | Quais datasets estão disponíveis e como interpretar seus campos? |
 
-Os [notebooks](notebooks/) apresentam as análises e seus resultados. Consulte o próprio caderno para identificar o cenário, o período avaliado e os arquivos necessários à reprodução.
+Os três cadernos introdutórios podem ser lidos diretamente no GitHub. Os demais [notebooks](notebooks/) aprofundam os métodos e as análises do projeto.
 
 ## Ambiente local
 
