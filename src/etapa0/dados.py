@@ -21,7 +21,7 @@ from typing import Iterable
 import numpy as np
 import pandas as pd
 
-from src.data.data_pipeline import DRIVER_ABBREV
+from src.etapa0.pilotos import DRIVER_ABBREV
 
 RAIZ = Path(__file__).resolve().parents[2]
 PASTA_DADOS = RAIZ / "data"
