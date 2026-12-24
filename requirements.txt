@@ -1,31 +1,16 @@
-# ============================================================
-# Projeto Fórmula 1 — Previsão Probabilística de Resultados
-# ============================================================
+# Testado com Python 3.12
 
-# Manipulação de dados
-numpy>=1.24.0
-pandas>=2.0.0
-pyarrow>=14.0.0
-
-# Computação científica e estatística
-scipy>=1.10.0
-
-# Visualização
-matplotlib>=3.7.0
-seaborn>=0.12.0
-
-# Notebooks Jupyter
-jupyter>=1.0.0
-notebook>=7.0.0
-ipykernel>=6.0.0
-
-# Machine Learning
-scikit-learn>=1.3.0
-
-# Deep Learning (abordagem de rede neural)
-torch>=2.0.0
-torchvision>=0.15.0
-
-# Configuração e utilitários
+# Dados e modelos
+numpy>=1.26
+pandas>=2.2
+pyarrow>=14.0
 PyYAML>=6.0.1
-tqdm>=4.65.0
+requests>=2.31
+
+# Notebooks
+matplotlib>=3.8
+notebook>=7.0
+ipykernel>=6.0
+
+# Testes
+pytest>=8.0
