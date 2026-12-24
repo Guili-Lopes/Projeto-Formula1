@@ -33,7 +33,7 @@ logger = logging.getLogger(__name__)
 
 _SESSION = requests.Session()
 _SESSION.headers.update({
-    "User-Agent": "Projeto-Formula1-TCC/1.0 (+https://github.com/Guili-Lopes/Projeto-Formula1)",
+    "User-Agent": "Projeto-Formula1/1.0 (+https://github.com/Guili-Lopes/Projeto-Formula1)",
     "Accept": "application/json",
 })
 
@@ -75,6 +75,22 @@ def _get(endpoint: str, params: dict[str, Any] | None = None) -> pd.DataFrame:
     """
     url = f"{BASE_URL}/{endpoint}"
     full_url = f"{url}{_format_params(params)}"
+
+    # Com OPENF1_OFFLINE=1, nenhuma chamada de rede
+    # é permitida. Somente o sincronizador central (src.data_openf1.sync) pode
+    # acessar a API; pipelines devem consumir dados já armazenados em disco.
+    if os.getenv("OPENF1_OFFLINE") == "1":
+        logger.warning(
+            "OPENF1_OFFLINE=1 — chamada bloqueada: %s. Use "
+            "'python -m src.data_openf1.sync' para sincronizar os dados.",
+            full_url,
+        )
+        df = pd.DataFrame()
+        df.attrs["openf1_status_code"] = None
+        df.attrs["openf1_endpoint"] = endpoint
+        df.attrs["openf1_params"] = params or {}
+        df.attrs["openf1_offline_blocked"] = True
+        return df
 
     for attempt in range(1, MAX_RETRIES + 1):
         try:

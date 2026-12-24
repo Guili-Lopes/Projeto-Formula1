@@ -25,9 +25,16 @@ logger = logging.getLogger(__name__)
 _PROJECT_ROOT = Path(__file__).resolve().parents[2]
 _CACHE_DIR = _PROJECT_ROOT / "data" / "openf1" / "raw"
 
+# Endpoints com outro nome nas pastas por ano, criadas por src.data_openf1.sync.
+_YEAR_FOLDER_NAMES = {"sessions_meeting": "sessions", "drivers_session": "drivers"}
+
 
 def _cache_path(endpoint: str, key: str | int) -> Path:
-    """Retorna o Path do arquivo de cache para um endpoint e chave."""
+    """Retorna o arquivo de raw/<ano>/<endpoint>/ ou, se ele nao existir, o caminho na raiz de raw/."""
+    name = _YEAR_FOLDER_NAMES.get(endpoint, endpoint)
+    by_year = next(_CACHE_DIR.glob(f"*/{name}/{name}_{key}.csv"), None)
+    if by_year is not None:
+        return by_year
     _CACHE_DIR.mkdir(parents=True, exist_ok=True)
     return _CACHE_DIR / f"{endpoint}_{key}.csv"
 
