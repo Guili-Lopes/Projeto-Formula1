@@ -44,8 +44,6 @@ As pastas de dados já seguem a nova organização; a nova coleta da OpenF1 e a 
 | [Acervo bibliográfico](artigos/) | Obras de referência, links de origem e BibTeX |
 | [Documentação técnica](docs/projeto.md) | Visão completa, protocolo e dados |
 
-Os notebooks 00 e 01 podem ser lidos diretamente no GitHub e não dependem dos datasets nem dos pipelines.
-
 ## Estrutura do repositório
 
 | Diretório | Responsabilidade |
@@ -56,50 +54,6 @@ Os notebooks 00 e 01 podem ser lidos diretamente no GitHub e não dependem dos d
 | [notebooks/](notebooks/) | Introdução, fundamentos e análise de resultados |
 | [src/](src/) | Implementação em Python |
 | [tests/](tests/) | Testes automatizados |
-
-A refatoração é incremental. Configurações, índice de experimentos e resultados selecionados serão incorporados conforme a infraestrutura evoluir. Artefatos volumosos e execuções não publicadas são mantidos fora do Git.
-
-## Ambiente local
-
-A base do projeto foi testada com **Python 3.12**.
-
-```bash
-git clone https://github.com/Guili-Lopes/Projeto-Formula1.git
-cd Projeto-Formula1
-python -m venv .venv
-```
-
-Ative o ambiente:
-
-- Windows (PowerShell): `.\.venv\Scripts\Activate.ps1`
-- Linux/macOS: `source .venv/bin/activate`
-
-```bash
-python -m pip install -r requirements.txt
-python -m notebook
-```
-
-Para executar os testes da implementação disponível:
-
-```bash
-python -m pytest
-```
-
-Para medir as previsões simples, que servem de comparação para os modelos:
-
-```bash
-python -m src.f1_prediction.pipelines.baselines
-```
-
-Os detalhes estão em [como executar](docs/projeto.md#como-executar). Os novos pipelines serão documentados conforme forem implementados.
-
-## Versões anteriores
-
-As tags preservam implementações e referências históricas anteriores à refatoração:
-
-- [legado/pipelines-1-a-3](https://github.com/Guili-Lopes/Projeto-Formula1/tree/legado/pipelines-1-a-3)
-- [legado/etapa-0-v1.9](https://github.com/Guili-Lopes/Projeto-Formula1/tree/legado/etapa-0-v1.9)
-- [legado/reestruturacao-julho](https://github.com/Guili-Lopes/Projeto-Formula1/tree/legado/reestruturacao-julho)
 
 ---
 
