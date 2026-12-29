@@ -31,7 +31,7 @@ A avaliação respeita a ordem cronológica: para prever uma prova, só se utili
 | [OpenF1](https://openf1.org/) | Fonte principal para evolução dos modelos e ampliação das informações disponíveis |
 | [FIA](https://www.fia.com/) | Regulamentos, classificação oficial e verificação de casos específicos |
 
-A organização dos dados está sendo revista. O [protocolo](docs/protocolo.md) e o [registro de acesso às temporadas reservadas](docs/registro_acesso_reservados.md) documentam as restrições da avaliação; a versão atual do protocolo ainda precisa incorporar as decisões metodológicas mais recentes.
+A organização dos dados está sendo revista. A [visão completa do projeto](docs/projeto.md) reúne os objetivos, as decisões e o plano de evolução. O [protocolo](docs/protocolo.md) define as regras de previsão e avaliação, o [dicionário](docs/dados.md) descreve os dados e o [registro de acesso às temporadas reservadas](docs/registro_acesso_reservados.md) documenta as restrições de uso.
 
 ## Explore o projeto
 
@@ -42,7 +42,7 @@ A organização dos dados está sendo revista. O [protocolo](docs/protocolo.md) 
 | [02 · Fontes de dados](notebooks/02_data_sources.ipynb) | Dados e seus campos — versão anterior, a atualizar após a reorganização |
 | [03 · Modelos e algoritmos](notebooks/03_modelo_algoritmo.ipynb) | Material da versão anterior, a reconstruir |
 | [Acervo bibliográfico](artigos/) | Obras de referência, links de origem e BibTeX |
-| [Documentação técnica](docs/) | Protocolo e demais registros técnicos versionados |
+| [Documentação técnica](docs/projeto.md) | Visão completa, protocolo e dados |
 
 Os notebooks 00 e 01 podem ser lidos diretamente no GitHub e não dependem dos datasets nem dos pipelines.
 
@@ -85,7 +85,7 @@ Para executar os testes da implementação disponível:
 python -m pytest
 ```
 
-A base atual também contém o reprodutor da Etapa 0, com instruções no [manual](docs/etapa_0.md). Os novos pipelines serão documentados quando estiverem disponíveis.
+A base atual também contém o reprodutor da Etapa 0, com [instruções de reprodução](docs/projeto.md#reprodução-da-etapa-0). Os novos pipelines serão documentados conforme forem implementados.
 
 ## Versões anteriores
 
