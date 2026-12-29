@@ -1,46 +1,67 @@
 # Previsão probabilística na Fórmula 1
 
-Projeto pessoal de [Guilherme Lourenço Lopes](https://github.com/Guili-Lopes).
+**Da classificação de cada corrida à disputa pelos títulos mundiais.**
 
-**Objetivo:** construir o melhor modelo possível para prever, com probabilidades confiáveis, o resultado de cada corrida e do campeonato de Fórmula 1.
+Projeto pessoal de [Guilherme Lourenço Lopes](https://github.com/Guili-Lopes), estudante de Engenharia de Computação.
 
-Para cada piloto, a previsão traz a chance de terminar em cada posição e a chance de ficar sem classificação oficial.
+## Sobre o projeto
 
-## O que torna a previsão confiável
+O objetivo é construir o melhor modelo possível para prever, de forma confiável e probabilística, os resultados das corridas de Fórmula 1 e os campeonatos de **pilotos e construtores**. A cada Grande Prêmio, o modelo deverá produzir uma nova previsão da corrida e atualizar as chances de título conforme o campeonato evolui.
 
-- **Calibrada:** quando o modelo dá 30% de chance, o evento acontece em cerca de 30% das vezes.
-- **Melhor que as referências:** supera métodos simples, como repetir a ordem do grid, em corridas que não foram usadas para construir o modelo.
-- **Reproduzível:** os mesmos dados e a mesma configuração dão a mesma previsão.
+Uma previsão não se limita a indicar quem deverá vencer: ela quantifica diferentes resultados possíveis, como terminar em determinada posição, conquistar um pódio ou ficar sem classificação oficial. A projeção da temporada combina esses resultados possíveis com a pontuação acumulada e o calendário restante.
 
-## Como o projeto funciona
-
-1. Os dados de cada corrida são reunidos por piloto, com a posição oficial e as correções documentadas.
-2. A previsão de uma corrida usa só o que já se sabia antes dela.
-3. O resultado oficial mede a previsão e só depois entra no histórico.
-4. Cada ideia nova é testada em separado e só fica no modelo se melhorar as previsões.
-
-| Temporadas | Uso |
+| Previsão da corrida | Projeção do campeonato |
 | --- | --- |
-| 2019 e 2020 | Histórico inicial |
-| 2021 a 2024 | Desenvolvimento, corrida a corrida |
-| 2025 | Conferência do modelo, depois de congeladas as escolhas |
-| 2026 | Teste final, feito uma única vez |
+| Classificação prevista dos pilotos | Classificação final prevista de pilotos e construtores |
+| Probabilidade de cada posição | Probabilidade de conquistar cada título |
+| Chances de vitória, pódio, Top-5 e Top-10 | Distribuição de posições e pontos ao fim da temporada |
+| Probabilidade de ficar sem classificação oficial | Evolução das chances de título a cada GP |
 
-Os modelos estão sendo refeitos sobre essa base. O código atual calcula as referências que eles precisam superar.
+Essas são as saídas que o projeto pretende alcançar, não resultados já validados.
 
-## Por onde começar
+## Metodologia
 
-| Notebook | Pergunta |
+O projeto combina modelagem estatística de rankings, métodos de estimação e otimização, cálculo de probabilidades e dados históricos. Novas abordagens são comparadas com referências simples e com a melhor alternativa disponível; nenhum método candidato tem presença garantida no modelo final.
+
+A avaliação respeita a ordem cronológica: para prever uma prova, só se utiliza informação disponível no instante definido. Depois da previsão, o resultado oficial é usado para avaliação e, quando permitido, passa a integrar o histórico. As comparações priorizam a qualidade da distribuição de probabilidades, a calibração e a precisão da ordem prevista.
+
+| Fonte | Finalidade |
 | --- | --- |
-| [00 · Visão geral](notebooks/00_projeto_overview.ipynb) | Qual é o objetivo e como o projeto está organizado? |
-| [01 · Regras da Fórmula 1](notebooks/01_F1_regras_basicas.ipynb) | Como funcionam os treinos, a classificação, a corrida e os campeonatos? |
-| [02 · Fontes de dados](notebooks/02_data_sources.ipynb) | Quais datasets estão disponíveis e como interpretar seus campos? |
+| [Formula1 Datasets](https://github.com/toUpperCase78/formula1-datasets) | Histórico de temporadas e fonte de referência |
+| [OpenF1](https://openf1.org/) | Fonte principal para evolução dos modelos e ampliação das informações disponíveis |
+| [FIA](https://www.fia.com/) | Regulamentos, classificação oficial e verificação de casos específicos |
 
-Os três podem ser lidos direto no GitHub. A parte técnica está em [docs](docs/): [dados](docs/dados.md), [métricas e regras de avaliação](docs/protocolo.md), [manual de execução](docs/etapa_0.md) e [leituras](docs/leituras.md).
+A organização dos dados está sendo revista. O [protocolo](docs/protocolo.md) e o [registro de acesso às temporadas reservadas](docs/registro_acesso_reservados.md) documentam as restrições da avaliação; a versão atual do protocolo ainda precisa incorporar as decisões metodológicas mais recentes.
 
-## Como rodar
+## Explore o projeto
 
-O projeto foi testado com Python 3.12.
+| Material | Conteúdo |
+| --- | --- |
+| [00 · Visão geral](notebooks/00_projeto_overview.ipynb) | Objetivo, funcionamento e exemplos de previsão |
+| [01 · Introdução à Fórmula 1](notebooks/01_F1_regras_basicas.ipynb) | Guia das corridas, dos pontos, da estratégia e dos campeonatos |
+| [02 · Fontes de dados](notebooks/02_data_sources.ipynb) | Dados e seus campos — versão anterior, a atualizar após a reorganização |
+| [03 · Modelos e algoritmos](notebooks/03_modelo_algoritmo.ipynb) | Material da versão anterior, a reconstruir |
+| [Acervo bibliográfico](artigos/) | Obras de referência, links de origem e BibTeX |
+| [Documentação técnica](docs/) | Protocolo e demais registros técnicos versionados |
+
+Os notebooks 00 e 01 podem ser lidos diretamente no GitHub e não dependem dos datasets nem dos pipelines.
+
+## Estrutura do repositório
+
+| Diretório | Responsabilidade |
+| --- | --- |
+| [artigos/](artigos/) | Catálogo e referências bibliográficas |
+| [data/](data/) | Dados de origem, referências e camada tratada |
+| [docs/](docs/) | Documentação técnica e regras de reprodução |
+| [notebooks/](notebooks/) | Introdução, fundamentos e análise de resultados |
+| [src/](src/) | Implementação em Python |
+| [tests/](tests/) | Testes automatizados |
+
+A refatoração é incremental. Configurações, índice de experimentos e resultados selecionados serão incorporados conforme a infraestrutura evoluir. Artefatos volumosos e execuções não publicadas são mantidos fora do Git.
+
+## Ambiente local
+
+A base do projeto foi testada com **Python 3.12**.
 
 ```bash
 git clone https://github.com/Guili-Lopes/Projeto-Formula1.git
@@ -48,35 +69,32 @@ cd Projeto-Formula1
 python -m venv .venv
 ```
 
-Ative o ambiente com `.\.venv\Scripts\Activate.ps1` no PowerShell ou `source .venv/bin/activate` no Linux e no macOS. Depois instale as dependências:
+Ative o ambiente:
+
+- Windows (PowerShell): `.\.venv\Scripts\Activate.ps1`
+- Linux/macOS: `source .venv/bin/activate`
 
 ```bash
 python -m pip install -r requirements.txt
+python -m notebook
 ```
 
-| Comando | O que faz |
-| --- | --- |
-| `python -m pytest` | Roda os testes |
-| `python -m src.etapa0.executar` | Calcula as referências e grava o relatório em `artifacts/` |
-| `python -m notebook` | Abre os notebooks |
+Para executar os testes da implementação disponível:
 
-## Estrutura
+```bash
+python -m pytest
+```
 
-| Pasta | Conteúdo |
-| --- | --- |
-| [src](src/) | Preparação dos dados, coleta da OpenF1, métricas, referências e registro das execuções |
-| [data](data/) | Dados históricos, correções documentadas e [dados da OpenF1](data/openf1/README.md) |
-| [tests](tests/) | Testes automatizados |
-| [notebooks](notebooks/) | Explicações para ler |
-| [docs](docs/) | Documentação técnica |
-| [artigos](artigos/) | Links dos artigos |
+A base atual também contém o reprodutor da Etapa 0, com instruções no [manual](docs/etapa_0.md). Os novos pipelines serão documentados quando estiverem disponíveis.
 
 ## Versões anteriores
 
-O código e os resultados antigos ficam guardados em tags:
+As tags preservam implementações e referências históricas anteriores à refatoração:
 
-| Tag | Conteúdo |
-| --- | --- |
-| [legado/pipelines-1-a-3](https://github.com/Guili-Lopes/Projeto-Formula1/tree/legado/pipelines-1-a-3) | Primeiros pipelines, com os notebooks de resultados e os PDFs dos artigos |
-| [legado/etapa-0-v1.9](https://github.com/Guili-Lopes/Projeto-Formula1/tree/legado/etapa-0-v1.9) | Origem da base atual e o comando que refaz a avaliação antiga |
-| [legado/reestruturacao-julho](https://github.com/Guili-Lopes/Projeto-Formula1/tree/legado/reestruturacao-julho) | Reestruturação anterior, de onde veio a coleta da OpenF1 |
+- [legado/pipelines-1-a-3](https://github.com/Guili-Lopes/Projeto-Formula1/tree/legado/pipelines-1-a-3)
+- [legado/etapa-0-v1.9](https://github.com/Guili-Lopes/Projeto-Formula1/tree/legado/etapa-0-v1.9)
+- [legado/reestruturacao-julho](https://github.com/Guili-Lopes/Projeto-Formula1/tree/legado/reestruturacao-julho)
+
+---
+
+Projeto independente, para estudo e pesquisa. Não possui vínculo oficial com a Fórmula 1, a FIA ou suas equipes.
