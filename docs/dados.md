@@ -2,7 +2,7 @@
 
 [Visão do projeto](projeto.md) · [Protocolo de previsão](protocolo.md)
 
-Este documento descreve a organização acordada para os dados e as convenções da tabela de auditoria já utilizada na Etapa 0. A migração dos arquivos e a nova coleta da OpenF1 são trabalhos separados; os caminhos e campos da camada processada final serão conferidos quando ela for implementada.
+Este documento descreve a organização acordada para os dados e as convenções da tabela de auditoria já em uso. As pastas `formula1-datasets/` e `reference/` já estão no lugar. Ainda faltam a nova coleta da OpenF1, a camada `processed/`, o `manifest.json` e o `README.md` da pasta; os caminhos e campos finais serão conferidos quando essa parte for implementada.
 
 ## 1. Organização acordada
 
@@ -37,23 +37,22 @@ As fontes de pequeno volume ficam versionadas para permitir a reprodução quand
 | [OpenF1](https://openf1.org/) | Informações obtidas por API sobre eventos e sessões; será atualizada e conciliada durante a reorganização |
 | FIA | Grid final, documentos e regulamentos oficiais |
 | Fórmula 1 | Classificações, grids e notas oficiais |
-| Jolpica | Apoio à conferência dos calendários e divergências |
+| Jolpica | Usada só na conferência inicial do calendário e do grid; sai no tratamento dos dados |
 
-O catálogo anterior também mencionava [Kaggle](https://www.kaggle.com/datasets/rohanrao/formula-1-world-championship-1950-2020). A origem individual dos seis arquivos de resultados de 2019–2024, a data da extração original e os termos de reutilização precisam de evidência. Não atribuir automaticamente cada arquivo a uma fonte apenas porque aparece no catálogo. Na Etapa 0, usar os hashes de `entradas.json` para identificar a cópia efetivamente lida.
+Em 29/12/2026, os 34 arquivos de 2019 a 2024 foram comparados com os da Formula1 Datasets: o conteúdo é igual, e só muda o fim de linha. Os de 2025 têm diferenças em relação à fonte e serão substituídos. A fonte declara licença GPL-3.0; a data da extração original não foi registrada. O catálogo anterior também mencionava [Kaggle](https://www.kaggle.com/datasets/rohanrao/formula-1-world-championship-1950-2020), que nenhum arquivo atual usa. Os hashes de `entradas.json` identificam a cópia efetivamente lida em cada execução.
 
 Em caso de divergência, conservar o valor original, registrar a decisão e sua evidência, indicar a diferença entre horário do evento, publicação e consulta, e distinguir o que já era conhecido no corte. Consulta posterior não prova disponibilidade prévia. A cobertura da OpenF1 usada no P3 deve ser medida após conciliação dos eventos e não pressuposta. Preservar sessões distintas: o arquivo histórico `sprintQualifyingResults.csv`, por exemplo, tem semântica diferente conforme o ano (resultado da Sprint em 2021, classificação para a Sprint em 2024); o tratamento não deve presumir que o nome define a mesma sessão em toda temporada.
 
-### Entradas da Etapa 0 antes da migração
+### Arquivos lidos hoje
 
-Os caminhos abaixo descrevem a infraestrutura anterior, para reprodução e auditoria. Não indicam que todas as temporadas existentes nesses diretórios foram autorizadas.
+Os caminhos abaixo são os que o código lê hoje. Não indicam que todas as temporadas existentes nesses diretórios foram autorizadas.
 
 | Arquivo de origem | Granularidade | Função |
 | --- | --- | --- |
-| `data/SeasonAAAA/*raceResults.csv` | Piloto por corrida | Seis arquivos lidos entre 2019–2024; preservar colocações e capitalização |
-| `data/etapa_0/corridas.csv` | Ano e rodada | Horários UTC, indicadores de reconstrução, links e datas de consulta |
-| `data/etapa_0/casos_etapa_0.csv` | Ocorrência | Valor original, verificação, tratamento, fonte e momento da decisão |
-| `data/etapa_0/casos_chatgpt.csv` | Ocorrência da triagem inicial | Rastreabilidade da lista preliminar; não somar aos 165 tratamentos |
-| `data/etapa_0/controle_por_gp.csv` | GP | Referências independentes de conferência; nunca usar como preditor |
+| `data/formula1-datasets/SeasonAAAA/*raceResults.csv` | Piloto por corrida | Seis arquivos lidos entre 2019–2024; preservar colocações e capitalização |
+| `data/reference/race_times.csv` | Ano e rodada | Horários UTC, indicadores de reconstrução, links e datas de consulta |
+| `data/reference/corrections.csv` | Ocorrência | Valor original, verificação, tratamento, fonte e momento da decisão |
+| `tests/fixtures/expected_values_by_race.csv` | GP | Referências independentes de conferência, lidas só pelos testes; nunca usar como preditor |
 
 ## 3. Chaves e convenções
 
@@ -68,7 +67,7 @@ O conjunto de candidatos depende do instante da previsão. Uma linha presente na
 
 ## 4. Dicionário da tabela por piloto e GP
 
-A tabela `tabela_por_piloto_e_gp.csv` gerada pela Etapa 0 contém os campos abaixo. Eles documentam a semântica a preservar na evolução da camada processada; nomes, tipos e schema final serão verificados após a migração. Informações posteriores à prova podem existir na tabela tratada para avaliação, mas devem ser excluídas das entradas da previsão do próprio GP.
+A tabela `tabela_por_piloto_e_gp.csv`, gerada a cada execução, contém os campos abaixo. Eles documentam a semântica a preservar na evolução da camada processada; nomes, tipos e schema final serão verificados quando ela for criada. Informações posteriores à prova podem existir na tabela tratada para avaliação, mas devem ser excluídas das entradas da previsão do próprio GP.
 
 ### Identificação
 
@@ -109,7 +108,7 @@ Esses campos exigem verificação de disponibilidade. O grid não pode entrar no
 | `alvo` | Posição oficial ou S, desfecho usado na avaliação |
 | `status_resultado` | Status tratado do resultado |
 | `dnf` | Indicador de abandono após a largada |
-| `entra_no_ritmo` | Elegibilidade para ajustar o ritmo de provas futuras; na Etapa 0 exige posição e ausência de DNF |
+| `entra_no_ritmo` | Elegibilidade para ajustar o ritmo de provas futuras; hoje exige posição e ausência de DNF |
 
 Todos os campos desse grupo descrevem o resultado conhecido após a prova. A tabela deve permitir separar logicamente o alvo e os campos de auditoria das informações fornecidas ao modelo. Não usar status, voltas, classificação final ou incidentes da corrida a prever como features.
 
@@ -126,7 +125,7 @@ Todos os campos desse grupo descrevem o resultado conhecido após a prova. A tab
 
 Comparar esses horários com os do arquivo de cortes, não tratar campos de auditoria como preditores automaticamente.
 
-## 5. Saídas de avaliação da Etapa 0
+## 5. Saídas da avaliação
 
 | Arquivo | Granularidade e uso |
 | --- | --- |
@@ -135,26 +134,27 @@ Comparar esses horários com os do arquivo de cortes, não tratar campos de audi
 | `resultados_por_gp.csv` | Cenário, referência, ano e rodada; candidatos, S, métricas, cobertura e parâmetros aplicáveis |
 | `resultados_por_piloto.csv` | Acrescenta piloto à chave anterior; distribuição prevista e resultado |
 | `resumo_por_temporada.csv` | Métricas agregadas por temporada e no total |
-| `controles.csv` | Valores de conferência; não são entradas do modelo |
 | `entradas.json` e `manifest.json` | Identificação da execução e de suas entradas |
 | `relatorio.md` e `inspecao_2024.md` | Resumos e inspeção das previsões e do oficial lado a lado |
 
-Ao juntar as ocorrências com a tabela de previsões, verificar ano, rodada e número/código do piloto. Agregar os casos por participante para evitar multiplicar linhas de previsão.
+Cada tabela é gravada em CSV e também em Parquet, com o mesmo nome.
+
+Ao juntar as ocorrências com a tabela de previsões, verificar ano, GP e número/código do piloto; `conciliacao_dos_casos.csv` não traz a rodada. Agregar os casos por participante para evitar multiplicar linhas de previsão.
 
 Em `resultados_por_piloto.csv`, as colunas `p1` até `pN` representam probabilidades individuais das posições, enquanto `p_s` indica S. A soma das N posições e S deve ser 1, dentro da tolerância numérica. Colunas de posições acima de N podem ficar vazias. `p_vitoria` e `p_podio` são probabilidades derivadas da mesma distribuição e não devem ser somadas novamente. As convenções de agregação estão no [protocolo](protocolo.md#4-métricas-da-corrida).
 
 ### Exemplo de auditoria
 
-Na rodada 21 de 2024, ALB e STR estavam entre os candidatos antes da classificação. No cenário após grid, a retirada conhecida de ALB o exclui e STR permanece elegível, com resultado S. A previsão desse cenário tem 19 linhas. Os arquivos de casos registram `RETIRADO_ANTES` e `DNS`; confrontar seu horário com `corridas.csv` e `cortes_por_gp.csv`. Esse exemplo ilustra por que a elegibilidade no corte é diferente do resultado observado.
+Na rodada 21 de 2024, ALB e STR estavam entre os candidatos antes da classificação. No cenário após grid, a retirada conhecida de ALB o exclui e STR permanece elegível, com resultado S. A previsão desse cenário tem 19 linhas. Os arquivos de casos registram `RETIRADO_ANTES` e `DNS`; confrontar seu horário com `race_times.csv` e `cortes_por_gp.csv`. Esse exemplo ilustra por que a elegibilidade no corte é diferente do resultado observado.
 
 ## 6. Qualidade, disponibilidade e limites
 
 - Os horários de classificação de 2019–2021 que tinham somente a data foram reconstruídos no início do dia. A reconstrução deve continuar marcada, sem precisão artificial. O grid final da Grã-Bretanha de 2021 foi reconstruído como uma hora antes da volta de apresentação. A avaliação histórica registra a sensibilidade a essa limitação.
-- Os 165 casos tratados são ocorrências, não 165 pilotos distintos. A triagem preliminar não é um conjunto adicional a somar.
+- Os 165 casos tratados são ocorrências, não 165 pilotos distintos.
 - Os rótulos DNF, DNS e DSQ devem ser auditados antes de criar modelos individuais de risco. Um DNF classificado não deve virar S.
 - Preservar as chaves de evento, sessão e participante ao consolidar OpenF1 e manter diferenciação entre corrida, Sprint, treinos e classificações. Não usar medições, clima observado ou incidentes posteriores ao corte.
 - Verificar duplicatas, tipos, nulidade, fusos, junções, cobertura, normalização de probabilidades, disponibilidade temporal e conciliação de casos. Registrar as exclusões.
 - A nova coleta precisa registrar versão e data de extração, intervalos cobertos, parâmetros e endpoints utilizados. Qualquer informação indisponível ou com procedência incerta deve permanecer sinalizada.
-- Não atualizar o notebook de fontes como se a nova camada estivesse pronta. O [notebook 02](../notebooks/02_data_sources.ipynb) permanece na versão anterior até que o schema e os caminhos sejam conferidos.
+- Não atualizar o notebook de fontes como se a nova camada estivesse pronta. O [notebook 02](../notebooks/02_data_sources.ipynb) já usa os caminhos novos, mas o conteúdo permanece na versão anterior até que o schema final seja conferido.
 
-A atualização da base, a confirmação da procedência e a migração do carregador e dos testes serão tratadas junto do código, preservando os controles e a separação temporal.
+O carregador e os testes já usam as pastas novas. A atualização da base e a tabela tratada serão feitas junto do código, preservando os controles e a separação temporal.

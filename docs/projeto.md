@@ -65,9 +65,9 @@ A fundamentação bibliográfica está catalogada em [artigos/](../artigos/). Os
 | [Formula1 Datasets](https://github.com/toUpperCase78/formula1-datasets) | Primeiro conjunto histórico utilizado e base de referência |
 | [OpenF1](https://openf1.org/) | Fonte de dados para atualizar e enriquecer o projeto; nova coleta e conciliação previstas |
 | [FIA](https://www.fia.com/) e [Fórmula 1](https://www.formula1.com/) | Evidências oficiais para classificação, grid, regulamentos e correções |
-| Jolpica | Apoio à conferência de calendário e divergências |
+| Jolpica | Usada só na conferência inicial do calendário e do grid; sai no tratamento dos dados |
 
-A organização acordada preserva o histórico de origem em `data/formula1-datasets/`, os dados da API em `data/openf1/`, informações produzidas pelo projeto em `data/reference/` e uma tabela tratada em `data/processed/`. Somente essa última camada será consumida diretamente pelos novos modelos. A organização e seu contrato de dados estão em [dados.md](dados.md); a migração ainda não é dada como concluída.
+A organização acordada preserva o histórico de origem em `data/formula1-datasets/`, os dados da API em `data/openf1/`, informações produzidas pelo projeto em `data/reference/` e uma tabela tratada em `data/processed/`. Somente essa última camada será consumida diretamente pelos novos modelos. A organização e seu contrato de dados estão em [dados.md](dados.md). As três primeiras pastas já estão no lugar; a nova coleta da OpenF1 e a tabela tratada ainda serão feitas.
 
 O desenho da avaliação evita embaralhar corridas entre treino e teste:
 
@@ -78,15 +78,15 @@ O desenho da avaliação evita embaralhar corridas entre treino e teste:
 | 2025 | Avaliação retrospectiva após congelamento das escolhas |
 | 2026 | Teste reservado, uma única execução, condicionado à auditoria de exposição prévia |
 
-A existência dos arquivos de um ano não autoriza seu uso. O [registro de acesso](registro_acesso_reservados.md) faz parte da proteção implementada no carregador da Etapa 0. O recorte de OpenF1 para comparações durante o desenvolvimento é 2023–2024, limitado aos GPs efetivamente conciliados. Os períodos reservados não servem para ajustar o método.
+A existência dos arquivos de um ano não autoriza seu uso. O [registro de acesso](registro_acesso_reservados.md) faz parte da proteção implementada no carregador dos dados. O recorte de OpenF1 para comparações durante o desenvolvimento é 2023–2024, limitado aos GPs efetivamente conciliados. Os períodos reservados não servem para ajustar o método.
 
 ## 5. Plano de desenvolvimento dos modelos
 
-A Etapa 0 estabelece uma base de avaliação reproduzível. Os pipelines seguintes são experimentos controlados. Cada um mede uma mudança antes de construir sobre ela.
+O primeiro passo é uma base de avaliação reproduzível: dados conferidos, métricas e previsões simples. Os pipelines seguintes são experimentos controlados. Cada um mede uma mudança antes de construir sobre ela.
 
 | Etapa | Pergunta central | Evidência esperada |
 | --- | --- | --- |
-| Etapa 0 | Dados, alvos, métricas e referências estão corretos? | Conciliação dos casos, testes, comparação das referências |
+| Base de avaliação | Dados, alvos, métricas e referências estão corretos? | Conciliação dos casos, testes, comparação das referências |
 | P1 — Ranking e agrupamento | Qual abordagem de ranking e contextualização funciona melhor? | Comparação pareada contra PL global e grid |
 | P2 — Probabilidades | Como obter probabilidades com precisão, estabilidade e custo adequados? | Cálculo determinístico vs. Monte Carlo, convergência e custo |
 | P3 — Fonte e informação | A OpenF1 e novas informações melhoram a previsão? | Comparação de fontes nas mesmas provas, seguida de adições e ablações de variáveis |
@@ -131,9 +131,9 @@ Outras linhas de investigação:
 
 A referência em cada passo e as comparações primárias devem ser registradas antes de examinar resultados. Uma alternativa só permanece quando satisfaz a [regra de adoção](protocolo.md#6-regra-de-adoção).
 
-## 6. O que já existe: Etapa 0
+## 6. O que já existe: base de avaliação
 
-A implementação na refatoração começa com o reprodutor da Etapa 0 em [src/etapa0/](../src/etapa0/). Ele monta a base por piloto e GP de 2019 a 2024, aplica as correções e avalia referências em 2021–2024. Trata-se da infraestrutura inicial, não do modelo final de corrida ou campeonato.
+A implementação está em [src/f1_prediction/](../src/f1_prediction/). Ela monta a base por piloto e GP de 2019 a 2024, aplica as correções e avalia referências em 2021–2024. Trata-se da infraestrutura inicial, não do modelo final de corrida ou campeonato.
 
 ### Evidência histórica da implementação
 
@@ -147,35 +147,39 @@ O registro da reprodução de 24/12/2026 documentou 128 GPs (38 de histórico in
 | PL global | 0,13499 | 0,13485 |
 | Grid | — | 0,13064 |
 
-O grid obteve o menor RPS médio no cenário principal, enquanto o PL global obteve Brier de vitória menor (0,7396 contra 0,8005). Esses são números da reprodução da v1.9, não uma nova execução nem um teste de adoção sob a regra atual. A comparação não demonstra superioridade definitiva ou desempenho em temporadas reservadas.
+O grid obteve o menor RPS médio no cenário principal, enquanto o PL global obteve Brier de vitória menor (0,7396 contra 0,8005). Esses são números da reprodução da v1.9. Em 29/12/2026, uma nova execução, já com as pastas novas, repetiu exatamente as mesmas previsões. Eles não são um teste de adoção sob a regra atual. A comparação não demonstra superioridade definitiva ou desempenho em temporadas reservadas.
 
 A documentação integral dessa entrega permanece no [histórico anterior à consolidação](https://github.com/Guili-Lopes/Projeto-Formula1/tree/88e277623844e30bc131d3b4cba217df959f1064/docs). As tags de legado também estão listadas no [README](../README.md). Comparações antigas que utilizaram universos de pilotos diferentes ou informações de temporadas posteriores não são evidência válida para seleção no protocolo atual.
 
-### Reprodução da Etapa 0
+### Como executar
 
 Com o ambiente descrito no [README](../README.md), na raiz do repositório:
 
 ~~~bash
-python -m src.etapa0.executar
+python -m src.f1_prediction.pipelines.baselines
 python -m pytest
 ~~~
 
-O comando original usa o corte `grid_final`. Para diagnóstico de outro corte, existe `python -m src.etapa0.executar --corte minutos:30`. Nesse caso, tratamentos dependentes de horário passam por outra conciliação; se algum grid era desconhecido no corte, a execução original para e informa os GPs. Não usar esse diagnóstico como substituto silencioso do cenário principal.
+O primeiro comando usa o corte `grid_final`. Para diagnóstico de outro corte, existe `python -m src.f1_prediction.pipelines.baselines --corte minutos:30`. Nesse caso, tratamentos dependentes de horário passam por outra conciliação; se algum grid era desconhecido no corte, a execução para e informa os GPs. Não usar esse diagnóstico como substituto silencioso do cenário principal.
 
-Esses comandos descrevem a versão disponível antes da migração de dados; deverão ser atualizados junto do código se a interface mudar. Não liberar anos reservados para reproduzir o desenvolvimento.
+Esses comandos deverão ser atualizados junto do código se a interface mudar. Não liberar anos reservados para reproduzir o desenvolvimento.
 
-| Módulo em `src/etapa0/` | Responsabilidade |
+| Módulo em `src/f1_prediction/` | Responsabilidade |
 | --- | --- |
-| `dados.py` e `pilotos.py` | Base, chaves, casos, cortes e proteção das temporadas reservadas |
-| `modelos.py` | Referências, ajuste usando o passado, probabilidades e simulação |
-| `metricas.py` | Métricas probabilísticas e de ordem |
-| `avaliacao.py` | Percurso cronológico da avaliação |
-| `controles.py` | Verificação contra valores de referência |
-| `relatorio.py` e `executar.py` | Relatórios e comando principal |
+| `data/race_table.py` e `data/drivers.py` | Base, chaves, casos, cortes e proteção das temporadas reservadas |
+| `data/openf1/` | Coleta e organização dos dados da OpenF1 |
+| `models/plackett_luce.py` | Plackett–Luce: ajuste usando o passado, probabilidades e simulação |
+| `models/baselines.py` | Previsões simples usadas como referência |
+| `evaluation/metrics.py` | Métricas probabilísticas e de ordem |
+| `evaluation/backtest.py` | Percurso cronológico da avaliação |
+| `evaluation/report.py` e `pipelines/baselines.py` | Relatórios e comando principal |
+| `experiments/` | Identificação de cada execução: configuração, ambiente e arquivos gerados |
 
-A execução cria um diretório em `artifacts/etapa_0/`, ignorado pelo Git. Nele são geradas a base de auditoria, as conciliações, os cortes UTC, os controles e os resultados por GP, piloto e temporada; `relatorio.md` resume os números, `inspecao_2024.md` permite conferir provas individualmente, `entradas.json` identifica os arquivos por hash e `manifest.json` registra o contexto da execução. O [dicionário](dados.md) detalha as saídas.
+A verificação contra os valores de referência fica em `tests/regression/`.
 
-A implementação para diante de casos não conciliados, linhas sem posição e sem status ou divergências nos controles acima da tolerância. Existem limitações de reconstrução de horários e de procedência dos CSVs que devem continuar visíveis.
+A execução cria um diretório em `artifacts/desenvolvimento/baselines/`, ignorado pelo Git. Nele são geradas a base de auditoria, as conciliações, os cortes UTC e os resultados por GP, piloto e temporada; `relatorio.md` resume os números, `inspecao_2024.md` permite conferir provas individualmente, `entradas.json` identifica os arquivos por hash e `manifest.json` registra o contexto da execução. O [dicionário](dados.md) detalha as saídas.
+
+A implementação para diante de casos não conciliados ou de linhas sem posição e sem status. Divergências nos valores de controle acima da tolerância fazem os testes falharem. Existem limitações de reconstrução de horários e de procedência dos CSVs que devem continuar visíveis.
 
 ## 7. Organização e reprodução dos experimentos
 
@@ -201,7 +205,7 @@ Para cada experimento, registrar:
 
 Nem toda execução será versionada com todos os arquivos. O índice preserva também falhas e resultados desfavoráveis; execuções que sustentam uma conclusão terão suas previsões, métricas e configuração versionadas para permitir reanálise. Artefatos locais precisam de cópia de segurança.
 
-Os notebooks devem oferecer leitura fluida: uma pergunta clara por seção, explicação curta e visualizações quando acrescentarem entendimento. Lógicas reutilizáveis pertencem ao código, e cada análise deve identificar a execução que está interpretando. Os notebooks introdutórios não dependem dos dados. O notebook de fontes acompanhará a migração de `data/`; os de modelos e resultados evoluirão conforme a implementação.
+Os notebooks devem oferecer leitura fluida: uma pergunta clara por seção, explicação curta e visualizações quando acrescentarem entendimento. Lógicas reutilizáveis pertencem ao código, e cada análise deve identificar a execução que está interpretando. Os notebooks introdutórios não dependem dos dados. O notebook de fontes já aponta para as pastas novas, e seu conteúdo será revisto com o tratamento dos dados; os de modelos e resultados evoluirão conforme a implementação.
 
 ## 8. Previsão de campeonato
 

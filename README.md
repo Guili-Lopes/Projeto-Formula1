@@ -31,7 +31,7 @@ A avaliação respeita a ordem cronológica: para prever uma prova, só se utili
 | [OpenF1](https://openf1.org/) | Fonte principal para evolução dos modelos e ampliação das informações disponíveis |
 | [FIA](https://www.fia.com/) | Regulamentos, classificação oficial e verificação de casos específicos |
 
-A organização dos dados está sendo revista. A [visão completa do projeto](docs/projeto.md) reúne os objetivos, as decisões e o plano de evolução. O [protocolo](docs/protocolo.md) define as regras de previsão e avaliação, o [dicionário](docs/dados.md) descreve os dados e o [registro de acesso às temporadas reservadas](docs/registro_acesso_reservados.md) documenta as restrições de uso.
+As pastas de dados já seguem a nova organização; a nova coleta da OpenF1 e a tabela tratada ainda serão feitas. A [visão completa do projeto](docs/projeto.md) reúne os objetivos, as decisões e o plano de evolução. O [protocolo](docs/protocolo.md) define as regras de previsão e avaliação, o [dicionário](docs/dados.md) descreve os dados e o [registro de acesso às temporadas reservadas](docs/registro_acesso_reservados.md) documenta as restrições de uso.
 
 ## Explore o projeto
 
@@ -85,7 +85,13 @@ Para executar os testes da implementação disponível:
 python -m pytest
 ```
 
-A base atual também contém o reprodutor da Etapa 0, com [instruções de reprodução](docs/projeto.md#reprodução-da-etapa-0). Os novos pipelines serão documentados conforme forem implementados.
+Para medir as previsões simples, que servem de comparação para os modelos:
+
+```bash
+python -m src.f1_prediction.pipelines.baselines
+```
+
+Os detalhes estão em [como executar](docs/projeto.md#como-executar). Os novos pipelines serão documentados conforme forem implementados.
 
 ## Versões anteriores
 

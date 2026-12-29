@@ -2,7 +2,7 @@
 
 [Visão do projeto](projeto.md) · [Dados e dicionário](dados.md) · [Registro de acesso](registro_acesso_reservados.md)
 
-Este documento define as regras que permitem comparar modelos de corrida sem alterar o problema entre experimentos. Consolida o protocolo v1.9 com as decisões posteriores de dezembro de 2026, incluindo a regra revisada de adoção. A implementação da Etapa 0 ainda corresponde à infraestrutura anterior; as extensões dos pipelines serão implementadas e testadas incrementalmente.
+Este documento define as regras que permitem comparar modelos de corrida sem alterar o problema entre experimentos. Consolida o protocolo v1.9 com as decisões posteriores de dezembro de 2026, incluindo a regra revisada de adoção. O código atual ainda corresponde à v1.9; as extensões dos pipelines serão implementadas e testadas incrementalmente.
 
 ## 1. Cenários, participantes e alvo
 
@@ -53,7 +53,7 @@ Uma avaliação retrospectiva não é uma previsão prospectiva. Para afirmar qu
 
 ## 3. Referências de comparação
 
-As referências simples da Etapa 0 são:
+As referências simples já implementadas são:
 
 | Referência | Informação |
 | --- | --- |
@@ -99,7 +99,7 @@ São N limiares para N+1 categorias; F_i(N) = 1 − P_i(S). Menor RPS é melhor.
 
 Avaliar calibração comparando as probabilidades previstas com frequências observadas, especialmente vitória, pódio e S; mostrar a quantidade de observações por faixa e explicitar a incerteza de amostras pequenas. Boa ordenação não implica boa calibração. A cobertura das faixas condicionais deve indicar quantos classificados foram considerados.
 
-As métricas da referência disponível estão em [metricas.py](../src/etapa0/metricas.py), e as distribuições em [modelos.py](../src/etapa0/modelos.py). Diagnósticos adicionais exigem implementação e validação próprias.
+As métricas disponíveis estão em [metrics.py](../src/f1_prediction/evaluation/metrics.py). As distribuições estão em [plackett_luce.py](../src/f1_prediction/models/plackett_luce.py) e [baselines.py](../src/f1_prediction/models/baselines.py). Diagnósticos adicionais exigem implementação e validação próprias.
 
 ## 5. Comparações controladas e incerteza
 
@@ -152,4 +152,4 @@ Priorizar testes automatizados para:
 - ajuste cronológico e ausência de informação futura;
 - conciliação de fontes, controles de reproduções e bloqueio de acesso a anos reservados.
 
-A versão atual da Etapa 0 é histórica, com limites próprios. O protocolo deve evoluir junto com o código, de maneira explícita, sem mudar as regras silenciosamente em resposta a resultados desfavoráveis.
+A versão atual do código reproduz a v1.9, com limites próprios. O protocolo deve evoluir junto com o código, de maneira explícita, sem mudar as regras silenciosamente em resposta a resultados desfavoráveis.
