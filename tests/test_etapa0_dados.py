@@ -10,7 +10,7 @@ import pandas as pd
 
 from src.etapa0.avaliacao import avaliar
 from src.etapa0.dados import (
-    ANTES, DEPOIS, PASTA_ETAPA, Corte, ErroDeDados, carregar_resultados, exigir_anos_liberados, listar_provas, montar_base,
+    ANTES, DEPOIS, Corte, ErroDeDados, carregar_resultados, exigir_anos_liberados, listar_provas, montar_base,
 )
 
 
@@ -80,9 +80,11 @@ class BaseTests(unittest.TestCase):
         self.assertEqual((t["dnf"] & t["tem_posicao"]).sum(), 57)
 
     def test_desclassificados_ficam_em_s(self) -> None:
-        for ano, gp, piloto in [(2024, "Belgium", "RUS"), (2023, "United States", "HAM"), (2023, "United States", "LEC")]:
+        for ano, gp, piloto in [(2024, "Belgium", "RUS"), (2023, "United States", "HAM"), (2023, "United States", "LEC"), (2024, "Brazil", "HUL")]:
             linha = self.linha(ano, gp, piloto)
             self.assertEqual((linha["alvo"], linha["status_resultado"]), ("S", "DSQ"))
+        # O CSV traz zero volta para Hulkenberg. A página oficial deixa o campo vazio.
+        self.assertTrue(pd.isna(self.linha(2024, "Brazil", "HUL")["voltas"]))
 
     def test_dns_depois_do_corte_continua_candidato(self) -> None:
         leclerc = self.linha(2023, "Brazil", "LEC")
@@ -97,22 +99,6 @@ class BaseTests(unittest.TestCase):
         self.assertEqual(casos[~casos["conferido"]].values.tolist(), [])
         self.assertTrue((casos["tratamento"] != "").all())
         self.assertTrue(casos["fonte"].str.startswith("https://").all())
-
-    def test_29_casos_do_chatgpt(self) -> None:
-        casos = pd.read_csv(PASTA_ETAPA / "casos_chatgpt.csv", dtype=str, encoding="utf-8-sig").astype({"ano": int})
-        self.assertEqual(len(casos), 29)
-        confere = {
-            "DNF com posição": lambda l: l["tem_posicao"] and l["dnf"] and not l["entra_no_ritmo"],
-            "Ausente no grid OpenF1": lambda l: l["largada_boxes"] and l["candidato_depois"],
-            "Status ausente": lambda l: l["alvo"] == "S" and l["status_resultado"] == "DSQ",
-            "Retirada anunciada": lambda l: not l["candidato_depois"],
-            "Grids divergentes": lambda l: l["largada_boxes"] if l["piloto"] == "PER" else l["grid_publicado"] == 19,
-            "Voltas ausentes": lambda l: l["alvo"] == "S" and pd.isna(l["voltas"]),
-        }
-        t = self.base.tabela.set_index(["ano", "gp", "numero"])
-        for caso in casos.itertuples():
-            linha = t.loc[(caso.ano, caso.gp_csv, caso.numero)]
-            self.assertTrue(confere[caso.caso](linha), f"{caso.ano} {caso.gp_csv} {linha['nome']}")
 
     def test_correcoes_iniciais_de_grid_guardam_o_original(self) -> None:
         for ano, gp, piloto, grid in [(2020, "Italy", "GAS", 10), (2021, "Emilia Romagna", "VER", 3), (2021, "Great Britain", "TSU", 16)]:

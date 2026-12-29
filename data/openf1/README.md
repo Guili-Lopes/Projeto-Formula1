@@ -12,7 +12,7 @@ OpenF1 API ──► sincronizador central ──► raw/<ano>/ ──► proces
 ## Cobertura
 
 Os arquivos vão de 2023 a 2025. A OpenF1 começa em 2023. Para as temporadas
-anteriores, use os CSVs de `data/Season<ano>/`.
+anteriores, use os CSVs de `data/formula1-datasets/Season<ano>/`.
 
 **Temporadas reservadas.** 2025 só serve para conferir o modelo depois que as
 escolhas forem congeladas. 2026 é o teste final: não baixe nem abra os

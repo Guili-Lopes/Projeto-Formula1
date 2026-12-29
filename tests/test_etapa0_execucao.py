@@ -56,7 +56,7 @@ class ExecucaoTests(unittest.TestCase):
         self.assertEqual((manifesto["status"], manifesto["config_sources"]), ("success", ["corte=grid_final"]))
         self.assertIn(manifesto["run_id"], (self.pasta / "relatorio.md").read_text(encoding="utf-8"))
         entradas = {e["arquivo"] for e in json.loads((self.pasta / "entradas.json").read_text(encoding="utf-8"))}
-        self.assertTrue({"data/etapa_0/casos_etapa_0.csv", "src/etapa0/modelos.py"} <= entradas)
+        self.assertTrue({"data/reference/corrections.csv", "src/etapa0/modelos.py"} <= entradas)
         self.assertFalse([e for e in entradas if "2025" in e or "2026" in e])
 
     def test_execucao_que_falha_registra_o_erro(self) -> None:

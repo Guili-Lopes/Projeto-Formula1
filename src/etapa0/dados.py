@@ -4,8 +4,8 @@ src/etapa0/dados.py
 Responsabilidade única: montar a tabela por piloto e GP, de 2019 a 2024.
 
 Os CSVs históricos não são alterados. As correções vêm de
-``data/etapa_0/casos_etapa_0.csv``, com fonte, e os cortes de
-``data/etapa_0/corridas.csv``.
+``data/reference/corrections.csv``, com fonte, e os cortes de
+``data/reference/race_times.csv``.
 
 A tabela separa o que era conhecido no corte (``Entrada``) do que só se sabe
 depois da corrida (``Resultado``). As previsões recebem a ``Entrada`` da prova
@@ -24,8 +24,8 @@ import pandas as pd
 from src.etapa0.pilotos import DRIVER_ABBREV
 
 RAIZ = Path(__file__).resolve().parents[2]
-PASTA_DADOS = RAIZ / "data"
-PASTA_ETAPA = PASTA_DADOS / "etapa_0"
+PASTA_DADOS = RAIZ / "data" / "formula1-datasets"
+PASTA_REFERENCIA = RAIZ / "data" / "reference"
 REGISTRO_RESERVADOS = RAIZ / "docs" / "registro_acesso_reservados.md"
 
 ANOS = (2019, 2020, 2021, 2022, 2023, 2024)
@@ -103,7 +103,7 @@ def carregar_resultados(pasta: Path = PASTA_DADOS, anos: Iterable[int] = ANOS) -
             "grid_csv": bruto["Starting Grid"],
             "voltas_csv": bruto["Laps"],
             "status_csv": bruto[status],
-            "arquivo": arquivo.relative_to(pasta.parent).as_posix(),
+            "arquivo": arquivo.relative_to(pasta.parents[1]).as_posix(),
         }))
     tabela = pd.concat(partes, ignore_index=True)
     sem_codigo = sorted(tabela.loc[tabela["piloto"].isna(), "nome"].unique())
@@ -112,16 +112,16 @@ def carregar_resultados(pasta: Path = PASTA_DADOS, anos: Iterable[int] = ANOS) -
     return tabela
 
 
-def carregar_casos(pasta: Path = PASTA_ETAPA) -> pd.DataFrame:
+def carregar_casos(pasta: Path = PASTA_REFERENCIA) -> pd.DataFrame:
     """Lê os casos com tratamento e fonte."""
-    casos = _ler_csv(pasta / "casos_etapa_0.csv")
+    casos = _ler_csv(pasta / "corrections.csv")
     casos["ano"] = casos["ano"].astype(int)
     return casos
 
 
-def carregar_corridas(pasta: Path = PASTA_ETAPA) -> pd.DataFrame:
+def carregar_corridas(pasta: Path = PASTA_REFERENCIA) -> pd.DataFrame:
     """Lê os horários em UTC de cada GP."""
-    corridas = _ler_csv(pasta / "corridas.csv")
+    corridas = _ler_csv(pasta / "race_times.csv")
     return corridas.astype({"ano": int, "rodada": int})
 
 
@@ -260,7 +260,7 @@ def montar_base(
     for r in resultados.to_dict("records"):
         corrida = por_gp.get((r["ano"], r["gp"]))
         if corrida is None or corrida["rodada"] != r["rodada"]:
-            raise ErroDeDados(f"{r['ano']} {r['gp']}: GP sem horário em corridas.csv")
+            raise ErroDeDados(f"{r['ano']} {r['gp']}: GP sem horário em race_times.csv")
         linhas[(r["ano"], r["gp"], r["numero"])] = r | {
             "grid_publicado": _inteiro(r["grid_csv"]),
             "largada_boxes": False,

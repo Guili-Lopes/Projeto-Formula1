@@ -22,7 +22,7 @@ import pandas as pd
 
 from src.etapa0.avaliacao import avaliar, resumir
 from src.etapa0.controles import conferir_controles
-from src.etapa0.dados import ANOS, CENARIOS, PASTA_DADOS, PASTA_ETAPA, RAIZ, Corte, _arquivo_de_resultados, montar_base
+from src.etapa0.dados import ANOS, CENARIOS, PASTA_DADOS, PASTA_REFERENCIA, RAIZ, Corte, _arquivo_de_resultados, montar_base
 from src.etapa0.relatorio import escrever_inspecao, escrever_relatorio
 from src.experiments.artifact_store import ArtifactStore
 from src.experiments.manifest import RunManifest
@@ -33,7 +33,7 @@ SEMENTE = 42
 
 def _entradas() -> list[dict]:
     """Impressão digital de cada arquivo de dados e de código da etapa."""
-    arquivos = [_arquivo_de_resultados(PASTA_DADOS, ano) for ano in ANOS] + sorted(PASTA_ETAPA.glob("*.csv"))
+    arquivos = [_arquivo_de_resultados(PASTA_DADOS, ano) for ano in ANOS] + sorted(PASTA_REFERENCIA.glob("*.csv"))
     arquivos += sorted(Path(__file__).parent.glob("*.py"))
     return [{"arquivo": a.relative_to(RAIZ).as_posix(), "sha256": hashlib.sha256(a.read_bytes()).hexdigest()} for a in arquivos]
 

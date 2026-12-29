@@ -3,7 +3,7 @@ src/etapa0/controles.py
 =======================
 Responsabilidade única: conferir o Python contra os valores de controle.
 
-``data/etapa_0/controle_por_gp.csv`` guarda, GP a GP, os valores calculados
+``tests/fixtures/expected_values_by_race.csv`` guarda, GP a GP, os valores calculados
 antes por scripts independentes em Node. São três grupos:
 
     inicial  só as três correções de grid conhecidas no começo do projeto
@@ -18,7 +18,7 @@ import pandas as pd
 
 from src.etapa0 import modelos
 from src.etapa0.avaliacao import ANOS_AVALIADOS, avaliar, medir
-from src.etapa0.dados import DEPOIS, PASTA_ETAPA, Base, carregar_casos, listar_provas, montar_base
+from src.etapa0.dados import DEPOIS, RAIZ, Base, carregar_casos, listar_provas, montar_base
 
 TOLERANCIA = 1e-5
 CORRECOES_INICIAIS = {
@@ -49,7 +49,7 @@ def _grid_com_escala_fixa(base: Base, escalas: np.ndarray) -> pd.DataFrame:
 
 def conferir_controles(base: Base) -> pd.DataFrame:
     """Compara cada coluna de controle com o valor calculado aqui."""
-    controle = pd.read_csv(PASTA_ETAPA / "controle_por_gp.csv", encoding="utf-8-sig")
+    controle = pd.read_csv(RAIZ / "tests" / "fixtures" / "expected_values_by_race.csv", encoding="utf-8-sig")
     inicial = base_inicial()
     tabelas = {
         "inicial_grid_B": avaliar(inicial, DEPOIS, ["grid"], ajuste="B")[0],
