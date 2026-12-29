@@ -1,11 +1,11 @@
 # Camada de dados OpenF1
 
 Esta pasta é a **única origem de dados OpenF1** do projeto. Nenhum modelo chama
-a API diretamente: só o sincronizador, em `src/data_openf1/sync.py`, faz isso.
+a API diretamente: só o sincronizador, em `src/f1_prediction/data/openf1/sync.py`, faz isso.
 
 ```
 OpenF1 API ──► sincronizador central ──► raw/<ano>/ ──► processed/
-                (src.data_openf1.sync)                     ▲
+                (src.f1_prediction.data.openf1.sync)                     ▲
                                                            └── manifests/
 ```
 
@@ -49,22 +49,22 @@ corrida e não podem entrar na previsão dela.
 
 ```bash
 # Sincronização completa de um intervalo (precisa de rede)
-python -m src.data_openf1.sync --start-year 2023 --end-year 2024 --profile core
+python -m src.f1_prediction.data.openf1.sync --start-year 2023 --end-year 2024 --profile core
 
 # Perfil full (acrescenta laps, position e intervals, que têm alto volume)
-python -m src.data_openf1.sync --start-year 2024 --end-year 2024 --profile full
+python -m src.f1_prediction.data.openf1.sync --start-year 2024 --end-year 2024 --profile full
 
 # Baixar somente o que falta
-python -m src.data_openf1.sync --start-year 2023 --end-year 2024 --incremental
+python -m src.f1_prediction.data.openf1.sync --start-year 2023 --end-year 2024 --incremental
 
 # Baixar tudo de novo
-python -m src.data_openf1.sync --start-year 2024 --end-year 2024 --force-refresh
+python -m src.f1_prediction.data.openf1.sync --start-year 2024 --end-year 2024 --force-refresh
 
 # Refazer as tabelas com os arquivos locais, sem rede
-python -m src.data_openf1.sync --start-year 2023 --end-year 2024 --from-local-cache
+python -m src.f1_prediction.data.openf1.sync --start-year 2023 --end-year 2024 --from-local-cache
 
 # Refazer também a tabela de contexto das corridas
-python -m src.data_openf1.sync --start-year 2023 --end-year 2024 --from-local-cache --rebuild-context
+python -m src.f1_prediction.data.openf1.sync --start-year 2023 --end-year 2024 --from-local-cache --rebuild-context
 ```
 
 Perfis: `core` = drivers, session_result, starting_grid, race_control,
@@ -85,4 +85,4 @@ Uma temporada em andamento fica `parcial` e pode ser atualizada com
 ## Modo offline
 
 Com `OPENF1_OFFLINE=1`, qualquer chamada à API é bloqueada no cliente
-(`src/data_openf1/client.py`) e registrada em log. Os testes rodam sempre assim.
+(`src/f1_prediction/data/openf1/client.py`) e registrada em log. Os testes rodam sempre assim.
