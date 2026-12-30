@@ -81,7 +81,8 @@ Em 29/12/2026, as duas fontes foram comparadas linha a linha, e as diferenças f
 
 - **O grid da Sprint da Bélgica na Formula1 Datasets traz a ordem de chegada da corrida de domingo.** A Sprint é no sábado: usar essa coluna levaria o resultado para dentro da previsão.
 - Os erros continuam nos arquivos originais. Em `corrections.csv` entram só os que mudam o grid: Hülkenberg e as 22 largadas dos boxes do grid final da FIA.
-- Lawson também largou dos boxes na Austrália, mas o aviso da FIA saiu às 14:02, dois minutos depois do grid final. Pela regra do corte, ele conta em 18º.
+- Lawson também largou dos boxes na Austrália, mas o aviso da FIA foi publicado às 14:07, seis minutos depois do grid final. Pela regra do corte, ele conta em 18º. Nas outras 23 corridas, a FIA não publicou nada entre o grid final e a largada.
+- A hora do grid final é a da [lista de documentos da FIA](https://www.fia.com/documents/championships/fia-formula-one-world-championship-14/season/season-2025-2071). A hora impressa no documento pode ser até um minuto menor.
 - Em 2025, o grid final saiu cerca de uma hora antes da largada. De 2022 a 2024, saía cerca de duas horas antes.
 - O documento da FIA com o resultado da Áustria não tem texto legível. Nessa corrida, vale a concordância entre as duas fontes.
 
