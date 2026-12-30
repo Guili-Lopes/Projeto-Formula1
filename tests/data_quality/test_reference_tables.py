@@ -1,4 +1,4 @@
-"""Tabelas feitas à mão em data/reference: as linhas de 2025 batem com o CSV e ficam fora da base."""
+"""Tabelas feitas à mão em data/reference: horários conferidos com a OpenF1 e linhas de 2025 com o CSV."""
 
 from __future__ import annotations
 
@@ -22,13 +22,41 @@ def casos_2025() -> list[dict]:
     return casos[casos["ano"] == 2025].to_dict("records")
 
 
-def test_todo_gp_de_2025_tem_horarios_em_ordem(corridas_2025):
-    horarios = carregar_corridas()
-    horarios = horarios[horarios["ano"] == 2025]
-    assert list(horarios["gp"]) == list(dict.fromkeys(gp for gp, _ in corridas_2025))
-    assert list(horarios["rodada"]) == list(range(1, 25))
-    classificacao, grid, largada = (pd.to_datetime(horarios[c], utc=True) for c in ("classificacao_utc", "grid_final_publicado_utc", "largada_utc"))
-    assert (classificacao < grid).all() and (grid < largada).all()
+def horarios() -> pd.DataFrame:
+    tabela = carregar_corridas()
+    colunas = ["classificacao_utc", "grid_final_publicado_utc", "largada_utc"]
+    tabela[colunas] = tabela[colunas].apply(pd.to_datetime, utc=True)  # vazio vira NaT
+    return tabela
+
+
+def test_todo_gp_tem_horarios_em_ordem_e_pagina_de_origem():
+    tabela = horarios()
+    assert len(tabela) == 152
+    assert (tabela["classificacao_utc"] < tabela["largada_utc"]).all()
+    sem_grid = tabela["grid_final_publicado_utc"].isna()  # a FIA não lista o documento
+    assert tabela.loc[sem_grid, ["ano", "gp"]].values.tolist() == [[2021, "Great Britain"]]
+    com_grid = tabela[~sem_grid]
+    assert com_grid["grid_final_publicado_utc"].between(com_grid["classificacao_utc"], com_grid["largada_utc"], inclusive="neither").all()
+    assert tabela["url_horarios"].is_unique
+    assert all(url.startswith(f"https://www.formula1.com/en/racing/{ano}/") for url, ano in zip(tabela["url_horarios"], tabela["ano"]))
+
+
+@pytest.mark.parametrize("ano", [2023, 2024, 2025])
+@pytest.mark.parametrize("sessao, coluna", [("Race", "largada_utc"), ("Qualifying", "classificacao_utc")])
+def test_horarios_batem_com_a_openf1(ano, sessao, coluna):
+    tabela = horarios().query("ano == @ano")
+    sessoes = pd.read_csv(PASTA_DADOS.parent / "openf1" / str(ano) / "sessions.csv").query("not is_cancelled and session_name == @sessao")
+    openf1 = sorted(pd.to_datetime(sessoes["date_start"], utc=True))
+    assert len(openf1) == len(tabela)
+    diferentes = {gp: hora - nossa for gp, nossa, hora in zip(tabela["gp"], tabela[coluna], openf1) if hora != nossa}
+    # Austrália 2023: a OpenF1 usa no sábado o fuso de domingo, já sem o horário de verão.
+    assert diferentes == ({"Australia": pd.Timedelta(hours=1)} if (ano, sessao) == (2023, "Qualifying") else {})
+
+
+def test_2025_tem_os_24_gps_na_ordem_do_csv(corridas_2025):
+    tabela = horarios().query("ano == 2025")
+    assert list(tabela["gp"]) == list(dict.fromkeys(gp for gp, _ in corridas_2025))
+    assert list(tabela["rodada"]) == list(range(1, 25))
 
 
 def test_cada_correcao_de_2025_guarda_o_valor_original(corridas_2025):

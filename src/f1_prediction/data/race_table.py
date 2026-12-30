@@ -200,8 +200,6 @@ def _aplicar_caso(caso: pd.Series, linha: dict, corte: pd.Timestamp) -> None:
     elif tipo == "BOXES_NO_GRID":
         linha["largada_boxes"] = True
         linha["grid_publicado"] = _inteiro(caso["grid_oficial"])
-    elif tipo == "BOXES_SO_NA_JOLPICA":
-        linha["largada_boxes"] = conhecido if hora is not None else caso["largada_boxes"] == "1"
     elif tipo == "GRID_REVISADO_APOS_CORTE":
         linha["grid_publicado"] = _inteiro(caso["grid_oficial"] if conhecido else caso["grid_no_corte"])
         linha["largada_boxes"] = linha["grid_publicado"] is None
@@ -345,7 +343,6 @@ def _conciliar(casos: pd.DataFrame, tabela: pd.DataFrame) -> pd.DataFrame:
                 "DNS": l["alvo"] == "S" and l["status_resultado"] == "DNS" and l["candidato_depois"],
                 "DSQ": l["alvo"] == "S" and l["status_resultado"] == "DSQ",
                 "BOXES_NO_GRID": l["largada_boxes"],
-                "BOXES_SO_NA_JOLPICA": l["largada_boxes"] == (caso["largada_boxes"] == "1"),
                 "GRID_REVISADO_APOS_CORTE": grid == _inteiro(caso["grid_no_corte"]) and not l["largada_boxes"],
                 "GRID_DIVERGENTE": grid == _inteiro(caso["grid_oficial"]),
                 "GRID_DIVERGENTE_BOXES": grid == _inteiro(caso["grid_oficial"]) and l["largada_boxes"],

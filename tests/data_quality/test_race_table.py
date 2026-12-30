@@ -93,9 +93,9 @@ class BaseTests(unittest.TestCase):
 
     # -- casos --------------------------------------------------------------
 
-    def test_165_casos_com_tratamento_e_fonte(self) -> None:
+    def test_153_casos_com_tratamento_e_fonte(self) -> None:
         casos = self.base.conciliacao
-        self.assertEqual(len(casos), 165)
+        self.assertEqual(len(casos), 153)
         self.assertEqual(casos[~casos["conferido"]].values.tolist(), [])
         self.assertTrue((casos["tratamento"] != "").all())
         self.assertTrue(casos["fonte"].str.startswith("https://").all())
@@ -117,6 +117,18 @@ class BaseTests(unittest.TestCase):
                 self.assertGreater(prova.loc[boxes, "grid_modelo"].min(), prova.loc[~boxes, "grid_modelo"].max(), f"{ano} {gp}")
         # Com a vaga de Albon vazia, Zhou larga em 19º entre 19 candidatos. Sainz, nos boxes, vem depois.
         self.assertEqual([self.linha(2024, "Brazil", p)["grid_modelo"] for p in ("ZHO", "SAI")], [19, 20])
+
+    def test_boxes_contam_so_se_a_fia_decidiu_antes_do_grid_final(self) -> None:
+        cortes = self.base.corridas.set_index(["ano", "gp"])["corte_depois_utc"]
+        for gp, piloto in [("China", "ALB"), ("Azerbaijan", "RAI")]:
+            linha = self.linha(2019, gp, piloto)
+            self.assertEqual((linha["largada_boxes"], linha["grid_modelo"]), (True, 20))
+            self.assertLess(pd.Timestamp(linha["publicado_em_utc"]), cortes[(2019, gp)])
+            self.assertIn("https://www.fia.com/", linha["fonte_do_caso"])
+        # Estes foram para os boxes depois do grid final e contam na posição do grid.
+        for ano, gp, piloto, grid in [(2020, "Turkey", "RUS", 20), (2021, "Bahrain", "PER", 11), (2022, "Miami", "STR", 10)]:
+            linha = self.linha(ano, gp, piloto)
+            self.assertEqual((linha["largada_boxes"], linha["grid_modelo"]), (False, grid))
 
     # -- linhas ambíguas ----------------------------------------------------
 

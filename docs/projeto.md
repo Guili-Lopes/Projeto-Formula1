@@ -64,8 +64,7 @@ A fundamentação bibliográfica está catalogada em [artigos/](../artigos/). Os
 | --- | --- |
 | [Formula1 Datasets](https://github.com/toUpperCase78/formula1-datasets) | Primeiro conjunto histórico utilizado e base de referência |
 | [OpenF1](https://openf1.org/) | Fonte de dados para atualizar e enriquecer o projeto, de 2023 em diante; coleta refeita em 29/12/2026 e comparada com os CSVs |
-| [FIA](https://www.fia.com/) e [Fórmula 1](https://www.formula1.com/) | Evidências oficiais para classificação, grid, regulamentos e correções |
-| Jolpica | Usada só na conferência inicial do calendário e do grid; sai no tratamento dos dados |
+| [FIA](https://www.fia.com/) e [Fórmula 1](https://www.formula1.com/) | Evidências oficiais para horários, classificação, grid, regulamentos e correções |
 
 A organização acordada preserva o histórico de origem em `data/formula1-datasets/`, os dados da API em `data/openf1/`, informações produzidas pelo projeto em `data/reference/` e uma tabela tratada em `data/processed/`. Somente essa última camada será consumida diretamente pelos novos modelos. A organização e seu contrato de dados estão em [dados.md](dados.md). As três primeiras pastas já estão no lugar; a tabela tratada ainda será feita.
 

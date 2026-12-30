@@ -10,7 +10,7 @@ Este documento descreve a organização acordada para os dados e as convenções
 data/
 ├── formula1-datasets/   Season2019 a Season2025, nomes da fonte
 ├── openf1/              Dados da API, de 2023 a 2025, um arquivo por tipo e ano
-├── reference/           Informações produzidas pelo projeto: horários e 188 correções
+├── reference/           Informações produzidas pelo projeto: horários e 176 correções
 ├── processed/           Tabela canônica tratada, única camada lida pelos novos modelos
 └── manifest.json        Origem, data e impressão digital de cada arquivo baixado
 ~~~
@@ -34,8 +34,7 @@ As fontes de pequeno volume ficam versionadas para permitir a reprodução quand
 | [Formula1 Datasets](https://github.com/toUpperCase78/formula1-datasets) | Histórico de resultados e outros registros por temporada, primeira fonte usada pelo projeto |
 | [OpenF1](https://openf1.org/) | Informações obtidas por API sobre eventos e sessões, de 2023 em diante. Coleta refeita em 29/12/2026, de 2023 a 2025, e comparada com os CSVs. O site permite uso pessoal, de estudo e de pesquisa, sem fim comercial |
 | FIA | Grid final, documentos e regulamentos oficiais |
-| Fórmula 1 | Classificações, grids e notas oficiais |
-| Jolpica | Usada só na conferência inicial do calendário e do grid; sai no tratamento dos dados |
+| Fórmula 1 | Horários das sessões, classificações, grids e notas oficiais |
 
 Em 29/12/2026, os 34 arquivos de 2019 a 2024 foram comparados com os da Formula1 Datasets: o conteúdo é igual, e só muda o fim de linha. No mesmo dia, os oito arquivos de 2025 foram trocados pelos da fonte, na versão de 19/12/2026 (commit `6800e53`), e [conferidos com a FIA](#conferência-de-2025). A fonte declara licença GPL-3.0; a data da extração original não foi registrada. O catálogo anterior também mencionava [Kaggle](https://www.kaggle.com/datasets/rohanrao/formula-1-world-championship-1950-2020), que nenhum arquivo atual usa. Os hashes de `entradas.json` identificam a cópia efetivamente lida em cada execução.
 
@@ -86,6 +85,18 @@ Em 29/12/2026, as duas fontes foram comparadas linha a linha, e as diferenças f
 - Em 2025, o grid final saiu cerca de uma hora antes da largada. De 2022 a 2024, saía cerca de duas horas antes.
 - O documento da FIA com o resultado da Áustria não tem texto legível. Nessa corrida, vale a concordância entre as duas fontes.
 
+### Horários das sessões
+
+Os horários de `race_times.csv` estão em UTC, com uma linha por GP de 2019 a 2025.
+
+| Coluna | De onde vem |
+| --- | --- |
+| `classificacao_utc` e `largada_utc` | Página do GP no site oficial da Fórmula 1, com endereço em `url_horarios`, lida em 30/12/2026 |
+| `grid_final_publicado_utc` | Hora em que a FIA publicou o grid final, com endereço em `url_grid` e data da consulta em `consultado_em` |
+
+- De 2023 a 2025, os horários do site batem com os da OpenF1, menos a classificação da Austrália de 2023. Nela, a OpenF1 erra por uma hora: usa o fuso de domingo, já sem o horário de verão.
+- Quando há atraso, o site nem sempre mostra a hora real. Em Singapura 2022, mostra; em Mônaco 2022, mostra a prevista, embora a largada tenha atrasado mais de uma hora. Isso não muda as previsões do cenário principal, porque o corte é a publicação do grid.
+
 ### Arquivos lidos hoje
 
 Os caminhos abaixo são os que o código lê hoje. Não indicam que todas as temporadas existentes nesses diretórios foram autorizadas.
@@ -93,7 +104,7 @@ Os caminhos abaixo são os que o código lê hoje. Não indicam que todas as tem
 | Arquivo de origem | Granularidade | Função |
 | --- | --- | --- |
 | `data/formula1-datasets/SeasonAAAA/*raceResults.csv` | Piloto por corrida | Seis arquivos lidos entre 2019–2024; preservar colocações e capitalização |
-| `data/reference/race_times.csv` | Ano e rodada, com 2025 | Horários UTC, indicadores de reconstrução, links e datas de consulta |
+| `data/reference/race_times.csv` | Ano e rodada, com 2025 | Horários UTC, documento do grid final, endereços e data de consulta |
 | `data/reference/corrections.csv` | Ocorrência, com 2025 | Valor original, verificação, tratamento, fonte e momento da decisão |
 | `tests/fixtures/expected_values_by_race.csv` | GP | Referências independentes de conferência, lidas só pelos testes; nunca usar como preditor |
 
@@ -194,8 +205,9 @@ Na rodada 21 de 2024, ALB e STR estavam entre os candidatos antes da classifica�
 
 ## 6. Qualidade, disponibilidade e limites
 
-- Os horários de classificação de 2019–2021 que tinham somente a data foram reconstruídos no início do dia. A reconstrução deve continuar marcada, sem precisão artificial. O grid final da Grã-Bretanha de 2021 foi reconstruído como uma hora antes da volta de apresentação. A avaliação histórica registra a sensibilidade a essa limitação.
-- Os 188 casos tratados, 165 de 2019 a 2024 e 23 de 2025, são ocorrências, não pilotos distintos.
+- O corte da Grã-Bretanha de 2021 é o único reconstruído: uma hora antes da volta de apresentação, porque a FIA não lista o grid final desse GP. A reconstrução deve continuar marcada. A avaliação histórica registra a sensibilidade a essa limitação.
+- Os 176 casos tratados, 153 de 2019 a 2024 e 23 de 2025, são ocorrências, não pilotos distintos.
+- Entre 2020 e 2022, onze largadas dos boxes surgiram só depois do grid final, como a de Pérez no Bahrein em 2021. Pela regra do corte, esses pilotos contam na posição do grid, e os casos não entram em `corrections.csv`.
 - Os rótulos DNF, DNS e DSQ devem ser auditados antes de criar modelos individuais de risco. Um DNF classificado não deve virar S.
 - Preservar as chaves de evento, sessão e participante ao consolidar OpenF1 e manter diferenciação entre corrida, Sprint, treinos e classificações. Não usar medições, clima observado ou incidentes posteriores ao corte.
 - Verificar duplicatas, tipos, nulidade, fusos, junções, cobertura, normalização de probabilidades, disponibilidade temporal e conciliação de casos. Registrar as exclusões.
