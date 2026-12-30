@@ -149,7 +149,7 @@ Havia uma quarta previsão simples, pela posição no GP anterior (0,15441 e 0,1
 
 O grid obteve o menor RPS médio no cenário principal, enquanto o PL global obteve Brier de vitória menor (0,7396 contra 0,8005). Esses são números da reprodução da v1.9. Novas execuções repetiram exatamente as mesmas previsões em 29/12/2026, já com as pastas novas, e em 30/12/2026, lendo só a tabela única.
 
-A documentação integral dessa entrega permanece no [histórico anterior à consolidação](https://github.com/Guili-Lopes/Projeto-Formula1/tree/88e277623844e30bc131d3b4cba217df959f1064/docs). As tags de legado também estão listadas no [README](../README.md). Comparações antigas que utilizaram universos de pilotos diferentes ou informações de temporadas posteriores não são evidência válida para seleção no protocolo atual.
+A documentação integral dessa entrega permanece no [histórico anterior à consolidação](https://github.com/Guili-Lopes/Projeto-Formula1/tree/88e277623844e30bc131d3b4cba217df959f1064/docs). O código anterior está nas tags `legado/` do Git. Comparações antigas que utilizaram universos de pilotos diferentes ou informações de temporadas posteriores não são evidência válida para seleção no protocolo atual.
 
 ### A conta do grid e da média das cinco últimas
 
@@ -178,9 +178,10 @@ O PL global é, portanto, o adversário a vencer antes da classificação. Depoi
 
 ### Como executar
 
-Com o ambiente descrito no [README](../README.md), na raiz do repositório:
+Com Python 3.12, na raiz do repositório:
 
 ~~~bash
+python -m pip install -r requirements.txt
 python -m src.f1_prediction.pipelines.baselines
 python -m pytest
 ~~~
@@ -246,7 +247,7 @@ Para cada experimento, registrar:
 
 Nem toda execução será versionada com todos os arquivos. O índice preserva também falhas e resultados desfavoráveis; execuções que sustentam uma conclusão terão suas previsões, métricas e configuração versionadas para permitir reanálise. Artefatos locais precisam de cópia de segurança.
 
-Os notebooks devem oferecer leitura fluida: uma pergunta clara por seção, explicação curta e visualizações quando acrescentarem entendimento. Lógicas reutilizáveis pertencem ao código, e cada análise deve identificar a execução que está interpretando. Os notebooks introdutórios não dependem dos dados. O notebook de fontes já aponta para as pastas novas, e seu conteúdo será revisto com o tratamento dos dados; os de modelos e resultados evoluirão conforme a implementação.
+Os notebooks devem oferecer leitura fluida: uma pergunta clara por seção, explicação curta e visualizações quando acrescentarem entendimento. Lógicas reutilizáveis pertencem ao código, e cada análise deve identificar a execução que está interpretando. Os notebooks introdutórios não dependem dos dados. O notebook de fontes já aponta para as pastas novas, mas ainda não explica a tabela única; os de modelos e resultados evoluirão conforme a implementação.
 
 ## 8. Previsão de campeonato
 
