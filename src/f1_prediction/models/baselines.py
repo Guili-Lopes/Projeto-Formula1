@@ -1,10 +1,10 @@
 """
 src/f1_prediction/models/baselines.py
 =====================================
-Responsabilidade única: calcular as previsões simples que servem de comparação.
+Responsabilidade única: calcular as três previsões simples, o adversário de todo modelo.
 
-Cada uma usa uma informação só: nenhuma (uniforme), o GP anterior, a média das
-últimas cinco participações ou o grid. Um modelo novo precisa vencê-las.
+Cada uma usa no máximo uma informação: nenhuma (todos iguais), a média das cinco
+últimas participações ou o grid.
 """
 
 from __future__ import annotations
@@ -16,18 +16,8 @@ from src.f1_prediction.models.plackett_luce import Previsao, acumulada_exata, aj
 
 
 # ---------------------------------------------------------------------------
-# REFERÊNCIAS POR ESCALA: GP ANTERIOR, MÉDIA DAS ÚLTIMAS CINCO E GRID
+# MÉDIA DAS CINCO ÚLTIMAS E GRID
 # ---------------------------------------------------------------------------
-
-def x_gp_anterior(entrada: Entrada, historico: list[Prova]) -> np.ndarray | None:
-    """Posição no GP anterior. S e ausentes recebem o último lugar mais um."""
-    if not historico:
-        return None
-    anterior = historico[-1]
-    ultimo = len(anterior.entrada.pilotos) + 1
-    posicao = dict(zip(anterior.entrada.pilotos, anterior.resultado.posicao))
-    return np.array([posicao.get(piloto, 0) or ultimo for piloto in entrada.pilotos], dtype=float)
-
 
 def x_media_5(entrada: Entrada, historico: list[Prova]) -> np.ndarray | None:
     """Média das últimas cinco participações, com S valendo N + 1. Estreante recebe N + 1."""
@@ -64,7 +54,7 @@ def prever_por_escala(
 
 
 # ---------------------------------------------------------------------------
-# REFERÊNCIA UNIFORME COM S
+# TODOS IGUAIS
 # ---------------------------------------------------------------------------
 
 def prever_uniforme(entrada: Entrada, historico: list[Prova]) -> Previsao:

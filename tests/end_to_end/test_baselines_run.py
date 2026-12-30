@@ -1,4 +1,4 @@
-"""Execução completa das previsões simples."""
+"""Execução completa das previsões simples e do primeiro modelo."""
 
 from __future__ import annotations
 
@@ -23,13 +23,22 @@ class ExecucaoTests(unittest.TestCase):
     def tearDownClass(cls) -> None:
         cls.temporaria.cleanup()
 
-    def test_cinco_referencias_em_90_gps(self) -> None:
-        por_gp = pd.read_csv(self.pasta / "resultados_por_gp.csv")
-        contagem = por_gp.groupby(["cenario", "referencia"])["gp"].size()
-        self.assertEqual(contagem.to_dict(), {
-            **{("antes_da_classificacao", r): 90 for r in ("uniforme", "gp_anterior", "media_5", "pl_global")},
-            **{("depois_do_grid", r): 90 for r in ("uniforme", "gp_anterior", "media_5", "pl_global", "grid")},
-        })
+    def test_tres_previsoes_simples_e_o_primeiro_modelo_em_90_gps(self) -> None:
+        esperado = {
+            "antes_da_classificacao": {"uniforme": 0.17725, "media_5": 0.14073, "pl_global": 0.13499},
+            "depois_do_grid": {"uniforme": 0.17695, "media_5": 0.14060, "grid": 0.13064, "pl_global": 0.13485},
+        }
+        medido = pd.read_csv(self.pasta / "resultados_por_gp.csv").groupby(["cenario", "referencia"])["rps"].agg(["size", "mean"])
+        self.assertEqual(set(medido.index), {(c, r) for c, valores in esperado.items() for r in valores})
+        for (cenario, referencia), (gps, rps) in medido.iterrows():
+            with self.subTest(cenario=cenario, referencia=referencia):
+                self.assertEqual(gps, 90)
+                self.assertAlmostEqual(rps, esperado[cenario][referencia], delta=5.1e-6)
+
+    def test_relatorio_separa_o_modelo_das_previsoes_simples(self) -> None:
+        relatorio = (self.pasta / "relatorio.md").read_text(encoding="utf-8")
+        for nome, vezes in {"Todos iguais": 4, "Média das cinco últimas": 4, "Grid": 2, "Modelo: Plackett–Luce": 4}.items():
+            self.assertEqual(relatorio.count(f"\n| {nome} |"), vezes, nome)
 
     def test_uniforme_explica_a_medicao_da_v1_2(self) -> None:
         """O 0,1773 da v1.2 tinha todos os inscritos. A queda vem só das quatro corridas com piloto retirado."""

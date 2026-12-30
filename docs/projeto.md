@@ -132,19 +132,20 @@ A referência em cada passo e as comparações primárias devem ser registradas 
 
 ## 6. O que já existe: base de avaliação
 
-A implementação está em [src/f1_prediction/](../src/f1_prediction/). Ela monta a tabela única por piloto e GP, aplica as correções e avalia referências em 2021–2024. Trata-se da infraestrutura inicial, não do modelo final de corrida ou campeonato.
+A implementação está em [src/f1_prediction/](../src/f1_prediction/). Ela monta a tabela única por piloto e GP, aplica as correções e mede as três previsões simples e o primeiro modelo em 2021–2024. Trata-se da infraestrutura inicial, não do modelo final de corrida ou campeonato.
 
 ### Evidência histórica da implementação
 
 O registro da reprodução de 24/12/2026 documentou 128 GPs (38 de histórico inicial e 90 de desenvolvimento), 165 ocorrências conciliadas em 86 GPs e uma diferença máxima de 0,00000101 nos controles, abaixo da tolerância de 0,00001.
 
-| Referência | RPS antes da classificação | RPS após grid |
+| Previsão | RPS antes da classificação | RPS após grid |
 | --- | ---: | ---: |
-| Uniforme com S | 0,17725 | 0,17695 |
-| GP anterior | 0,15441 | 0,15421 |
-| Média de cinco participações | 0,14073 | 0,14060 |
-| PL global | 0,13499 | 0,13485 |
+| Todos iguais | 0,17725 | 0,17695 |
+| Média das cinco últimas | 0,14073 | 0,14060 |
 | Grid | — | 0,13064 |
+| Primeiro modelo: PL global | 0,13499 | 0,13485 |
+
+Havia uma quarta previsão simples, pela posição no GP anterior (0,15441 e 0,15421). Ela saiu em 30/12/2026, porque perde da média das cinco últimas nas quatro temporadas e em 68 dos 90 GPs.
 
 O grid obteve o menor RPS médio no cenário principal, enquanto o PL global obteve Brier de vitória menor (0,7396 contra 0,8005). Esses são números da reprodução da v1.9. Novas execuções repetiram exatamente as mesmas previsões em 29/12/2026, já com as pastas novas, e em 30/12/2026, lendo só a tabela única. Eles não são um teste de adoção sob a regra atual. A comparação não demonstra superioridade definitiva ou desempenho em temporadas reservadas.
 
@@ -181,8 +182,8 @@ Esses comandos deverão ser atualizados junto do código se a interface mudar. N
 | `data/build_race_table.py`, `data/drivers.py` e `data/teams.py` | Montagem da tabela única: fontes, correções, cortes, siglas e nomes de equipe |
 | `data/race_table.py` | Leitura da tabela, separação entre entrada e resultado e proteção das temporadas reservadas |
 | `data/openf1.py` e `data/manifest.py` | Coleta da OpenF1 e registro da origem dos arquivos baixados |
-| `models/plackett_luce.py` | Plackett–Luce: ajuste usando o passado, probabilidades e simulação |
-| `models/baselines.py` | Previsões simples usadas como referência |
+| `models/plackett_luce.py` | Plackett–Luce, base do primeiro modelo: ajuste usando o passado, probabilidades e simulação |
+| `models/baselines.py` | As três previsões simples |
 | `evaluation/metrics.py` | Métricas probabilísticas e de ordem |
 | `evaluation/backtest.py` | Percurso cronológico da avaliação |
 | `evaluation/report.py` e `pipelines/baselines.py` | Relatórios e comando principal |

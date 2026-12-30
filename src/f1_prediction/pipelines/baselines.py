@@ -1,7 +1,7 @@
 """
 src/f1_prediction/pipelines/baselines.py
 ========================================
-Responsabilidade única: medir as previsões simples e gravar uma execução identificada.
+Responsabilidade única: medir as previsões simples e o primeiro modelo e gravar a execução.
 
 Uso:
     python -m src.f1_prediction.pipelines.baselines
@@ -42,7 +42,7 @@ def _entradas(tabela: Path) -> list[dict]:
 
 
 def executar(saida: Path = RAIZ / "artifacts", pasta_da_tabela: Path = PASTA_TABELA) -> Path:
-    """Cria uma pasta nova, mede as previsões simples e registra a execução, mesmo quando ela falha."""
+    """Cria uma pasta nova, mede as previsões e registra a execução, mesmo quando ela falha."""
     inicio = time.perf_counter()
     destino = ArtifactStore(artifact_root=Path(saida), mode="desenvolvimento", model_id="baselines", seed=SEMENTE)
     tabela = arquivo_da_tabela(max(ANOS), pasta_da_tabela.resolve())
@@ -63,7 +63,7 @@ def executar(saida: Path = RAIZ / "artifacts", pasta_da_tabela: Path = PASTA_TAB
 
 
 def _rodar(destino: ArtifactStore, manifesto: RunManifest, pasta_da_tabela: Path) -> None:
-    """Lê a tabela, avalia as referências nos dois cenários e grava tudo."""
+    """Lê a tabela, avalia as previsões nos dois cenários e grava tudo."""
     tabela = carregar_tabela(pasta=pasta_da_tabela)
     avaliados = [avaliar(tabela, cenario) for cenario in CENARIOS]
     por_gp = pd.concat([g for g, _ in avaliados], ignore_index=True)
@@ -79,7 +79,7 @@ def _rodar(destino: ArtifactStore, manifesto: RunManifest, pasta_da_tabela: Path
 
 
 def main() -> None:
-    leitor = argparse.ArgumentParser(description="Mede as previsões simples.")
+    leitor = argparse.ArgumentParser(description="Mede as previsões simples e o primeiro modelo.")
     leitor.add_argument("--tabela", type=Path, default=PASTA_TABELA, help="pasta com race_table.csv")
     leitor.add_argument("--saida", type=Path, default=RAIZ / "artifacts")
     args = leitor.parse_args()

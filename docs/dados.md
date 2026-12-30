@@ -205,7 +205,7 @@ Os valores originais, as fontes e as horas de publicação ficam em `corrections
 
 | Arquivo | Granularidade e uso |
 | --- | --- |
-| `resultados_por_gp.csv` | Cenário, referência, ano e rodada; candidatos, S, métricas, cobertura e parâmetros aplicáveis |
+| `resultados_por_gp.csv` | Cenário, previsão, ano e rodada; candidatos, S, métricas, cobertura e parâmetros aplicáveis. A coluna `referencia` traz a previsão: `uniforme` (todos iguais), `media_5`, `grid` ou `pl_global` (o primeiro modelo) |
 | `resultados_por_piloto.csv` | Acrescenta piloto à chave anterior; distribuição prevista e resultado |
 | `resumo_por_temporada.csv` | Métricas agregadas por temporada e no total |
 | `entradas.json` e `manifest.json` | Identificação da execução, da tabela lida e do código, por impressão digital |

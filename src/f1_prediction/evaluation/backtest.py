@@ -21,18 +21,17 @@ from src.f1_prediction.models import baselines, plackett_luce
 
 ANOS_AVALIADOS = (2021, 2022, 2023, 2024)
 
+# As previsões simples são o adversário dos modelos. O grid só existe depois de publicado.
+SIMPLES = {ANTES: ("uniforme", "media_5"), DEPOIS: ("uniforme", "media_5", "grid")}
+MODELOS = ("pl_global",)
+DISPONIVEIS = {cenario: (*simples, *MODELOS) for cenario, simples in SIMPLES.items()}
 NOMES = {
-    "uniforme": "Uniforme com S",
-    "gp_anterior": "GP anterior",
-    "media_5": "Média das últimas cinco",
-    "pl_global": "PL global",
-    "grid": "Grid",
+    "uniforme": "todos iguais",
+    "media_5": "média das cinco últimas",
+    "grid": "grid",
+    "pl_global": "Plackett–Luce",
 }
-DISPONIVEIS = {
-    ANTES: ("uniforme", "gp_anterior", "media_5", "pl_global"),
-    DEPOIS: ("uniforme", "gp_anterior", "media_5", "pl_global", "grid"),
-}
-_VARIAVEIS = {"gp_anterior": baselines.x_gp_anterior, "media_5": baselines.x_media_5, "grid": baselines.x_grid}
+_VARIAVEIS = {"media_5": baselines.x_media_5, "grid": baselines.x_grid}
 
 
 def prever_referencia(
@@ -113,7 +112,7 @@ def avaliar(
     tabela: pd.DataFrame, cenario: str, referencias: Iterable[str] | None = None,
     anos: Iterable[int] = ANOS_AVALIADOS, ajuste: str = "C",
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Avalia as referências de um cenário. Devolve tabelas por GP e por piloto."""
+    """Avalia as previsões de um cenário. Devolve tabelas por GP e por piloto."""
     anos = tuple(anos)
     referencias = DISPONIVEIS[cenario] if referencias is None else tuple(referencias)
     indisponiveis = set(referencias) - set(DISPONIVEIS[cenario])

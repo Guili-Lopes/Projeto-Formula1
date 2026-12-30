@@ -87,7 +87,7 @@ class ProbabilidadeTests(unittest.TestCase):
         ]
 
     def test_cada_piloto_soma_1(self) -> None:
-        self.assertEqual(len(self.previsoes), 24 * 9)
+        self.assertEqual(len(self.previsoes), 24 * 7)
         for p in self.previsoes:
             self.assertGreaterEqual(p.probabilidades.min(), 0.0)
             np.testing.assert_allclose(p.probabilidades.sum(axis=1) + p.p_s, 1.0, atol=1e-9)

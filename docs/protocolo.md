@@ -47,25 +47,36 @@ A previsão deve usar apenas dados cuja disponibilidade seja anterior ou igual a
 
 Escolher hiperparâmetros dentro do histórico disponível no momento previsto pela política do modelo, não pela média dos GPs que serão usados como avaliação externa. A seleção do método ocorre no desenvolvimento. Antes de abrir 2025, congelar código, configuração, features, métrica, referência, regra de comparação, política de atualização e recortes. Depois da conferência, 2025 pode integrar o histórico conforme a política congelada; não pode servir para retomar a seleção do modelo que será testado em 2026.
 
+As temporadas são usadas nesta ordem, e cada passo só começa quando o anterior termina:
+
+1. Escolher e congelar o modelo com 2021–2024.
+2. Conferir em 2025.
+3. Baixar e conferir os dados de 2026 e testar uma única vez.
+4. Depois do teste, juntar 2026 ao histórico para prever 2027.
+
 O acesso às duas temporadas requer [registro](registro_acesso_reservados.md). Se houver conhecimento prévio que tenha influenciado as escolhas, documentar sua extensão e não apresentar a avaliação afetada como teste independente; definir outra validação se necessário. O preenchimento do registro é condição de acesso implementada no carregador, não garantia por si só de independência científica.
+
+O cuidado com o conhecimento prévio vale para pessoas e para os assistentes de IA usados no projeto. O treinamento do Claude vai até outubro de 2026 e pode incluir notícias da temporada. Por isso, toda escolha do modelo precisa vir de uma conta feita com 2021–2024 e registrada no projeto, nunca da lembrança do que aconteceu em 2026.
 
 Uma avaliação retrospectiva não é uma previsão prospectiva. Para afirmar que uma previsão foi feita antes de uma prova real, é necessário registrar a previsão e sua versão antes do evento.
 
 ## 3. Referências de comparação
 
-As referências simples já implementadas são:
+As previsões simples são o primeiro adversário de todo modelo. São três, e cada uma usa no máximo uma informação:
 
-| Referência | Informação |
+| Previsão | Informação |
 | --- | --- |
-| Uniforme com S | Todos os candidatos têm a mesma chance; sem ordem pontual |
-| GP anterior | Posição no GP anterior |
-| Últimas cinco participações | Média das últimas cinco participações desde 2019 |
-| PL global | Forças relativas ajustadas sobre o histórico disponível, com decaimento temporal |
-| Grid | Ordem do grid conhecido; somente no cenário em que está disponível |
+| Todos iguais | Nenhuma: todos os candidatos têm a mesma chance, sem ordem prevista |
+| Média das cinco últimas | Média das posições nas cinco últimas participações do piloto, desde 2019 |
+| Grid | Posição de largada; só existe no cenário depois do grid |
+
+A mais forte antes da classificação é a média das cinco últimas; depois do grid, é o grid.
+
+O **primeiro modelo** é o PL global: uma força por piloto, ajustada sobre o histórico disponível, com decaimento temporal.
 
 Na implementação inicial, o risco de S é comum. Para o ajuste de ritmo, exigir posição oficial numérica e ausência de DNF; na avaliação, conservar todos os candidatos elegíveis e todos os DNF classificados.
 
-Na referência GP anterior, S e ausência no GP anterior recebem último lugar mais um. Para a média das últimas cinco participações, S recebe último lugar mais um, e estreantes recebem último lugar mais um. GP anterior, média de cinco e grid convertem suas posições em forças PL com escala comum entre 0 e 1, recalculada com provas anteriores; a taxa comum de S também é obtida do passado. O PL global usa força inicial média para estreantes e seleciona sua meia-vida (5, 10, 20, 40 ou 80 GPs) e multiplicador (0,1 a 2,0) uma vez por temporada, utilizando apenas temporadas anteriores.
+Na média das cinco últimas, S e estreantes recebem último lugar mais um. A média e o grid convertem suas posições em forças PL com escala comum entre 0 e 1, recalculada com provas anteriores; a taxa comum de S também é obtida do passado. O PL global usa força inicial média para estreantes e seleciona sua meia-vida (5, 10, 20, 40 ou 80 GPs) e multiplicador (0,1 a 2,0) uma vez por temporada, utilizando apenas temporadas anteriores.
 
 Essas convenções descrevem a referência existente, não limitam o que poderá ser testado nos próximos pipelines. Variantes de risco, histórico, escala, agrupamento e fonte devem ser comparadas de maneira controlada. Mallows só entra no P2 e no P3 caso vença o teste do P1.
 

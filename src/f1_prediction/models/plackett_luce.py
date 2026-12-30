@@ -175,7 +175,7 @@ def ajustar_escala(linhas: list[np.ndarray]) -> float:
 
 
 # ---------------------------------------------------------------------------
-# PL GLOBAL: UMA FORÇA POR PILOTO
+# PL GLOBAL, O PRIMEIRO MODELO: UMA FORÇA POR PILOTO
 # ---------------------------------------------------------------------------
 
 MEIAS_VIDAS = (5, 10, 20, 40, 80)
