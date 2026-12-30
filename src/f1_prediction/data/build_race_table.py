@@ -292,12 +292,18 @@ def validar(tabela: pd.DataFrame) -> None:
 # ---------------------------------------------------------------------------
 
 def gravar(tabela: pd.DataFrame, pasta: Path = PASTA_TABELA) -> dict[Path, pd.DataFrame]:
-    """Grava 2019 a 2024 em um arquivo e a temporada reservada em outro."""
+    """Grava 2019 a 2024 em um arquivo e a temporada reservada em outro.
+
+    Se nada mudou, o arquivo fica como está. O Git no Windows usa outro fim de
+    linha: regravar uma tabela igual a marcaria como alterada.
+    """
     pasta.mkdir(parents=True, exist_ok=True)
     partes = dict(iter(tabela.groupby(tabela["ano"].map(lambda ano: arquivo_da_tabela(ano, pasta)))))
     for arquivo, parte in partes.items():
         # Com a marca do UTF-8, o Excel mostra os acentos dos circuitos.
-        parte.to_csv(arquivo, index=False, encoding="utf-8-sig", lineterminator="\n")
+        novo = parte.to_csv(index=False, lineterminator="\n").encode("utf-8-sig")
+        if not arquivo.exists() or arquivo.read_bytes().replace(b"\r\n", b"\n") != novo:
+            arquivo.write_bytes(novo)
     return partes
 
 

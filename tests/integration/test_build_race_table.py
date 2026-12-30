@@ -8,7 +8,7 @@ import pandas as pd
 import pytest
 
 from src.f1_prediction.data import build_race_table
-from src.f1_prediction.data.build_race_table import Corte, carregar_casos, carregar_resultados, montar_tabela
+from src.f1_prediction.data.build_race_table import Corte, carregar_casos, carregar_resultados, gravar, montar_tabela
 from src.f1_prediction.data.race_table import PASTA_TABELA, ErroDeDados
 
 CHAVE = ["ano", "gp", "piloto"]
@@ -130,6 +130,22 @@ def test_corte_antes_da_publicacao_e_recusado(resultados, casos):
 def test_corte_invalido(texto):
     with pytest.raises(ValueError, match="Corte inválido"):
         Corte.de_texto(texto)
+
+
+def test_refazer_so_regrava_a_tabela_que_mudou(tmp_path):
+    """No Windows, o Git troca o fim de linha. Isso não pode contar como mudança."""
+    tabela = pd.DataFrame({"ano": [2024, 2024], "circuito": ["Monza", "São Paulo"], "pontos": [25.0, 18.0]})
+    (arquivo,) = gravar(tabela, tmp_path)
+    certo = arquivo.read_bytes()
+    do_git = certo.replace(b"\n", b"\r\n")
+    for antes, depois in [
+        (do_git, do_git),  # nada mudou
+        (do_git.replace(b"18.0", b"15.0"), certo),  # valor trocado à mão
+        (certo.decode("utf-8-sig").encode("cp1252"), certo),  # salvo com outra codificação
+    ]:
+        arquivo.write_bytes(antes)
+        gravar(tabela, tmp_path)
+        assert arquivo.read_bytes() == depois
 
 
 def test_outro_corte_nunca_substitui_a_tabela_oficial(monkeypatch, capsys):
