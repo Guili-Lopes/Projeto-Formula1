@@ -14,5 +14,8 @@ if str(RAIZ) not in sys.path:
 
 @pytest.fixture(autouse=True)
 def _sem_rede(monkeypatch):
-    """Nenhum teste chama a API da OpenF1."""
-    monkeypatch.setenv("OPENF1_OFFLINE", "1")
+    """Nenhum teste usa a internet."""
+    def bloqueado(*args, **kwargs):
+        raise RuntimeError("Os testes não usam a internet")
+
+    monkeypatch.setattr("requests.sessions.Session.request", bloqueado)

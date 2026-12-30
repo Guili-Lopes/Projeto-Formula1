@@ -2,18 +2,17 @@
 
 [Visão do projeto](projeto.md) · [Protocolo de previsão](protocolo.md)
 
-Este documento descreve a organização acordada para os dados e as convenções da tabela de auditoria já em uso. As pastas `formula1-datasets/` e `reference/` já estão no lugar. Ainda faltam a nova coleta da OpenF1, a camada `processed/`, o `manifest.json` e o `README.md` da pasta; os caminhos e campos finais serão conferidos quando essa parte for implementada.
+Este documento descreve a organização acordada para os dados e as convenções da tabela de auditoria já em uso. As pastas `formula1-datasets/`, `openf1/` e `reference/` e o `manifest.json` já estão no lugar. Ainda falta a camada `processed/`; os caminhos e campos finais dela serão conferidos quando essa parte for implementada.
 
 ## 1. Organização acordada
 
 ~~~text
 data/
 ├── formula1-datasets/   Season2019 a Season2025, nomes da fonte
-├── openf1/              Dados da API, um arquivo por tipo e ano
+├── openf1/              Dados da API, de 2023 a 2025, um arquivo por tipo e ano
 ├── reference/           Informações produzidas pelo projeto: horários e 165 correções
 ├── processed/           Tabela canônica tratada, única camada lida pelos novos modelos
-├── manifest.json        Origem, data e versão de cada arquivo
-└── README.md            Guia de navegação dos dados
+└── manifest.json        Origem, data e impressão digital de cada arquivo baixado
 ~~~
 
 | Camada | Regra |
@@ -22,8 +21,7 @@ data/
 | `openf1/` | Preservar os registros retornados pela API; consolidar por tipo de dado e ano, sem perder identificadores de reuniões, sessões e participantes, campos originais e evidências da coleta. |
 | `reference/` | Horários, correções e demais informações produzidas ou conciliadas pelo projeto. Toda intervenção precisa identificar origem, valor observado e motivo. |
 | `processed/` | Tabela canônica em CSV, uma linha por piloto e GP, com tratamento reproduzível e rastreável. Os modelos calculam suas features com o passado disponível no corte, não a partir de tabelas de features desatualizadas. |
-| `manifest.json` | Inventário de versões de origem, datas de coleta/consulta, caminho, hash e identificação das entradas e do processo de geração. Registrar lacunas, sem inventar informações. |
-| `README.md` | Guia de uso das pastas e link para este dicionário técnico. |
+| `manifest.json` | Inventário dos arquivos baixados, com uma linha para cada um: fonte, endereços, data, número de linhas e impressão digital (SHA-256, calculada com fim de linha LF). Registrar lacunas, sem inventar informações. |
 
 As fontes de pequeno volume ficam versionadas para permitir a reprodução quando uma API externa mudar. A inclusão futura de telemetria volumosa exigirá outra política de armazenamento. Não duplicar a tabela tratada em formatos diferentes sem necessidade nem criar camadas intermediárias permanentes se o tratamento puder ser reproduzido rapidamente.
 
@@ -34,7 +32,7 @@ As fontes de pequeno volume ficam versionadas para permitir a reprodução quand
 | Fonte | Conteúdo e utilização |
 | --- | --- |
 | [Formula1 Datasets](https://github.com/toUpperCase78/formula1-datasets) | Histórico de resultados e outros registros por temporada, primeira fonte usada pelo projeto |
-| [OpenF1](https://openf1.org/) | Informações obtidas por API sobre eventos e sessões; será atualizada e conciliada durante a reorganização |
+| [OpenF1](https://openf1.org/) | Informações obtidas por API sobre eventos e sessões, de 2023 em diante. Coleta refeita em 29/12/2026, de 2023 a 2025; conciliação com os CSVs pendente. O site permite uso pessoal, de estudo e de pesquisa, sem fim comercial |
 | FIA | Grid final, documentos e regulamentos oficiais |
 | Fórmula 1 | Classificações, grids e notas oficiais |
 | Jolpica | Usada só na conferência inicial do calendário e do grid; sai no tratamento dos dados |
@@ -42,6 +40,32 @@ As fontes de pequeno volume ficam versionadas para permitir a reprodução quand
 Em 29/12/2026, os 34 arquivos de 2019 a 2024 foram comparados com os da Formula1 Datasets: o conteúdo é igual, e só muda o fim de linha. No mesmo dia, os oito arquivos de 2025 foram trocados pelos da fonte, na versão de 19/12/2026 (commit `6800e53`); o grid, a Sprint e a classificação desse ano ainda serão conferidos. A fonte declara licença GPL-3.0; a data da extração original não foi registrada. O catálogo anterior também mencionava [Kaggle](https://www.kaggle.com/datasets/rohanrao/formula-1-world-championship-1950-2020), que nenhum arquivo atual usa. Os hashes de `entradas.json` identificam a cópia efetivamente lida em cada execução.
 
 Em caso de divergência, conservar o valor original, registrar a decisão e sua evidência, indicar a diferença entre horário do evento, publicação e consulta, e distinguir o que já era conhecido no corte. Consulta posterior não prova disponibilidade prévia. A cobertura da OpenF1 usada no P3 deve ser medida após conciliação dos eventos e não pressuposta. Preservar sessões distintas: o arquivo histórico `sprintQualifyingResults.csv`, por exemplo, tem semântica diferente conforme o ano (resultado da Sprint em 2021, classificação para a Sprint em 2024); o tratamento não deve presumir que o nome define a mesma sessão em toda temporada.
+
+### Arquivos da OpenF1
+
+Cada temporada tem seis arquivos em `data/openf1/<ano>/`, com todas as sessões: testes de pré-temporada, treinos, classificações, Sprint e corrida. Os valores ficam como a API devolve; só as linhas são agrupadas por sessão.
+
+| Arquivo | Uma linha representa | Chave |
+| --- | --- | --- |
+| `meetings.csv` | Evento do calendário | `meeting_key` |
+| `sessions.csv` | Sessão de um evento | `session_key` |
+| `drivers.csv` | Piloto inscrito em uma sessão | `session_key` e `driver_number` |
+| `session_result.csv` | Resultado de um piloto em uma sessão | `session_key` e `driver_number` |
+| `starting_grid.csv` | Posição de um piloto no grid | `session_key` e `driver_number` |
+| `race_control.csv` | Mensagem da direção de prova | `session_key` e `date`, sem garantia de ser única |
+
+- O grid fica na sessão que o define: o da corrida, em `Qualifying`; o da Sprint, em `Sprint Qualifying`.
+- Nas classificações, `duration` e `gap_to_leader` são listas com Q1, Q2 e Q3.
+- Eventos cancelados continuam na lista, com `is_cancelled` verdadeiro, como a Emilia-Romagna de 2023.
+- A API não tem o grid da Sprint de São Paulo de 2025. A lacuna está marcada em `manifest.json`.
+
+Para baixar de novo:
+
+~~~bash
+python -m src.f1_prediction.data.openf1 2023 2024 2025
+~~~
+
+O comando para com erro, sem gravar o ano, se vier sessão sem resultado, piloto repetido ou linha de outra temporada. O download de 2026 é recusado enquanto o ano não estiver no [registro de acesso](registro_acesso_reservados.md).
 
 ### Arquivos lidos hoje
 
@@ -154,7 +178,7 @@ Na rodada 21 de 2024, ALB e STR estavam entre os candidatos antes da classifica�
 - Os rótulos DNF, DNS e DSQ devem ser auditados antes de criar modelos individuais de risco. Um DNF classificado não deve virar S.
 - Preservar as chaves de evento, sessão e participante ao consolidar OpenF1 e manter diferenciação entre corrida, Sprint, treinos e classificações. Não usar medições, clima observado ou incidentes posteriores ao corte.
 - Verificar duplicatas, tipos, nulidade, fusos, junções, cobertura, normalização de probabilidades, disponibilidade temporal e conciliação de casos. Registrar as exclusões.
-- A nova coleta precisa registrar versão e data de extração, intervalos cobertos, parâmetros e endpoints utilizados. Qualquer informação indisponível ou com procedência incerta deve permanecer sinalizada.
+- Toda coleta registra data, endereços e lacunas em `manifest.json`. Qualquer informação indisponível ou com procedência incerta deve permanecer sinalizada.
 - Não atualizar o notebook de fontes como se a nova camada estivesse pronta. O [notebook 02](../notebooks/02_data_sources.ipynb) já usa os caminhos novos, mas o conteúdo permanece na versão anterior até que o schema final seja conferido.
 
 O carregador e os testes já usam as pastas novas. A atualização da base e a tabela tratada serão feitas junto do código, preservando os controles e a separação temporal.
