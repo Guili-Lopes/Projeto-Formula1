@@ -3,8 +3,8 @@ src/f1_prediction/evaluation/backtest.py
 ========================================
 Responsabilidade única: prever e medir cada GP, em ordem cronológica.
 
-Cada previsão usa só as provas anteriores. As escalas e a taxa de S são
-atualizadas a cada GP por uma regra fixa. A meia-vida e o multiplicador do PL
+Cada previsão usa só as provas anteriores. Os pesos da posição e a taxa de S são
+atualizados a cada GP por uma regra fixa. A meia-vida e o multiplicador do PL
 global são escolhidos uma vez por temporada, com provas de temporadas anteriores.
 """
 
@@ -46,11 +46,11 @@ def prever_referencia(
         pl = plackett_luce.PLGlobal(provas, ajuste)
         return {i: pl.prever(i) for i in alvos}
 
-    variavel = _VARIAVEIS[referencia]
-    xs = [variavel(p.entrada, provas[:i]) for i, p in enumerate(provas)]
+    posicoes = [_VARIAVEIS[referencia](p.entrada, provas[:i]) for i, p in enumerate(provas)]
+    xs = [None if x is None else baselines.colunas_da_posicao(x) for x in posicoes]
     linhas = [None if x is None else x[plackett_luce.ordem_do_ajuste(p, ajuste)] for x, p in zip(xs, provas)]
     return {
-        i: baselines.prever_por_escala(
+        i: baselines.prever_pela_posicao(
             referencia, provas[i].entrada, xs[i], provas[:i], [l for l in linhas[:i] if l is not None],
         )
         for i in alvos

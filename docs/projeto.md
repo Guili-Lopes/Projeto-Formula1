@@ -151,17 +151,30 @@ O grid obteve o menor RPS médio no cenário principal, enquanto o PL global obt
 
 A documentação integral dessa entrega permanece no [histórico anterior à consolidação](https://github.com/Guili-Lopes/Projeto-Formula1/tree/88e277623844e30bc131d3b4cba217df959f1064/docs). As tags de legado também estão listadas no [README](../README.md). Comparações antigas que utilizaram universos de pilotos diferentes ou informações de temporadas posteriores não são evidência válida para seleção no protocolo atual.
 
+### A conta do grid e da média das cinco últimas
+
+Na v1.9, as duas previsões davam o mesmo valor a todo degrau: a diferença entre o 1º e o 2º era igual à diferença entre o 15º e o 16º. Isso deixava a frente tímida. Quem largou em 1º venceu 51% das corridas de 2021–2024, mas recebia 19% de chance, em média.
+
+Em 30/12/2026, a conta passou a usar a posição e o logaritmo dela, que dá mais peso à frente. A troca seguiu a [regra de adoção](protocolo.md#6-regra-de-adoção), nos mesmos 90 GPs:
+
+| Previsão | RPS | Ganho médio de RPS e intervalo de 95% | GPs em que melhorou | Brier de vitória | Decisão |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Grid | 0,13064 → 0,12924 | +0,0014 (+0,0008 a +0,0020) | 70 de 90 | 0,8005 → 0,7132 | Adotar por RPS |
+| Média das cinco últimas, antes da classificação | 0,14073 → 0,14076 | −0,00003 (−0,00019 a +0,00014) | 47 de 90 | 0,7937 → 0,7717 | Adotar pela melhora de vitória |
+
+A ordem prevista não muda em nenhum GP, só as chances. Quem larga em 1º passa a receber 35%: mais perto do que acontece, mas ainda abaixo. As previsões novas foram refeitas GP a GP em outra linguagem (Node), e os valores ficam em `tests/fixtures/expected_values_by_race.csv`. A conta anterior continua no histórico do Git.
+
 ### O primeiro modelo contra as previsões simples
 
-Em 30/12/2026, o PL global foi comparado com cada previsão simples nos 90 GPs de 2021–2024, pela [regra de adoção](protocolo.md#6-regra-de-adoção):
+Em 30/12/2026, o PL global foi comparado com cada previsão simples, já com a conta nova e pela mesma regra, nos 90 GPs de 2021–2024. É o primeiro passo do P1; o agrupamento e o Mallows ainda não foram comparados.
 
 | Cenário | Adversário | Ganho médio de RPS e intervalo de 95% | GPs em que foi melhor | Resultado |
 | --- | --- | ---: | ---: | --- |
 | Antes da classificação | Todos iguais | +0,0423 (+0,0374 a +0,0469) | 85 de 90 | Vence |
-| Antes da classificação | Média das cinco últimas | +0,0057 (+0,0038 a +0,0077) | 69 de 90 | Vence |
-| Depois do grid | Grid | −0,0042 (−0,0089 a +0,0003) | 41 de 90 | Não vence |
+| Antes da classificação | Média das cinco últimas | +0,0058 (+0,0038 a +0,0077) | 70 de 90 | Vence |
+| Depois do grid | Grid | −0,0056 (−0,0101 a −0,0013) | 36 de 90 | Não vence |
 
-O PL global é, portanto, o adversário a vencer antes da classificação. Depois do grid, o adversário continua sendo o grid; ali a comparação só informa, porque o PL global não usa a posição de largada. São resultados do período de desenvolvimento e não demonstram o desempenho em temporadas reservadas.
+O PL global é, portanto, o adversário a vencer antes da classificação. Depois do grid, o adversário continua sendo o grid; ali a comparação só informa, porque o PL global não usa a posição de largada. Com a conta nova, o grid passa a ter também o menor Brier de vitória: 0,7132, contra 0,7396 do PL global. São resultados do período de desenvolvimento e não demonstram o desempenho em temporadas reservadas.
 
 ### Como executar
 
@@ -195,7 +208,7 @@ Esses comandos deverão ser atualizados junto do código se a interface mudar. N
 | `data/race_table.py` | Leitura da tabela, separação entre entrada e resultado e proteção das temporadas reservadas |
 | `data/openf1.py` e `data/manifest.py` | Coleta da OpenF1 e registro da origem dos arquivos baixados |
 | `models/plackett_luce.py` | Plackett–Luce, base do primeiro modelo: ajuste usando o passado, probabilidades e simulação |
-| `models/baselines.py` | As três previsões simples |
+| `models/baselines.py` | As três previsões simples e a conta da posição |
 | `evaluation/metrics.py` | Métricas probabilísticas e de ordem |
 | `evaluation/backtest.py` | Percurso cronológico da avaliação |
 | `evaluation/comparison.py` | Ganho de um modelo sobre o adversário, com intervalo e regra de adoção |

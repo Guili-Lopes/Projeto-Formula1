@@ -141,7 +141,7 @@ def ordem_do_ajuste(prova: Prova, ajuste: str) -> np.ndarray:
 
 def _empilhar(linhas: list[np.ndarray], vazio: float) -> tuple[np.ndarray, np.ndarray]:
     largura = max(len(l) for l in linhas)
-    matriz = np.full((len(linhas), largura), vazio, dtype=float)
+    matriz = np.full((len(linhas), largura, *linhas[0].shape[1:]), vazio, dtype=float)
     for i, linha in enumerate(linhas):
         matriz[i, :len(linha)] = linha
     return matriz, np.arange(largura) < np.array([len(l) for l in linhas])[:, None]
@@ -155,23 +155,28 @@ def _log_verossimilhanca(eta: np.ndarray, mascara: np.ndarray) -> np.ndarray:
     return termos.sum(axis=(-2, -1))
 
 
-def ajustar_escala(linhas: list[np.ndarray]) -> float:
-    """Escala b, entre 0 e 1, que maximiza a verossimilhança de eta = -b·x."""
+def ajustar_pesos(linhas: list[np.ndarray]) -> np.ndarray:
+    """Pesos b que maximizam a verossimilhança de eta = x·b, pelo método de Newton.
+
+    Cada prova é uma matriz: uma linha por piloto, na ordem de chegada, e uma
+    coluna por variável. A verossimilhança é côncava nos pesos: só há um máximo.
+    """
     x, mascara = _empilhar(linhas, 0.0)
-    f = lambda b: float(_log_verossimilhanca(-b * x, mascara))
-    baixo, alto, aurea = 0.0, 1.0, (np.sqrt(5) - 1) / 2
-    m1, m2 = alto - aurea * (alto - baixo), baixo + aurea * (alto - baixo)
-    f1, f2 = f(m1), f(m2)
-    while alto - baixo > 1e-9:
-        if f1 > f2:
-            alto, m2, f2 = m2, m1, f1
-            m1 = alto - aurea * (alto - baixo)
-            f1 = f(m1)
-        else:
-            baixo, m1, f1 = m1, m2, f2
-            m2 = baixo + aurea * (alto - baixo)
-            f2 = f(m2)
-    return (baixo + alto) / 2
+    m = mascara[..., None]
+    restantes = lambda a: a[:, ::-1].cumsum(axis=1)[:, ::-1]  # soma de quem ainda disputa cada posição
+    b = np.zeros(x.shape[2])
+    for _ in range(30):
+        forca = np.where(m, np.exp(x @ b)[..., None], 0.0)
+        total = np.where(m, restantes(forca), 1.0)
+        media = restantes(forca * x) / total
+        quadrado = restantes((forca * x)[..., None] * x[..., None, :]) / total[..., None]
+        inclinacao = ((x - media) * m).sum(axis=(0, 1))
+        curvatura = ((quadrado - media[..., None] * media[..., None, :]) * m[..., None]).sum(axis=(0, 1))
+        passo = np.linalg.solve(curvatura, inclinacao)
+        b += passo
+        if np.abs(passo).max() < 1e-10:
+            return b
+    raise RuntimeError("O ajuste dos pesos não convergiu")
 
 
 # ---------------------------------------------------------------------------

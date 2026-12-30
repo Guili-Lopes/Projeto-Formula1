@@ -1,11 +1,12 @@
-"""Média das cinco últimas participações, conferida à mão."""
+"""Média das cinco últimas participações e colunas da posição, conferidas à mão."""
 
 from __future__ import annotations
 
 import numpy as np
+import pytest
 
 from src.f1_prediction.data.race_table import ANTES, Entrada, Prova, Resultado
-from src.f1_prediction.models.baselines import x_media_5
+from src.f1_prediction.models.baselines import colunas_da_posicao, x_media_5
 
 
 def prova(rodada: int, posicoes: dict[str, int]) -> Prova:
@@ -31,3 +32,9 @@ def test_media_das_cinco_ultimas_participacoes() -> None:
         4 + 1,                    # estreante: último lugar mais um
     ]
     np.testing.assert_allclose(x_media_5(entrada, historico), esperado)
+
+
+def test_o_logaritmo_da_mais_peso_a_frente() -> None:
+    posicao, logaritmo = colunas_da_posicao(np.array([1.0, 2.0, 10.0, 20.0])).T
+    assert (posicao[0] - posicao[1], posicao[2] - posicao[3]) == (1, 10)
+    assert logaritmo[0] - logaritmo[1] == pytest.approx(logaritmo[2] - logaritmo[3]) == pytest.approx(np.log(2))

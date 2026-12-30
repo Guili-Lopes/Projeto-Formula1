@@ -83,7 +83,9 @@ O **primeiro modelo** é o PL global: uma força por piloto, ajustada sobre o hi
 
 Na implementação inicial, o risco de S é comum. Para o ajuste de ritmo, exigir posição oficial numérica e ausência de DNF; na avaliação, conservar todos os candidatos elegíveis e todos os DNF classificados.
 
-Na média das cinco últimas, S e estreantes recebem último lugar mais um. A média e o grid convertem suas posições em forças PL com escala comum entre 0 e 1, recalculada com provas anteriores; a taxa comum de S também é obtida do passado. O PL global usa força inicial média para estreantes e seleciona sua meia-vida (5, 10, 20, 40 ou 80 GPs) e multiplicador (0,1 a 2,0) uma vez por temporada, utilizando apenas temporadas anteriores.
+Na média das cinco últimas, S e estreantes recebem último lugar mais um. A média e o grid transformam a posição *x* em força PL pela mesma conta: exp(−*a*·*x* − *b*·log *x*). O logaritmo dá mais peso à frente: passar de 2º para 1º vale mais do que passar de 16º para 15º. Os pesos *a* e *b* e a taxa comum de S são recalculados a cada GP, só com provas anteriores.
+
+O PL global usa força inicial média para estreantes e seleciona sua meia-vida (5, 10, 20, 40 ou 80 GPs) e multiplicador (0,1 a 2,0) uma vez por temporada, utilizando apenas temporadas anteriores.
 
 Essas convenções descrevem a referência existente, não limitam o que poderá ser testado nos próximos pipelines. Variantes de risco, histórico, escala, agrupamento e fonte devem ser comparadas de maneira controlada. Mallows só entra no P2 e no P3 caso vença o teste do P1.
 
@@ -178,4 +180,4 @@ Priorizar testes automatizados para:
 - ajuste cronológico e ausência de informação futura;
 - conciliação de fontes, controles de reproduções e bloqueio de acesso a anos reservados.
 
-As previsões do código atual são as da v1.9, com limites próprios. O protocolo deve evoluir junto com o código, de maneira explícita, sem mudar as regras silenciosamente em resposta a resultados desfavoráveis.
+O PL global e a previsão de todos iguais são os da v1.9. A média das cinco últimas e o grid [mudaram de conta](projeto.md#a-conta-do-grid-e-da-média-das-cinco-últimas) em 30/12/2026, pela regra de adoção. O protocolo deve evoluir junto com o código, de maneira explícita, sem mudar as regras silenciosamente em resposta a resultados desfavoráveis.

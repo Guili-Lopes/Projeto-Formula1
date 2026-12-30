@@ -12,7 +12,7 @@ from __future__ import annotations
 import numpy as np
 
 from src.f1_prediction.data.race_table import Entrada, Prova
-from src.f1_prediction.models.plackett_luce import Previsao, acumulada_exata, ajustar_escala, taxa_de_s
+from src.f1_prediction.models.plackett_luce import Previsao, acumulada_exata, ajustar_pesos, taxa_de_s
 
 
 # ---------------------------------------------------------------------------
@@ -43,14 +43,24 @@ def x_grid(entrada: Entrada, historico: list[Prova]) -> np.ndarray:
     return entrada.grid
 
 
-def prever_por_escala(
+def colunas_da_posicao(x: np.ndarray) -> np.ndarray:
+    """A posição e o logaritmo dela, com o sinal trocado: quem está mais à frente tem o maior valor.
+
+    Pela posição, todo degrau vale o mesmo. O logaritmo dá mais peso à frente:
+    nele, de 2º para 1º a diferença é a mesma que de 20º para 10º.
+    """
+    return np.column_stack([-x, -np.log(x)])
+
+
+def prever_pela_posicao(
     referencia: str, entrada: Entrada, x: np.ndarray, historico: list[Prova], linhas: list[np.ndarray],
 ) -> Previsao:
-    """Plackett–Luce com eta = -b·x e risco comum de S, ambos estimados no passado."""
-    b, s = ajustar_escala(linhas), taxa_de_s(historico)
-    eta = -b * (x - x.min())
-    return Previsao(entrada, referencia, acumulada_exata(eta, s), np.full(len(x), s),
-                    {"escala": b, "taxa_s": s}, eta=eta)
+    """Plackett–Luce com eta = x·pesos e risco comum de S, ambos estimados no passado."""
+    pesos, s = ajustar_pesos(linhas), taxa_de_s(historico)
+    eta = x @ pesos
+    eta -= eta.max()
+    return Previsao(entrada, referencia, acumulada_exata(eta, s), np.full(len(eta), s),
+                    {"peso_posicao": pesos[0], "peso_logaritmo": pesos[1], "taxa_s": s}, eta=eta)
 
 
 # ---------------------------------------------------------------------------

@@ -25,8 +25,8 @@ class ExecucaoTests(unittest.TestCase):
 
     def test_tres_previsoes_simples_e_o_primeiro_modelo_em_90_gps(self) -> None:
         esperado = {
-            "antes_da_classificacao": {"uniforme": 0.17725, "media_5": 0.14073, "pl_global": 0.13499},
-            "depois_do_grid": {"uniforme": 0.17695, "media_5": 0.14060, "grid": 0.13064, "pl_global": 0.13485},
+            "antes_da_classificacao": {"uniforme": 0.17725, "media_5": 0.14076, "pl_global": 0.13499},
+            "depois_do_grid": {"uniforme": 0.17695, "media_5": 0.14063, "grid": 0.12924, "pl_global": 0.13485},
         }
         medido = pd.read_csv(self.pasta / "resultados_por_gp.csv").groupby(["cenario", "referencia"])["rps"].agg(["size", "mean"])
         self.assertEqual(set(medido.index), {(c, r) for c, valores in esperado.items() for r in valores})
@@ -52,9 +52,9 @@ class ExecucaoTests(unittest.TestCase):
         })
         limites = c.set_index(["cenario", "adversario", "metrica"])[["ganho", "ganho_inferior", "ganho_superior", "gps_melhores"]]
         for chave, esperado in {
-            ("antes_da_classificacao", "media_5", "rps"): (0.0057, 0.0038, 0.0077, 69),
+            ("antes_da_classificacao", "media_5", "rps"): (0.0058, 0.0038, 0.0077, 70),
             ("antes_da_classificacao", "media_5", "kendall_tau_b"): (0.0397, 0.0218, 0.0586, 60),
-            ("depois_do_grid", "grid", "rps"): (-0.0042, -0.0089, 0.0003, 41),
+            ("depois_do_grid", "grid", "rps"): (-0.0056, -0.0101, -0.0013, 36),
         }.items():
             for obtido, valor in zip(limites.loc[chave], esperado, strict=True):
                 self.assertAlmostEqual(obtido, valor, delta=1e-4, msg=str(chave))
