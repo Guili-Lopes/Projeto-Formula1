@@ -33,9 +33,10 @@ class BaseTests(unittest.TestCase):
         self.assertEqual(gps, {2019: 21, 2020: 17, 2021: 22, 2022: 22, 2023: 22, 2024: 24})
         self.assertEqual(len(self.base.tabela), 2559)
 
-    def test_kubica_nao_correu_e_doohan_correu(self) -> None:
+    def test_so_entra_na_tabela_quem_participou_do_gp(self) -> None:
         t = self.base.tabela[self.base.tabela["ano"] == 2024]
         self.assertNotIn("KUB", set(t[t["gp"] == "Bahrain"]["piloto"]))
+        self.assertNotIn("SAR", set(t[t["gp"] == "Australia"]["piloto"]))  # cedeu o carro a Albon
         self.assertEqual(self.linha(2024, "Abu Dhabi", "DOO")["alvo"], "15")
 
     def test_retirados_saem_so_do_cenario_com_grid(self) -> None:
@@ -54,6 +55,10 @@ class BaseTests(unittest.TestCase):
         self.assertTrue({6, 8} <= grid)
 
     # -- resultados ---------------------------------------------------------
+
+    def test_quantidade_de_cada_status(self) -> None:
+        status = self.base.tabela["status_resultado"].value_counts().to_dict()
+        self.assertEqual(status, {"TERMINOU": 2187, "DNF": 351, "DNS": 14, "DSQ": 7})
 
     def test_resultados_conferidos_na_pagina_oficial(self) -> None:
         esperado = {
@@ -93,12 +98,26 @@ class BaseTests(unittest.TestCase):
 
     # -- casos --------------------------------------------------------------
 
-    def test_153_casos_com_tratamento_e_fonte(self) -> None:
+    def test_82_casos_com_tratamento_e_fonte(self) -> None:
         casos = self.base.conciliacao
-        self.assertEqual(len(casos), 153)
+        self.assertEqual(len(casos), 82)
         self.assertEqual(casos[~casos["conferido"]].values.tolist(), [])
         self.assertTrue((casos["tratamento"] != "").all())
         self.assertTrue(casos["fonte"].str.startswith("https://").all())
+
+    def test_toda_correcao_muda_a_tabela(self) -> None:
+        t = self.base.tabela[self.base.tabela["casos"] != ""]
+        muda = (
+            t["largada_boxes"] | ~t["candidato_depois"] | (t["grid_publicado"].astype(str) != t["grid_csv"])
+            | (t["dnf"] & (t["status_csv"] != "DNF"))
+        )
+        # DNS com hora publicada: só muda a lista em um corte mais perto da largada.
+        self.assertEqual(
+            t.loc[~muda, ["ano", "gp", "piloto"]].values.tolist(),
+            [[2020, "Belgium", "SAI"], [2022, "Saudi Arabia", "TSU"], [2023, "Qatar", "SAI"]],
+        )
+        tarde = montar_base(self.resultados, corte=Corte.de_texto("minutos:5"))
+        self.assertFalse(self.linha(2020, "Belgium", "SAI", tarde)["candidato_depois"])
 
     def test_correcoes_iniciais_de_grid_guardam_o_original(self) -> None:
         for ano, gp, piloto, grid in [(2020, "Italy", "GAS", 10), (2021, "Emilia Romagna", "VER", 3), (2021, "Great Britain", "TSU", 16)]:

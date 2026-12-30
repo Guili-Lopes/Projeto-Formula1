@@ -10,7 +10,7 @@ Este documento descreve a organização acordada para os dados e as convenções
 data/
 ├── formula1-datasets/   Season2019 a Season2025, nomes da fonte
 ├── openf1/              Dados da API, de 2023 a 2025, um arquivo por tipo e ano
-├── reference/           Informações produzidas pelo projeto: horários e 176 correções
+├── reference/           Informações produzidas pelo projeto: horários e 105 correções
 ├── processed/           Tabela canônica tratada, única camada lida pelos novos modelos
 └── manifest.json        Origem, data e impressão digital de cada arquivo baixado
 ~~~
@@ -95,7 +95,22 @@ Os horários de `race_times.csv` estão em UTC, com uma linha por GP de 2019 a 2
 | `grid_final_publicado_utc` | Hora em que a FIA publicou o grid final, com endereço em `url_grid` e data da consulta em `consultado_em` |
 
 - De 2023 a 2025, os horários do site batem com os da OpenF1, menos a classificação da Austrália de 2023. Nela, a OpenF1 erra por uma hora: usa o fuso de domingo, já sem o horário de verão.
-- Quando há atraso, o site nem sempre mostra a hora real. Em Singapura 2022, mostra; em Mônaco 2022, mostra a prevista, embora a largada tenha atrasado mais de uma hora. Isso não muda as previsões do cenário principal, porque o corte é a publicação do grid.
+- Quando há atraso, o site nem sempre mostra a hora real. Em Singapura 2022, mostra; em Mônaco 2022, mostra a prevista, embora a largada tenha [atrasado mais de uma hora](https://www.formula1.com/en/latest/article/perez-wins-a-captivating-wet-dry-monaco-grand-prix-as-leclerc-falls-from.6yHJvJE5nHmj4X5loFpxnn). Isso não muda as previsões do cenário principal, porque o corte é a publicação do grid.
+
+### Correções
+
+`corrections.csv` guarda só o que muda a tabela. O que o CSV já traz certo, como um DNF com posição, fica de fora.
+
+| Tipo | Linhas | O que corrige |
+| --- | ---: | --- |
+| `BOXES_NO_GRID` | 83 | O piloto largou dos boxes e fica atrás de todo o grid |
+| `GRID_DIVERGENTE` | 9 | O CSV traz uma posição de largada diferente da oficial |
+| `RETIRADO_ANTES` | 4 | O piloto saiu da prova antes do corte e não entra na previsão |
+| `GRID_REVISADO_APOS_CORTE` | 4 | No Japão, em 2022, a FIA mudou o grid depois do corte; vale a primeira versão |
+| `DNS` | 3 | O piloto não largou, e isso foi publicado entre o grid final e a largada; só pesa em um corte mais tarde |
+| `ABANDONO_SEM_DNF` | 2 | O piloto abandonou, mas a página oficial só mostra voltas a menos |
+
+São 105 ocorrências, 82 de 2019 a 2024 e 23 de 2025. Cada linha traz o valor original, a fonte e, quando importa para o corte, a hora da publicação.
 
 ### Arquivos lidos hoje
 
@@ -186,7 +201,7 @@ Comparar esses horários com os do arquivo de cortes, não tratar campos de audi
 | Arquivo | Granularidade e uso |
 | --- | --- |
 | `cortes_por_gp.csv` | Uma linha por ano e rodada; `corte_antes_utc` e `corte_depois_utc` |
-| `conciliacao_dos_casos.csv` | Uma linha por ocorrência; pode conter vários casos do mesmo participante |
+| `conciliacao_dos_casos.csv` | Uma linha por correção, com o efeito dela na tabela |
 | `resultados_por_gp.csv` | Cenário, referência, ano e rodada; candidatos, S, métricas, cobertura e parâmetros aplicáveis |
 | `resultados_por_piloto.csv` | Acrescenta piloto à chave anterior; distribuição prevista e resultado |
 | `resumo_por_temporada.csv` | Métricas agregadas por temporada e no total |
@@ -201,12 +216,11 @@ Em `resultados_por_piloto.csv`, as colunas `p1` até `pN` representam probabilid
 
 ### Exemplo de auditoria
 
-Na rodada 21 de 2024, ALB e STR estavam entre os candidatos antes da classificação. No cenário após grid, a retirada conhecida de ALB o exclui e STR permanece elegível, com resultado S. A previsão desse cenário tem 19 linhas. Os arquivos de casos registram `RETIRADO_ANTES` e `DNS`; confrontar seu horário com `race_times.csv` e `cortes_por_gp.csv`. Esse exemplo ilustra por que a elegibilidade no corte é diferente do resultado observado.
+Na rodada 21 de 2024, ALB e STR estavam entre os candidatos antes da classificação. No cenário após grid, a retirada conhecida de ALB o exclui e STR permanece elegível, com resultado S. A previsão desse cenário tem 19 linhas. A retirada de ALB está em `corrections.csv` como `RETIRADO_ANTES`; confrontar seu horário com `race_times.csv` e `cortes_por_gp.csv`. O DNS de STR aconteceu depois do corte e já vem no CSV. Esse exemplo ilustra por que a elegibilidade no corte é diferente do resultado observado.
 
 ## 6. Qualidade, disponibilidade e limites
 
 - O corte da Grã-Bretanha de 2021 é o único reconstruído: uma hora antes da volta de apresentação, porque a FIA não lista o grid final desse GP. A reconstrução deve continuar marcada. A avaliação histórica registra a sensibilidade a essa limitação.
-- Os 176 casos tratados, 153 de 2019 a 2024 e 23 de 2025, são ocorrências, não pilotos distintos.
 - Entre 2020 e 2022, onze largadas dos boxes surgiram só depois do grid final, como a de Pérez no Bahrein em 2021. Pela regra do corte, esses pilotos contam na posição do grid, e os casos não entram em `corrections.csv`.
 - Os rótulos DNF, DNS e DSQ devem ser auditados antes de criar modelos individuais de risco. Um DNF classificado não deve virar S.
 - Preservar as chaves de evento, sessão e participante ao consolidar OpenF1 e manter diferenciação entre corrida, Sprint, treinos e classificações. Não usar medições, clima observado ou incidentes posteriores ao corte.

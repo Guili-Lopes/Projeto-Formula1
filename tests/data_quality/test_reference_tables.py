@@ -73,7 +73,7 @@ def test_grid_corrigido_de_2025_vai_de_1_a_n_com_os_boxes_no_fim(corridas_2025):
     oficial = {(c["gp"], c["numero"]): c for c in casos_2025()}
     for gp in dict.fromkeys(gp for gp, _ in corridas_2025):
         grid = {n: int(oficial.get((g, n), {}).get("grid_oficial", l["Starting Grid"])) for (g, n), l in corridas_2025.items() if g == gp}
-        boxes = {n for n in grid if oficial.get((gp, n), {}).get("largada_boxes") == "1"}
+        boxes = {n for n in grid if oficial.get((gp, n), {}).get("caso") == "BOXES_NO_GRID"}
         assert sorted(grid.values()) == list(range(1, len(grid) + 1)), gp
         assert {grid[n] for n in boxes} == set(range(len(grid) - len(boxes) + 1, len(grid) + 1)), gp
 

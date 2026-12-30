@@ -203,11 +203,11 @@ def _aplicar_caso(caso: pd.Series, linha: dict, corte: pd.Timestamp) -> None:
     elif tipo == "GRID_REVISADO_APOS_CORTE":
         linha["grid_publicado"] = _inteiro(caso["grid_oficial"] if conhecido else caso["grid_no_corte"])
         linha["largada_boxes"] = linha["grid_publicado"] is None
-    elif tipo in ("GRID_DIVERGENTE", "GRID_DIVERGENTE_BOXES"):
+    elif tipo == "GRID_DIVERGENTE":
         linha["grid_publicado"] = _inteiro(caso["grid_oficial"])
     elif tipo == "ABANDONO_SEM_DNF":
         linha["status"] = "DNF"  # a página oficial só mostra voltas a menos
-    elif tipo not in ("DNF_COM_POSICAO", "DSQ"):
+    else:
         raise ErroDeDados(f"Caso sem tratamento: {tipo}")
 
     fontes = [f for f in (linha["fonte_do_caso"], caso["fonte"], caso["fonte_da_decisao"]) if f]
@@ -275,8 +275,6 @@ def montar_base(
         }
 
     for _, caso in casos.iterrows():
-        if not caso["numero"]:
-            continue  # Sargeant, Austrália 2024: já está fora do CSV.
         linha = linhas.get((caso["ano"], caso["gp"], caso["numero"]))
         if linha is None:
             raise ErroDeDados(f"Caso sem linha no CSV: {caso['ano']} {caso['gp']} {caso['piloto']}")
@@ -330,35 +328,27 @@ def _conciliar(casos: pd.DataFrame, tabela: pd.DataFrame) -> pd.DataFrame:
     por_chave = {(l["ano"], l["gp"], l["numero"]): l for l in tabela.to_dict("records")}
     saida = []
     for caso in casos.to_dict("records"):
-        l = por_chave.get((caso["ano"], caso["gp"], caso["numero"]))
-        tipo = caso["caso"]
-        if l is None:
-            presentes = tabela[(tabela["ano"] == caso["ano"]) & (tabela["gp"] == caso["gp"])]["nome"]
-            conferido, efeito = "Logan Sargeant" not in set(presentes), "Já estava fora do CSV"
-        else:
-            grid = None if pd.isna(l["grid_publicado"]) else int(l["grid_publicado"])
-            conferido = {
-                "DNF_COM_POSICAO": l["tem_posicao"] and l["dnf"] and not l["entra_no_ritmo"],
-                "ABANDONO_SEM_DNF": l["tem_posicao"] and l["dnf"] and not l["entra_no_ritmo"],
-                "DNS": l["alvo"] == "S" and l["status_resultado"] == "DNS" and l["candidato_depois"],
-                "DSQ": l["alvo"] == "S" and l["status_resultado"] == "DSQ",
-                "BOXES_NO_GRID": l["largada_boxes"],
-                "GRID_REVISADO_APOS_CORTE": grid == _inteiro(caso["grid_no_corte"]) and not l["largada_boxes"],
-                "GRID_DIVERGENTE": grid == _inteiro(caso["grid_oficial"]),
-                "GRID_DIVERGENTE_BOXES": grid == _inteiro(caso["grid_oficial"]) and l["largada_boxes"],
-                "RETIRADO_ANTES": not l["candidato_depois"],
-            }[tipo]
-            efeito = (
-                f"candidato: {'sim' if l['candidato_depois'] else 'não'}; grid: {grid if grid else 'sem número'}"
-                f"{' (boxes)' if l['largada_boxes'] else ''}; alvo: {l['alvo']}; "
-                f"ritmo: {'entra' if l['entra_no_ritmo'] else 'não entra'}"
-            )
+        l, tipo = por_chave[(caso["ano"], caso["gp"], caso["numero"])], caso["caso"]
+        grid = None if pd.isna(l["grid_publicado"]) else int(l["grid_publicado"])
+        conferido = {
+            "ABANDONO_SEM_DNF": l["tem_posicao"] and l["dnf"] and not l["entra_no_ritmo"],
+            "BOXES_NO_GRID": l["largada_boxes"],
+            "DNS": l["alvo"] == "S" and l["status_resultado"] == "DNS" and l["candidato_depois"],
+            "GRID_DIVERGENTE": grid == _inteiro(caso["grid_oficial"]),
+            "GRID_REVISADO_APOS_CORTE": grid == _inteiro(caso["grid_no_corte"]) and not l["largada_boxes"],
+            "RETIRADO_ANTES": not l["candidato_depois"],
+        }[tipo]
+        efeito = (
+            f"candidato: {'sim' if l['candidato_depois'] else 'não'}; grid: {grid if grid else 'sem número'}"
+            f"{' (boxes)' if l['largada_boxes'] else ''}; alvo: {l['alvo']}; "
+            f"ritmo: {'entra' if l['entra_no_ritmo'] else 'não entra'}"
+        )
         saida.append({
             "ano": caso["ano"], "gp": caso["gp"], "numero": caso["numero"], "piloto": caso["piloto"], "caso": tipo,
             "posicao_csv": caso["posicao_csv"], "status_csv": caso["status_csv"], "grid_csv": caso["grid_csv"],
             "tratamento": caso["tratamento"], "efeito_na_base": efeito, "conferido": bool(conferido),
             "fonte": caso["fonte"], "fonte_da_decisao": caso["fonte_da_decisao"],
-            "publicado_em_utc": caso["publicado_em_utc"], "na_lista_chatgpt": caso["na_lista_chatgpt"],
+            "publicado_em_utc": caso["publicado_em_utc"],
         })
     return pd.DataFrame(saida)
 
