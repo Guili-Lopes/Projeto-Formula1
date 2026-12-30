@@ -86,7 +86,7 @@ O primeiro passo é uma base de avaliação reproduzível: dados conferidos, mé
 | Etapa | Pergunta central | Evidência esperada |
 | --- | --- | --- |
 | Base de avaliação | Dados, alvos, métricas e referências estão corretos? | Conciliação dos casos, testes, comparação das referências |
-| P1 — Ranking e agrupamento | Qual abordagem de ranking e contextualização funciona melhor? | Comparação pareada contra PL global e grid |
+| P1 — Ranking e agrupamento | Qual abordagem de ranking e contextualização funciona melhor? | Comparação pareada contra o PL global, antes da classificação, e contra o grid, depois dele |
 | P2 — Probabilidades | Como obter probabilidades com precisão, estabilidade e custo adequados? | Cálculo determinístico vs. Monte Carlo, convergência e custo |
 | P3 — Fonte e informação | A OpenF1 e novas informações melhoram a previsão? | Comparação de fontes nas mesmas provas, seguida de adições e ablações de variáveis |
 | P4 — Modelo evoluído | Quais combinações de informações, risco e regularização melhoram o modelo escolhido? | Comparações controladas, com seleção pela regra de adoção |
@@ -147,9 +147,21 @@ O registro da reprodução de 24/12/2026 documentou 128 GPs (38 de histórico in
 
 Havia uma quarta previsão simples, pela posição no GP anterior (0,15441 e 0,15421). Ela saiu em 30/12/2026, porque perde da média das cinco últimas nas quatro temporadas e em 68 dos 90 GPs.
 
-O grid obteve o menor RPS médio no cenário principal, enquanto o PL global obteve Brier de vitória menor (0,7396 contra 0,8005). Esses são números da reprodução da v1.9. Novas execuções repetiram exatamente as mesmas previsões em 29/12/2026, já com as pastas novas, e em 30/12/2026, lendo só a tabela única. Eles não são um teste de adoção sob a regra atual. A comparação não demonstra superioridade definitiva ou desempenho em temporadas reservadas.
+O grid obteve o menor RPS médio no cenário principal, enquanto o PL global obteve Brier de vitória menor (0,7396 contra 0,8005). Esses são números da reprodução da v1.9. Novas execuções repetiram exatamente as mesmas previsões em 29/12/2026, já com as pastas novas, e em 30/12/2026, lendo só a tabela única.
 
 A documentação integral dessa entrega permanece no [histórico anterior à consolidação](https://github.com/Guili-Lopes/Projeto-Formula1/tree/88e277623844e30bc131d3b4cba217df959f1064/docs). As tags de legado também estão listadas no [README](../README.md). Comparações antigas que utilizaram universos de pilotos diferentes ou informações de temporadas posteriores não são evidência válida para seleção no protocolo atual.
+
+### O primeiro modelo contra as previsões simples
+
+Em 30/12/2026, o PL global foi comparado com cada previsão simples nos 90 GPs de 2021–2024, pela [regra de adoção](protocolo.md#6-regra-de-adoção):
+
+| Cenário | Adversário | Ganho médio de RPS e intervalo de 95% | GPs em que foi melhor | Resultado |
+| --- | --- | ---: | ---: | --- |
+| Antes da classificação | Todos iguais | +0,0423 (+0,0374 a +0,0469) | 85 de 90 | Vence |
+| Antes da classificação | Média das cinco últimas | +0,0057 (+0,0038 a +0,0077) | 69 de 90 | Vence |
+| Depois do grid | Grid | −0,0042 (−0,0089 a +0,0003) | 41 de 90 | Não vence |
+
+O PL global é, portanto, o adversário a vencer antes da classificação. Depois do grid, o adversário continua sendo o grid; ali a comparação só informa, porque o PL global não usa a posição de largada. São resultados do período de desenvolvimento e não demonstram o desempenho em temporadas reservadas.
 
 ### Como executar
 
@@ -186,12 +198,14 @@ Esses comandos deverão ser atualizados junto do código se a interface mudar. N
 | `models/baselines.py` | As três previsões simples |
 | `evaluation/metrics.py` | Métricas probabilísticas e de ordem |
 | `evaluation/backtest.py` | Percurso cronológico da avaliação |
+| `evaluation/comparison.py` | Ganho de um modelo sobre o adversário, com intervalo e regra de adoção |
+| `evaluation/calibration.py` | Chance dita e frequência real, por faixa |
 | `evaluation/report.py` e `pipelines/baselines.py` | Relatórios e comando principal |
 | `experiments/` | Identificação de cada execução: configuração, ambiente e arquivos gerados |
 
 A verificação contra os valores de referência fica em `tests/regression/`.
 
-A execução cria um diretório em `artifacts/desenvolvimento/baselines/`, ignorado pelo Git. Nele ficam os resultados por GP, piloto e temporada; `relatorio.md` resume os números, `inspecao_2024.md` permite conferir provas individualmente, `entradas.json` identifica os arquivos por hash e `manifest.json` registra o contexto da execução. O [dicionário](dados.md) detalha as saídas.
+A execução cria um diretório em `artifacts/desenvolvimento/baselines/`, ignorado pelo Git. Nele ficam os resultados por GP, piloto e temporada, as comparações e a calibração; `relatorio.md` resume os números e diz quem vence, `inspecao_2024.md` permite conferir provas individualmente, `entradas.json` identifica os arquivos por hash e `manifest.json` registra o contexto da execução. O [dicionário](dados.md) detalha as saídas.
 
 A montagem da tabela para diante de correções que não batem com o valor original e de linhas ambíguas. Divergências nos valores de controle acima da tolerância fazem os testes falharem. Existem limitações de reconstrução de horários e de procedência dos CSVs que devem continuar visíveis.
 

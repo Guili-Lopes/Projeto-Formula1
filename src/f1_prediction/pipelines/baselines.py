@@ -1,7 +1,7 @@
 """
 src/f1_prediction/pipelines/baselines.py
 ========================================
-Responsabilidade única: medir as previsões simples e o primeiro modelo e gravar a execução.
+Responsabilidade única: medir as previsões simples e o primeiro modelo, dizer quem vence e gravar a execução.
 
 Uso:
     python -m src.f1_prediction.pipelines.baselines
@@ -22,6 +22,8 @@ import pandas as pd
 from src.f1_prediction.data.manifest import impressao_digital
 from src.f1_prediction.data.race_table import ANOS, CENARIOS, PASTA_TABELA, RAIZ, arquivo_da_tabela, carregar_tabela
 from src.f1_prediction.evaluation.backtest import avaliar, resumir
+from src.f1_prediction.evaluation.calibration import calibrar
+from src.f1_prediction.evaluation.comparison import disputar
 from src.f1_prediction.evaluation.report import escrever_inspecao, escrever_relatorio
 from src.f1_prediction.experiments.artifact_store import ArtifactStore
 from src.f1_prediction.experiments.manifest import RunManifest
@@ -68,13 +70,16 @@ def _rodar(destino: ArtifactStore, manifesto: RunManifest, pasta_da_tabela: Path
     avaliados = [avaliar(tabela, cenario) for cenario in CENARIOS]
     por_gp = pd.concat([g for g, _ in avaliados], ignore_index=True)
     por_piloto = pd.concat([p for _, p in avaliados], ignore_index=True)
-    resumo = resumir(por_gp)
+    resumo, comparacoes, calibracao = resumir(por_gp), disputar(por_gp), calibrar(por_piloto)
 
-    for nome, saida in {"resultados_por_piloto": por_piloto, "resultados_por_gp": por_gp, "resumo_por_temporada": resumo}.items():
+    for nome, saida in {
+        "resultados_por_piloto": por_piloto, "resultados_por_gp": por_gp, "resumo_por_temporada": resumo,
+        "comparacoes": comparacoes, "calibracao": calibracao,
+    }.items():
         destino.write_dataframe(nome, saida, csv_mirror=True, parquet_required=False)
     versao = f"commit `{manifesto.git_commit}`" if manifesto.git_commit else "fora de um repositório Git"
     versao += ", com alterações ainda não commitadas" if manifesto.git_dirty else ""
-    destino.write_text("relatorio.md", escrever_relatorio(destino.run_id, versao, resumo, por_gp))
+    destino.write_text("relatorio.md", escrever_relatorio(destino.run_id, versao, resumo, por_gp, comparacoes, calibracao))
     destino.write_text("inspecao_2024.md", escrever_inspecao(por_gp, por_piloto))
 
 
@@ -83,7 +88,7 @@ def main() -> None:
     leitor.add_argument("--tabela", type=Path, default=PASTA_TABELA, help="pasta com race_table.csv")
     leitor.add_argument("--saida", type=Path, default=RAIZ / "artifacts")
     args = leitor.parse_args()
-    sys.stdout.reconfigure(encoding="utf-8")  # o relatório tem "τ", que o Windows recusa em saída redirecionada
+    sys.stdout.reconfigure(encoding="utf-8")  # o relatório tem "→", que o Windows recusa em saída redirecionada
     pasta = executar(args.saida, args.tabela)
     print((pasta / "relatorio.md").read_text(encoding="utf-8"))
     print(f"Gravado em {pasta}")

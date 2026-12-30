@@ -208,6 +208,8 @@ Os valores originais, as fontes e as horas de publicação ficam em `corrections
 | `resultados_por_gp.csv` | Cenário, previsão, ano e rodada; candidatos, S, métricas, cobertura e parâmetros aplicáveis. A coluna `referencia` traz a previsão: `uniforme` (todos iguais), `media_5`, `grid` ou `pl_global` (o primeiro modelo) |
 | `resultados_por_piloto.csv` | Acrescenta piloto à chave anterior; distribuição prevista e resultado |
 | `resumo_por_temporada.csv` | Métricas agregadas por temporada e no total |
+| `comparacoes.csv` | Cenário, modelo, adversário e métrica; médias dos dois, ganho do modelo com intervalo de 95%, GPs em que ele foi melhor, ganho por temporada e `decisao` (`vence_rps`, `vence_vitoria` ou `nao_vence`). `oficial` é falso no cenário em que o modelo não disputa |
+| `calibracao.csv` | Cenário, previsão, evento e faixa de chance; casos, chance média dita (`previsto`) e frequência real (`observado`) |
 | `entradas.json` e `manifest.json` | Identificação da execução, da tabela lida e do código, por impressão digital |
 | `relatorio.md` e `inspecao_2024.md` | Resumos e inspeção das previsões e do oficial lado a lado |
 

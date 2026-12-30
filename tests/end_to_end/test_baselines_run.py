@@ -37,8 +37,38 @@ class ExecucaoTests(unittest.TestCase):
 
     def test_relatorio_separa_o_modelo_das_previsoes_simples(self) -> None:
         relatorio = (self.pasta / "relatorio.md").read_text(encoding="utf-8")
-        for nome, vezes in {"Todos iguais": 4, "Média das cinco últimas": 4, "Grid": 2, "Modelo: Plackett–Luce": 4}.items():
+        for nome, vezes in {"Todos iguais": 6, "Média das cinco últimas": 6, "Grid": 3, "Modelo: Plackett–Luce": 4}.items():
             self.assertEqual(relatorio.count(f"\n| {nome} |"), vezes, nome)
+        for frase, vezes in {"| Vence pelo RPS |": 4, "| Não vence |": 1, "aqui os números só informam": 1}.items():
+            self.assertEqual(relatorio.count(frase), vezes, frase)
+
+    def test_modelo_contra_cada_previsao_simples(self) -> None:
+        c = pd.read_csv(self.pasta / "comparacoes.csv")
+        self.assertEqual(set(c["modelo"]), {"pl_global"})
+        self.assertEqual({(l.cenario, l.adversario): (l.decisao, l.oficial) for l in c.itertuples()}, {
+            ("antes_da_classificacao", "uniforme"): ("vence_rps", True), ("antes_da_classificacao", "media_5"): ("vence_rps", True),
+            ("depois_do_grid", "uniforme"): ("vence_rps", False), ("depois_do_grid", "media_5"): ("vence_rps", False),
+            ("depois_do_grid", "grid"): ("nao_vence", False),
+        })
+        limites = c.set_index(["cenario", "adversario", "metrica"])[["ganho", "ganho_inferior", "ganho_superior", "gps_melhores"]]
+        for chave, esperado in {
+            ("antes_da_classificacao", "media_5", "rps"): (0.0057, 0.0038, 0.0077, 69),
+            ("antes_da_classificacao", "media_5", "kendall_tau_b"): (0.0397, 0.0218, 0.0586, 60),
+            ("depois_do_grid", "grid", "rps"): (-0.0042, -0.0089, 0.0003, 41),
+        }.items():
+            for obtido, valor in zip(limites.loc[chave], esperado, strict=True):
+                self.assertAlmostEqual(obtido, valor, delta=1e-4, msg=str(chave))
+
+    def test_calibracao_conta_cada_piloto_uma_vez(self) -> None:
+        c = pd.read_csv(self.pasta / "calibracao.csv").assign(vezes=lambda t: t["casos"] * t["observado"])
+        soma = c.groupby(["cenario", "referencia", "evento"])[["casos", "vezes"]].sum().round(6)
+        for (cenario, _, evento), (casos, vezes) in soma.iterrows():
+            pilotos = 90 if evento == "vitoria_do_favorito" else {"antes_da_classificacao": 1799, "depois_do_grid": 1795}[cenario]
+            self.assertEqual(casos, pilotos)
+            if evento in ("vitoria", "podio"):
+                self.assertEqual(vezes, {"vitoria": 90, "podio": 270}[evento])
+        venceram = soma["vezes"].xs("vitoria_do_favorito", level="evento")["depois_do_grid"]
+        self.assertEqual(venceram.to_dict(), {"media_5": 41, "grid": 46, "pl_global": 53})
 
     def test_uniforme_explica_a_medicao_da_v1_2(self) -> None:
         """O 0,1773 da v1.2 tinha todos os inscritos. A queda vem só das quatro corridas com piloto retirado."""

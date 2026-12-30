@@ -2,7 +2,7 @@
 
 [Visão do projeto](projeto.md) · [Dados e dicionário](dados.md) · [Registro de acesso](registro_acesso_reservados.md)
 
-Este documento define as regras que permitem comparar modelos de corrida sem alterar o problema entre experimentos. Consolida o protocolo v1.9 com as decisões posteriores de dezembro de 2026, incluindo a regra revisada de adoção. O código atual ainda corresponde à v1.9; as extensões dos pipelines serão implementadas e testadas incrementalmente.
+Este documento define as regras que permitem comparar modelos de corrida sem alterar o problema entre experimentos. Consolida o protocolo v1.9 com as decisões posteriores de dezembro de 2026, incluindo a regra revisada de adoção. O código atual mede as previsões simples e o primeiro modelo e aplica a regra de adoção; as extensões dos pipelines serão implementadas e testadas incrementalmente.
 
 ## 1. Cenários, participantes e alvo
 
@@ -10,9 +10,11 @@ O objeto da previsão é a classificação oficial de um GP de Fórmula 1. Não 
 
 | Cenário | Instante do corte | Uso |
 | --- | --- | --- |
-| Antes da classificação | Antes da sessão de classificação para a corrida principal | Referências sem grid |
-| Após o grid final | Primeira publicação do grid final pela FIA | Cenário principal |
+| Antes da classificação | Antes da sessão de classificação para a corrida principal | Prever com antecedência e projetar o campeonato, porque as corridas futuras ainda não têm grid |
+| Após o grid final | Primeira publicação do grid final pela FIA | Cenário principal: a previsão final da corrida, que também pode usar a posição de largada |
 | Outro corte | Instante UTC explicitamente definido | Diagnóstico ou cenário separado |
+
+Os dois primeiros cenários têm disputas separadas, cada uma com o próprio vencedor. Resultados de cenários diferentes não são comparados entre si.
 
 Fixar ano, rodada, cenário e instante UTC antes da previsão. Revisões posteriores ao corte ficam no histórico de auditoria, mas não nas entradas desse cenário. Um horário reconstruído deve permanecer identificado como tal.
 
@@ -72,7 +74,12 @@ As previsões simples são o primeiro adversário de todo modelo. São três, e 
 
 A mais forte antes da classificação é a média das cinco últimas; depois do grid, é o grid.
 
-O **primeiro modelo** é o PL global: uma força por piloto, ajustada sobre o histórico disponível, com decaimento temporal.
+**O modelo precisa vencer cada previsão simples, uma por uma.** Elas não se juntam em um adversário só.
+
+- O modelo sem grid disputa antes da classificação; o que usa o grid, depois dele. O modelo sem grid também é medido depois do grid, mas ali os números só informam.
+- Quem vence pela [regra de adoção](#6-regra-de-adoção) vira o adversário seguinte no mesmo cenário.
+
+O **primeiro modelo** é o PL global: uma força por piloto, ajustada sobre o histórico disponível, com decaimento temporal. No P1, o agrupamento e o Mallows precisam vencê-lo.
 
 Na implementação inicial, o risco de S é comum. Para o ajuste de ritmo, exigir posição oficial numérica e ausência de DNF; na avaliação, conservar todos os candidatos elegíveis e todos os DNF classificados.
 
@@ -98,19 +105,21 @@ São N limiares para N+1 categorias; F_i(N) = 1 − P_i(S). Menor RPS é melhor.
 
 ### Indicadores complementares
 
-| Métrica | Convenção | Direção |
-| --- | --- | --- |
-| Brier de vitória | Soma dos erros quadráticos de P(1º) entre os candidatos | Menor |
-| Brier de pódio | Soma dos erros quadráticos de P(1º a 3º), dividida por 3 | Menor |
-| Brier de S | Média dos erros quadráticos de P(S) entre os candidatos | Menor |
-| Kendall τ-b | Associação entre ordem prevista e oficial; S empatados após os classificados | Maior |
-| Top-3 e Top-5 | Tamanho da interseção dos conjuntos previstos e oficiais dividido por k | Maior |
-| Erro absoluto médio de posição | Média do erro da ordem pontual somente entre classificados; reportar cobertura | Menor |
-| Faixa central de 80% | Quantis de 10% e 90% da posição, condicionados à classificação | Comparar cobertura observada e nominal |
+| Métrica | Convenção | Direção | Papel |
+| --- | --- | --- | --- |
+| Brier de vitória | Soma dos erros quadráticos de P(1º) entre os candidatos | Menor | Desempata |
+| Brier de pódio | Soma dos erros quadráticos de P(1º a 3º), dividida por 3 | Menor | Pode vetar o desempate |
+| Kendall τ-b | Associação entre ordem prevista e oficial; S empatados após os classificados | Maior | Medida oficial da ordem; não decide |
+| Brier de S | Média dos erros quadráticos de P(S) entre os candidatos | Menor | Explica |
+| Top-3 e Top-5 | Tamanho da interseção dos conjuntos previstos e oficiais dividido por k | Maior | Explica |
+| Erro absoluto médio de posição | Média do erro da ordem pontual somente entre classificados; reportar cobertura | Menor | Explica |
+| Faixa central de 80% | Quantis de 10% e 90% da posição, condicionados à classificação | Comparar cobertura observada e nominal | Explica |
 
-Avaliar calibração comparando as probabilidades previstas com frequências observadas, especialmente vitória, pódio e S; mostrar a quantidade de observações por faixa e explicitar a incerteza de amostras pequenas. Boa ordenação não implica boa calibração. A cobertura das faixas condicionais deve indicar quantos classificados foram considerados.
+O Kendall aparece em toda comparação, mas não decide, porque só vê a ordem. Duas previsões com a mesma ordem têm o mesmo Kendall, mesmo que uma dê 20% de chance ao favorito e a outra, 50%.
 
-As métricas disponíveis estão em [metrics.py](../src/f1_prediction/evaluation/metrics.py). As distribuições estão em [plackett_luce.py](../src/f1_prediction/models/plackett_luce.py) e [baselines.py](../src/f1_prediction/models/baselines.py). Diagnósticos adicionais exigem implementação e validação próprias.
+Avaliar calibração comparando as probabilidades previstas com frequências observadas. O relatório de cada execução faz isso para vitória, pódio e S, em seis faixas de chance, com o número de casos de cada uma, e para a vitória do favorito de cada GP. Uma faixa com poucos casos diz pouco. Boa ordenação não implica boa calibração. A cobertura das faixas condicionais deve indicar quantos classificados foram considerados.
+
+As métricas estão em [metrics.py](../src/f1_prediction/evaluation/metrics.py), as comparações em [comparison.py](../src/f1_prediction/evaluation/comparison.py) e a calibração em [calibration.py](../src/f1_prediction/evaluation/calibration.py). As distribuições estão em [plackett_luce.py](../src/f1_prediction/models/plackett_luce.py) e [baselines.py](../src/f1_prediction/models/baselines.py). Diagnósticos adicionais exigem implementação e validação próprias.
 
 ## 5. Comparações controladas e incerteza
 
@@ -122,9 +131,15 @@ Para atribuir diferenças a uma mudança, comparar referências e alternativas n
 - Reportar o agregado, as temporadas separadamente, as diferenças por GP, diagnósticos de calibração, cobertura e tempo de execução.
 - Distinguir análises exploratórias de comparações confirmatórias. Em famílias de muitos testes, definir antecipadamente a comparação principal e a estratégia para multiplicidade; não selecionar conclusões apenas por intervalos favoráveis.
 
-Para cada indicador em que menor é melhor, o ganho por GP é **referência − alternativa**. Em particular, ganho positivo de RPS, Brier de vitória ou Brier de pódio favorece a alternativa.
+Para cada indicador em que menor é melhor, o ganho por GP é **referência − alternativa**. No Kendall, em que maior é melhor, a conta se inverte. Ganho positivo sempre favorece a alternativa.
 
-Estimar o intervalo de 95% para o ganho médio por reamostragem pareada em blocos cronológicos dentro de cada temporada. A convenção inicial da v1.9 é comprimento de cinco GPs e um milhão de reamostragens na análise definitiva; registrar semente, política de borda, número de repetições e qualquer alteração previamente justificada. A implementação deve preservar o pareamento e a estratificação por temporada. Os intervalos representam incerteza no desenho escolhido, não garantia de desempenho em qualquer temporada futura.
+Estimar o intervalo de 95% para o ganho médio por reamostragem pareada em blocos cronológicos dentro de cada temporada, porque corridas próximas se parecem. A convenção é:
+
+- blocos de cinco GPs seguidos, sorteados dentro da própria temporada;
+- o bloco que passa do fim da temporada continua no começo dela, e o último é cortado para manter o número de GPs do ano;
+- um milhão de reamostragens, com a semente 20261224 e os mesmos sorteios para todas as métricas.
+
+Qualquer alteração precisa ser justificada e registrada antes de ver o resultado. Os intervalos representam incerteza no desenho escolhido, não garantia de desempenho em qualquer temporada futura.
 
 ## 6. Regra de adoção
 
@@ -140,7 +155,7 @@ No passo 1, relatar explicitamente eventuais perdas em outros indicadores; a reg
 
 O limiar de 0,001 é um critério prático sobre o ganho médio observado; a condição LI > 0 não demonstra que o ganho populacional é de pelo menos 0,001. A regra substitui a tabela anterior de equivalência da v1.9. Não reclassificar resultados históricos como aprovados sem aplicar a regra às diferenças pareadas.
 
-Registrar a decisão, o motivo, os intervalos, as perdas, as limitações e o identificador da execução. O método candidato só integra a referência seguinte após a decisão.
+Registrar a decisão, o motivo, os intervalos, as perdas, as limitações e o identificador da execução. O método candidato só integra a referência seguinte após a decisão. A regra está em [comparison.py](../src/f1_prediction/evaluation/comparison.py), e o relatório de cada execução mostra o resultado.
 
 ## 7. Campeonato
 
@@ -163,4 +178,4 @@ Priorizar testes automatizados para:
 - ajuste cronológico e ausência de informação futura;
 - conciliação de fontes, controles de reproduções e bloqueio de acesso a anos reservados.
 
-A versão atual do código reproduz a v1.9, com limites próprios. O protocolo deve evoluir junto com o código, de maneira explícita, sem mudar as regras silenciosamente em resposta a resultados desfavoráveis.
+As previsões do código atual são as da v1.9, com limites próprios. O protocolo deve evoluir junto com o código, de maneira explícita, sem mudar as regras silenciosamente em resposta a resultados desfavoráveis.

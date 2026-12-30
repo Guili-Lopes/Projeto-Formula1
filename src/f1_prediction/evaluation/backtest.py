@@ -23,7 +23,8 @@ ANOS_AVALIADOS = (2021, 2022, 2023, 2024)
 
 # As previsões simples são o adversário dos modelos. O grid só existe depois de publicado.
 SIMPLES = {ANTES: ("uniforme", "media_5"), DEPOIS: ("uniforme", "media_5", "grid")}
-MODELOS = ("pl_global",)
+# Cada modelo disputa só no momento da informação que usa: sem grid, antes da classificação.
+MODELOS = {"pl_global": ANTES}
 DISPONIVEIS = {cenario: (*simples, *MODELOS) for cenario, simples in SIMPLES.items()}
 NOMES = {
     "uniforme": "todos iguais",
