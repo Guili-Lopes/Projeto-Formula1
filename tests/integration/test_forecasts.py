@@ -20,9 +20,9 @@ RESULTADO = ["posicao_csv", "status_csv"]
 def embaralhar_resultados(resultados: pd.DataFrame, casos: pd.DataFrame, inicio: tuple[int, str]) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Troca entre os pilotos o resultado do GP ``inicio`` e dos seguintes, com um abandono a mais em cada um."""
     r, c, rng = resultados.copy(), casos.copy(), np.random.default_rng(1)
-    gps = r.groupby(["ano", "gp"], sort=False).groups
-    for gp in list(gps)[list(gps).index(inicio):]:
-        linhas, colunas = gps[gp], [*RESULTADO, "pontos"]
+    gps = list(dict.fromkeys(zip(r["ano"], r["gp"])))  # na ordem do calendário
+    for ano, gp in gps[gps.index(inicio):]:
+        linhas, colunas = r.index[(r["ano"] == ano) & (r["gp"] == gp)], [*RESULTADO, "pontos"]
         r.loc[linhas, colunas] = r.loc[rng.permutation(linhas), colunas].to_numpy()
         ultimo = pd.to_numeric(r.loc[linhas, "posicao_csv"], errors="coerce").idxmax()
         r.loc[ultimo, RESULTADO] = ["NC", "DNF"]
