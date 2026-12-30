@@ -8,7 +8,8 @@ from __future__ import annotations
 
 import pandas as pd
 
-from src.f1_prediction.data.race_table import ANTES, DEPOIS, Base
+from src.f1_prediction.data.drivers import DRIVER_NAME
+from src.f1_prediction.data.race_table import ANTES, DEPOIS
 from src.f1_prediction.evaluation.backtest import NOMES
 
 TITULOS = {ANTES: "Antes da classificação", DEPOIS: "Depois do grid"}
@@ -29,10 +30,8 @@ def _tabela(cabecalho: list[str], linhas: list[list[str]], numericas_desde: int 
     return "\n".join("| " + " | ".join(l) + " |" for l in [cabecalho, regua, *linhas])
 
 
-def escrever_relatorio(
-    execucao: str, versao: str, base: Base, resumo: pd.DataFrame, por_gp: pd.DataFrame,
-) -> str:
-    """Resumo da execução: referências, temporadas e casos."""
+def escrever_relatorio(execucao: str, versao: str, resumo: pd.DataFrame, por_gp: pd.DataFrame) -> str:
+    """Resumo da execução: referências e temporadas."""
     partes = [
         "# Previsões simples | Relatório da execução",
         f"**Execução:** `{execucao}`  \n**Código:** {versao}",
@@ -55,24 +54,14 @@ def escrever_relatorio(
     partes += [
         f"O erro de posição só considera quem tem posição numérica: {_n(100 * cobertura['cobertura_erro_posicao'].mean(), 1)}% "
         "dos candidatos, em média por GP. O uniforme não prevê ordem, por isso não tem métricas de ordem.",
-        "## Casos",
     ]
-    contagem = base.conciliacao.groupby("caso", sort=False)["conferido"].agg(["size", "sum"])
-    partes += [
-        _tabela(["Caso", "Quantidade", "Conferidos"], [[f"`{i}`", str(l["size"]), str(int(l["sum"]))] for i, l in contagem.iterrows()]
-                + [["**Total**", str(len(base.conciliacao)), str(int(base.conciliacao["conferido"].sum()))]]),
-    ]
-    reconstruidos = base.corridas[base.corridas["corte_reconstruido"]]
-    nomes = ", ".join(f"{c.gp} {c.ano}" for c in reconstruidos.itertuples()) or "nenhum"
-    partes += [f"Corte depois do grid reconstruído: {nomes}."]
     return "\n\n".join(partes) + "\n"
 
 
-def escrever_inspecao(base: Base, por_gp: pd.DataFrame, por_piloto: pd.DataFrame, ano: int = 2024) -> str:
+def escrever_inspecao(por_gp: pd.DataFrame, por_piloto: pd.DataFrame, ano: int = 2024) -> str:
     """Previsto e oficial lado a lado, GP a GP, no cenário depois do grid."""
     gps = por_gp[(por_gp["cenario"] == DEPOIS) & (por_gp["ano"] == ano)]
     pilotos = por_piloto[(por_piloto["cenario"] == DEPOIS) & (por_piloto["ano"] == ano)]
-    tabela = base.tabela[(base.tabela["ano"] == ano) & base.tabela["candidato_depois"]].set_index(["rodada", "piloto"])
     partes = [
         f"# Previsões simples | Inspeção de {ano}",
         "Cenário depois do grid. **Previsto** é a ordem pela posição esperada. **Faixa** é a de 10% a 90% da "
@@ -93,11 +82,9 @@ def escrever_inspecao(base: Base, por_gp: pd.DataFrame, por_piloto: pd.DataFrame
         linhas = []
         chegada = grid.assign(ordem=[99 if a == "S" else int(a) for a in grid["posicao_oficial"]]).sort_values(["ordem", "posicao_prevista"])
         for piloto, l in chegada.iterrows():
-            t = tabela.loc[(rodada, piloto)]
-            largada = "boxes" if t["largada_boxes"] else str(t["grid_publicado"])
             linhas.append([
-                l["nome"], l["posicao_oficial"], "" if l["status_resultado"] == "TERMINOU" and not t["dnf"] else t["status_resultado"],
-                largada, *(str(previsto.loc[piloto, r]) for r in ordenadas),
+                DRIVER_NAME[piloto], l["posicao_oficial"], "" if l["status"] == "TERMINOU" else l["status"],
+                "boxes" if l["largada_boxes"] else str(l["grid"]), *(str(previsto.loc[piloto, r]) for r in ordenadas),
                 f"{l['faixa_se_classificado_10']} a {l['faixa_se_classificado_90']}", _n(l["p_vitoria"] * 100, 1) + "%",
             ])
         partes.append(_tabela(

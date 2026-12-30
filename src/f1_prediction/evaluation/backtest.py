@@ -15,7 +15,7 @@ from typing import Iterable
 import numpy as np
 import pandas as pd
 
-from src.f1_prediction.data.race_table import ANTES, DEPOIS, Base, Prova, listar_provas
+from src.f1_prediction.data.race_table import ANTES, DEPOIS, Prova, listar_provas
 from src.f1_prediction.evaluation import metrics
 from src.f1_prediction.models import baselines, plackett_luce
 
@@ -110,7 +110,7 @@ def medir(prova: Prova, previsao: plackett_luce.Previsao) -> tuple[dict, pd.Data
 
 
 def avaliar(
-    base: Base, cenario: str, referencias: Iterable[str] | None = None,
+    tabela: pd.DataFrame, cenario: str, referencias: Iterable[str] | None = None,
     anos: Iterable[int] = ANOS_AVALIADOS, ajuste: str = "C",
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Avalia as referências de um cenário. Devolve tabelas por GP e por piloto."""
@@ -119,13 +119,8 @@ def avaliar(
     indisponiveis = set(referencias) - set(DISPONIVEIS[cenario])
     if indisponiveis:
         raise ValueError(f"{sorted(indisponiveis)} não existe no cenário {cenario}")
-    if cenario == DEPOIS:
-        sem_grid = base.corridas[~base.corridas["grid_disponivel"] & base.corridas["ano"].isin(anos)]
-        if len(sem_grid):
-            nomes = (sem_grid["ano"].astype(str) + " " + sem_grid["gp"]).tolist()
-            raise ValueError(f"Grid final ainda não publicado no corte escolhido: {nomes}")
 
-    provas = listar_provas(base.tabela, cenario)
+    provas = listar_provas(tabela, cenario)
     linhas, pilotos = [], []
     for referencia in referencias:
         for i, previsao in prever_referencia(provas, referencia, anos, ajuste).items():
@@ -133,7 +128,7 @@ def avaliar(
             linhas.append(linha)
             pilotos.append(por_piloto)
     por_piloto = pd.concat(pilotos, ignore_index=True)
-    extras = base.tabela[["ano", "rodada", "piloto", "nome", "equipe", "status_resultado", "casos"]]
+    extras = tabela[["ano", "rodada", "piloto", "equipe", "grid", "largada_boxes", "status"]]
     por_piloto = por_piloto.merge(extras, on=["ano", "rodada", "piloto"], how="left", validate="many_to_one")
     return pd.DataFrame(linhas), por_piloto
 

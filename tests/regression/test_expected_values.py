@@ -15,7 +15,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from src.f1_prediction.data.race_table import DEPOIS, Base, carregar_casos, listar_provas, montar_base
+from src.f1_prediction.data.build_race_table import carregar_casos, carregar_resultados, montar_tabela
+from src.f1_prediction.data.race_table import ANOS, DEPOIS, carregar_tabela, listar_provas
 from src.f1_prediction.evaluation.backtest import ANOS_AVALIADOS, avaliar, medir
 from src.f1_prediction.models import plackett_luce
 
@@ -28,15 +29,15 @@ CORRECOES_INICIAIS = {
 }
 
 
-def base_inicial() -> Base:
-    """Base só com as três correções iniciais de grid."""
+def tabela_inicial() -> pd.DataFrame:
+    """Tabela só com as três correções iniciais de grid."""
     casos = carregar_casos()
     iniciais = [chave in CORRECOES_INICIAIS for chave in zip(casos["ano"], casos["gp"], casos["numero"])]
-    return montar_base(casos=casos[iniciais])
+    return montar_tabela(carregar_resultados(ANOS), casos[iniciais])
 
 
-def _grid_com_escala_fixa(base: Base, escalas: np.ndarray) -> pd.DataFrame:
-    provas = listar_provas(base.tabela, DEPOIS)
+def _grid_com_escala_fixa(tabela: pd.DataFrame, escalas: np.ndarray) -> pd.DataFrame:
+    provas = listar_provas(tabela, DEPOIS)
     alvos = [i for i, p in enumerate(provas) if p.entrada.ano in ANOS_AVALIADOS]
     linhas = []
     for i, escala in zip(alvos, escalas):
@@ -47,18 +48,18 @@ def _grid_com_escala_fixa(base: Base, escalas: np.ndarray) -> pd.DataFrame:
     return pd.DataFrame(linhas)
 
 
-def conferir_controles(base: Base) -> pd.DataFrame:
+def conferir_controles(final: pd.DataFrame) -> pd.DataFrame:
     """Compara cada coluna de controle com o valor calculado aqui."""
     controle = pd.read_csv(ESPERADOS, encoding="utf-8-sig")
-    inicial = base_inicial()
+    inicial = tabela_inicial()
     tabelas = {
         "inicial_grid_B": avaliar(inicial, DEPOIS, ["grid"], ajuste="B")[0],
         "inicial_grid_C": avaliar(inicial, DEPOIS, ["grid"], ajuste="C")[0],
-        "final_grid_B": avaliar(base, DEPOIS, ["grid"], ajuste="B")[0],
-        "final_grid_C": avaliar(base, DEPOIS, ["grid"], ajuste="C")[0],
-        "final_pl_global_B": avaliar(base, DEPOIS, ["pl_global"], ajuste="B")[0],
-        "final_pl_global_C": avaliar(base, DEPOIS, ["pl_global"], ajuste="C")[0],
-        "fixo_grid_C": _grid_com_escala_fixa(base, controle["fixo_grid_C_escala"].to_numpy()),
+        "final_grid_B": avaliar(final, DEPOIS, ["grid"], ajuste="B")[0],
+        "final_grid_C": avaliar(final, DEPOIS, ["grid"], ajuste="C")[0],
+        "final_pl_global_B": avaliar(final, DEPOIS, ["pl_global"], ajuste="B")[0],
+        "final_pl_global_C": avaliar(final, DEPOIS, ["pl_global"], ajuste="C")[0],
+        "fixo_grid_C": _grid_com_escala_fixa(final, controle["fixo_grid_C_escala"].to_numpy()),
     }
     linhas = []
     for nome, tabela in tabelas.items():
@@ -81,7 +82,7 @@ def conferir_controles(base: Base) -> pd.DataFrame:
 
 class ValoresDeConferenciaTests(unittest.TestCase):
     def test_valores_batem_gp_a_gp(self) -> None:
-        controles = conferir_controles(montar_base()).set_index("controle")
+        controles = conferir_controles(carregar_tabela()).set_index("controle")
         self.assertEqual(len(controles), 15)
         self.assertEqual(controles["gps_acima_da_tolerancia"].sum(), 0)
         for nome, valor in {

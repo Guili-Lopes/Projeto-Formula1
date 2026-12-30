@@ -6,9 +6,9 @@ import csv
 
 import pytest
 
+from src.f1_prediction.data.build_race_table import PASTA_DADOS
 from src.f1_prediction.data.manifest import MANIFESTO, impressao_digital, ler_manifesto
 from src.f1_prediction.data.openf1 import PASTA_OPENF1, TIPOS
-from src.f1_prediction.data.race_table import PASTA_DADOS
 
 
 def ler(ano: int, tipo: str) -> list[dict]:

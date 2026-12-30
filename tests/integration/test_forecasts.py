@@ -9,23 +9,23 @@ import unittest
 import numpy as np
 import pandas as pd
 
-from src.f1_prediction.data.race_table import (
-    ANTES, CENARIOS, DEPOIS, Entrada, carregar_casos, carregar_resultados, listar_provas, montar_base,
-)
+from src.f1_prediction.data.build_race_table import carregar_casos, carregar_resultados, montar_tabela
+from src.f1_prediction.data.race_table import ANOS, ANTES, CENARIOS, DEPOIS, Entrada, carregar_tabela, listar_provas
 from src.f1_prediction.evaluation.backtest import DISPONIVEIS, prever_referencia
 from src.f1_prediction.models.plackett_luce import Previsao, acumulada_exata
 
 RESULTADO = ["posicao_csv", "status_csv"]
 
 
-def embaralhar_resultados(resultados: pd.DataFrame, casos: pd.DataFrame, inicio: tuple[int, int]) -> tuple[pd.DataFrame, pd.DataFrame]:
+def embaralhar_resultados(resultados: pd.DataFrame, casos: pd.DataFrame, inicio: tuple[int, str]) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Troca entre os pilotos o resultado do GP ``inicio`` e dos seguintes, com um abandono a mais em cada um."""
     r, c, rng = resultados.copy(), casos.copy(), np.random.default_rng(1)
-    for prova, linhas in r.groupby(["ano", "rodada"]).groups.items():
-        if prova >= inicio:
-            r.loc[linhas, [*RESULTADO, "voltas_csv"]] = r.loc[rng.permutation(linhas), [*RESULTADO, "voltas_csv"]].to_numpy()
-            ultimo = pd.to_numeric(r.loc[linhas, "posicao_csv"], errors="coerce").idxmax()
-            r.loc[ultimo, RESULTADO] = ["NC", "DNF"]
+    gps = r.groupby(["ano", "gp"], sort=False).groups
+    for gp in list(gps)[list(gps).index(inicio):]:
+        linhas, colunas = gps[gp], [*RESULTADO, "pontos"]
+        r.loc[linhas, colunas] = r.loc[rng.permutation(linhas), colunas].to_numpy()
+        ultimo = pd.to_numeric(r.loc[linhas, "posicao_csv"], errors="coerce").idxmax()
+        r.loc[ultimo, RESULTADO] = ["NC", "DNF"]
     # Cada caso guarda uma cópia do resultado do CSV, só para conferência.
     chave = ["ano", "gp", "numero"]
     c[RESULTADO] = c[chave].merge(r[chave + RESULTADO], on=chave, how="left")[RESULTADO].fillna("").to_numpy()
@@ -35,14 +35,13 @@ def embaralhar_resultados(resultados: pd.DataFrame, casos: pd.DataFrame, inicio:
 class VazamentoTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
-        cls.resultados, cls.casos = carregar_resultados(), carregar_casos()
-        cls.base = montar_base(cls.resultados, cls.casos)
+        cls.resultados, cls.casos, cls.tabela = carregar_resultados(ANOS), carregar_casos(), carregar_tabela()
 
-    def conferir(self, ano: int, rodada: int, cenario: str) -> None:
+    def conferir(self, ano: int, gp: str, cenario: str) -> None:
         """O resultado do GP e dos seguintes não pode mudar o que se sabia no corte."""
-        original = listar_provas(self.base.tabela, cenario)
-        alterada = listar_provas(montar_base(*embaralhar_resultados(self.resultados, self.casos, (ano, rodada))).tabela, cenario)
-        alvo = next(i for i, p in enumerate(original) if (p.entrada.ano, p.entrada.rodada) == (ano, rodada))
+        original = listar_provas(self.tabela, cenario)
+        alterada = listar_provas(montar_tabela(*embaralhar_resultados(self.resultados, self.casos, (ano, gp))), cenario)
+        alvo = next(i for i, p in enumerate(original) if (p.entrada.ano, p.entrada.gp) == (ano, gp))
         self.assertFalse(np.array_equal(original[alvo].resultado.posicao, alterada[alvo].resultado.posicao))
 
         for a, b in zip(original, alterada, strict=True):
@@ -60,29 +59,28 @@ class VazamentoTests(unittest.TestCase):
                 self.assertFalse(np.array_equal(antes[alvo + 1].acumulada, depois[alvo + 1].acumulada))
 
     def test_resultado_do_primeiro_gp_de_2022_nao_vaza(self) -> None:
-        self.conferir(2022, 1, DEPOIS)
+        self.conferir(2022, "Bahrain", DEPOIS)
 
     def test_resultado_do_brasil_2024_nao_vaza(self) -> None:
-        self.conferir(2024, 21, DEPOIS)
+        self.conferir(2024, "Brazil", DEPOIS)
 
     def test_resultado_do_brasil_2023_nao_vaza_antes_da_classificacao(self) -> None:
-        self.conferir(2023, 20, ANTES)
+        self.conferir(2023, "Brazil", ANTES)
 
     def test_grid_nao_chega_ao_cenario_antes_da_classificacao(self) -> None:
-        t = self.base.tabela.copy()
-        t["grid_publicado"] = t["grid_modelo"] = 21 - t["grid_modelo"].fillna(1)
+        t = self.tabela.assign(grid=21 - self.tabela["grid"])
         for referencia in DISPONIVEIS[ANTES]:
-            a, b = (prever_referencia(listar_provas(x, ANTES), referencia, [2021]) for x in (self.base.tabela, t))
+            a, b = (prever_referencia(listar_provas(x, ANTES), referencia, [2021]) for x in (self.tabela, t))
             for i in a:
                 np.testing.assert_array_equal(a[i].acumulada, b[i].acumulada)
-        a, b = (prever_referencia(listar_provas(x, DEPOIS), "grid", [2021]) for x in (self.base.tabela, t))
+        a, b = (prever_referencia(listar_provas(x, DEPOIS), "grid", [2021]) for x in (self.tabela, t))
         self.assertTrue(all(not np.array_equal(a[i].acumulada, b[i].acumulada) for i in a))
 
 
 class ProbabilidadeTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
-        tabela = montar_base().tabela
+        tabela = carregar_tabela()
         cls.previsoes = [
             p for cenario in CENARIOS for r in DISPONIVEIS[cenario]
             for p in prever_referencia(listar_provas(tabela, cenario), r, [2024]).values()

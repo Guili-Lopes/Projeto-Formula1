@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from src.f1_prediction.data.race_table import Corte
+from src.f1_prediction.data.race_table import RAIZ
 from src.f1_prediction.pipelines.baselines import executar
 
 
@@ -44,18 +44,26 @@ class ExecucaoTests(unittest.TestCase):
 
     def test_execucao_identificada(self) -> None:
         manifesto = json.loads((self.pasta / "manifest.json").read_text(encoding="utf-8"))
-        self.assertEqual((manifesto["status"], manifesto["config_sources"]), ("success", ["corte=grid_final"]))
+        self.assertEqual((manifesto["status"], manifesto["config_sources"]), ("success", ["data/processed/race_table.csv"]))
         self.assertIn(manifesto["run_id"], (self.pasta / "relatorio.md").read_text(encoding="utf-8"))
         entradas = {e["arquivo"] for e in json.loads((self.pasta / "entradas.json").read_text(encoding="utf-8"))}
-        self.assertTrue({"data/reference/corrections.csv", "src/f1_prediction/models/plackett_luce.py"} <= entradas)
-        self.assertFalse([e for e in entradas if "2025" in e or "2026" in e])
+        self.assertEqual([e for e in entradas if e.startswith("data/")], ["data/processed/race_table.csv"])
+        self.assertIn("src/f1_prediction/models/plackett_luce.py", entradas)
+
+    def test_so_a_pasta_data_conhece_as_fontes(self) -> None:
+        """Modelos, avaliação e execução leem a tabela pronta. Montar ou abrir as fontes é papel de src/f1_prediction/data."""
+        for pasta in ("models", "evaluation", "pipelines"):
+            for arquivo in (RAIZ / "src" / "f1_prediction" / pasta).glob("*.py"):
+                codigo = arquivo.read_text(encoding="utf-8")
+                for proibido in ("build_race_table", "openf1", "formula1-datasets", "corrections.csv", "read_csv"):
+                    self.assertNotIn(proibido, codigo, arquivo.name)
 
     def test_execucao_que_falha_registra_o_erro(self) -> None:
         with tempfile.TemporaryDirectory() as pasta:
-            with self.assertRaisesRegex(ValueError, "ainda não publicado"):
-                executar(Path(pasta), Corte.de_texto("minutos:60"))
+            with self.assertRaises(FileNotFoundError):
+                executar(Path(pasta), pasta_da_tabela=Path(pasta))
             manifesto = json.loads(next(Path(pasta).rglob("manifest.json")).read_text(encoding="utf-8"))
-        self.assertEqual((manifesto["status"], manifesto["error"]["type"]), ("failed", "ValueError"))
+        self.assertEqual((manifesto["status"], manifesto["error"]["type"]), ("failed", "FileNotFoundError"))
 
     def test_inspecao_traz_os_24_gps_de_2024(self) -> None:
         inspecao = (self.pasta / "inspecao_2024.md").read_text(encoding="utf-8")

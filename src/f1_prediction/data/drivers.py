@@ -1,7 +1,7 @@
 """
 src/f1_prediction/data/drivers.py
 =================================
-Responsabilidade única: ligar o nome do piloto nos CSVs à sigla de três letras.
+Responsabilidade única: ligar o nome do piloto nos CSVs à sigla de três letras, e a sigla ao nome.
 """
 
 DRIVER_ABBREV: dict[str, str] = {
@@ -19,7 +19,7 @@ DRIVER_ABBREV: dict[str, str] = {
     'Oliver Bearman':     'BEA', 'Jack Doohan':        'DOO',
     'Kimi Antonelli':     'ANT', 'Gabriel Bortoleto':  'BOR',
     'Isack Hadjar':       'HAD', 'Sebastian Vettel':   'VET',
-    'Kimi Raikkönen':     'RAI', 'Kimi Räikkönen':     'RAI',
+    'Kimi Räikkönen':     'RAI', 'Kimi Raikkönen':     'RAI',
     'Romain Grosjean':    'GRO', 'Antonio Giovinazzi': 'GIO',
     'Daniil Kvyat':       'KVY', 'Nicholas Latifi':    'LAT',
     'Mick Schumacher':    'MSC', 'Nikita Mazepin':     'MAZ',
@@ -28,3 +28,6 @@ DRIVER_ABBREV: dict[str, str] = {
     'Theo Pourchaire':    'POU', 'Jack Aitken':        'AIT',
     'Pietro Fittipaldi':  'FIT',
 }
+
+# Nome para os relatórios. Quando há mais de uma grafia, vale a primeira.
+DRIVER_NAME: dict[str, str] = {sigla: nome for nome, sigla in reversed(DRIVER_ABBREV.items())}

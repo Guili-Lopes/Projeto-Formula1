@@ -29,9 +29,10 @@ A avaliação respeita a ordem cronológica: para prever uma prova, só se utili
 | --- | --- |
 | [Formula1 Datasets](https://github.com/toUpperCase78/formula1-datasets) | Histórico de temporadas e fonte de referência |
 | [OpenF1](https://openf1.org/) | Fonte principal para evolução dos modelos e ampliação das informações disponíveis |
-| [FIA](https://www.fia.com/) | Regulamentos, classificação oficial e verificação de casos específicos |
+| [FIA](https://www.fia.com/) | Regulamentos, grid final e verificação de casos específicos |
+| [Fórmula 1](https://www.formula1.com/en/results) | Horários das sessões e classificação oficial |
 
-As pastas de dados já seguem a nova organização; a nova coleta da OpenF1 e a tabela tratada ainda serão feitas. A [visão completa do projeto](docs/projeto.md) reúne os objetivos, as decisões e o plano de evolução. O [protocolo](docs/protocolo.md) define as regras de previsão e avaliação, o [dicionário](docs/dados.md) descreve os dados e o [registro de acesso às temporadas reservadas](docs/registro_acesso_reservados.md) documenta as restrições de uso.
+Os dados de 2019 a 2024 estão reunidos em uma tabela única, com uma linha por piloto e GP, que um comando refaz a partir das fontes. Os de 2025 ficam em um arquivo separado, reservado para a conferência final. A [visão completa do projeto](docs/projeto.md) reúne os objetivos, as decisões e o plano de evolução. O [protocolo](docs/protocolo.md) define as regras de previsão e avaliação, o [dicionário](docs/dados.md) descreve os dados e o [registro de acesso às temporadas reservadas](docs/registro_acesso_reservados.md) documenta as restrições de uso.
 
 ## Explore o projeto
 

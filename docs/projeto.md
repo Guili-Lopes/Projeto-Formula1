@@ -66,7 +66,7 @@ A fundamentação bibliográfica está catalogada em [artigos/](../artigos/). Os
 | [OpenF1](https://openf1.org/) | Fonte de dados para atualizar e enriquecer o projeto, de 2023 em diante; coleta refeita em 29/12/2026 e comparada com os CSVs |
 | [FIA](https://www.fia.com/) e [Fórmula 1](https://www.formula1.com/) | Evidências oficiais para horários, classificação, grid, regulamentos e correções |
 
-A organização acordada preserva o histórico de origem em `data/formula1-datasets/`, os dados da API em `data/openf1/`, informações produzidas pelo projeto em `data/reference/` e uma tabela tratada em `data/processed/`. Somente essa última camada será consumida diretamente pelos novos modelos. A organização e seu contrato de dados estão em [dados.md](dados.md). As três primeiras pastas já estão no lugar; a tabela tratada ainda será feita.
+A organização acordada preserva o histórico de origem em `data/formula1-datasets/`, os dados da API em `data/openf1/`, informações reunidas pelo projeto em `data/reference/` e uma tabela única em `data/processed/`. Os modelos leem somente essa última, que um comando refaz a partir das outras. A organização e o dicionário estão em [dados.md](dados.md).
 
 O desenho da avaliação evita embaralhar corridas entre treino e teste:
 
@@ -132,7 +132,7 @@ A referência em cada passo e as comparações primárias devem ser registradas 
 
 ## 6. O que já existe: base de avaliação
 
-A implementação está em [src/f1_prediction/](../src/f1_prediction/). Ela monta a base por piloto e GP de 2019 a 2024, aplica as correções e avalia referências em 2021–2024. Trata-se da infraestrutura inicial, não do modelo final de corrida ou campeonato.
+A implementação está em [src/f1_prediction/](../src/f1_prediction/). Ela monta a tabela única por piloto e GP, aplica as correções e avalia referências em 2021–2024. Trata-se da infraestrutura inicial, não do modelo final de corrida ou campeonato.
 
 ### Evidência histórica da implementação
 
@@ -146,7 +146,7 @@ O registro da reprodução de 24/12/2026 documentou 128 GPs (38 de histórico in
 | PL global | 0,13499 | 0,13485 |
 | Grid | — | 0,13064 |
 
-O grid obteve o menor RPS médio no cenário principal, enquanto o PL global obteve Brier de vitória menor (0,7396 contra 0,8005). Esses são números da reprodução da v1.9. Em 29/12/2026, uma nova execução, já com as pastas novas, repetiu exatamente as mesmas previsões. Eles não são um teste de adoção sob a regra atual. A comparação não demonstra superioridade definitiva ou desempenho em temporadas reservadas.
+O grid obteve o menor RPS médio no cenário principal, enquanto o PL global obteve Brier de vitória menor (0,7396 contra 0,8005). Esses são números da reprodução da v1.9. Novas execuções repetiram exatamente as mesmas previsões em 29/12/2026, já com as pastas novas, e em 30/12/2026, lendo só a tabela única. Eles não são um teste de adoção sob a regra atual. A comparação não demonstra superioridade definitiva ou desempenho em temporadas reservadas.
 
 A documentação integral dessa entrega permanece no [histórico anterior à consolidação](https://github.com/Guili-Lopes/Projeto-Formula1/tree/88e277623844e30bc131d3b4cba217df959f1064/docs). As tags de legado também estão listadas no [README](../README.md). Comparações antigas que utilizaram universos de pilotos diferentes ou informações de temporadas posteriores não são evidência válida para seleção no protocolo atual.
 
@@ -159,13 +159,27 @@ python -m src.f1_prediction.pipelines.baselines
 python -m pytest
 ~~~
 
-O primeiro comando usa o corte `grid_final`. Para diagnóstico de outro corte, existe `python -m src.f1_prediction.pipelines.baselines --corte minutos:30`. Nesse caso, tratamentos dependentes de horário passam por outra conciliação; se algum grid era desconhecido no corte, a execução para e informa os GPs. Não usar esse diagnóstico como substituto silencioso do cenário principal.
+A tabela única já vem pronta. Para refazê-la, depois de mudar algum dado:
+
+~~~bash
+python -m src.f1_prediction.data.build_race_table
+~~~
+
+A tabela usa o corte `grid_final`. Para diagnóstico de outro corte, montar em outra pasta e medir a partir dela:
+
+~~~bash
+python -m src.f1_prediction.data.build_race_table --corte minutos:30 --saida artifacts/corte_30
+python -m src.f1_prediction.pipelines.baselines --tabela artifacts/corte_30
+~~~
+
+Se algum grid ainda não tinha sido publicado no corte escolhido, a montagem para e informa o GP. Não usar esse diagnóstico como substituto silencioso do cenário principal.
 
 Esses comandos deverão ser atualizados junto do código se a interface mudar. Não liberar anos reservados para reproduzir o desenvolvimento.
 
 | Módulo em `src/f1_prediction/` | Responsabilidade |
 | --- | --- |
-| `data/race_table.py` e `data/drivers.py` | Base, chaves, casos, cortes e proteção das temporadas reservadas |
+| `data/build_race_table.py`, `data/drivers.py` e `data/teams.py` | Montagem da tabela única: fontes, correções, cortes, siglas e nomes de equipe |
+| `data/race_table.py` | Leitura da tabela, separação entre entrada e resultado e proteção das temporadas reservadas |
 | `data/openf1.py` e `data/manifest.py` | Coleta da OpenF1 e registro da origem dos arquivos baixados |
 | `models/plackett_luce.py` | Plackett–Luce: ajuste usando o passado, probabilidades e simulação |
 | `models/baselines.py` | Previsões simples usadas como referência |
@@ -176,9 +190,9 @@ Esses comandos deverão ser atualizados junto do código se a interface mudar. N
 
 A verificação contra os valores de referência fica em `tests/regression/`.
 
-A execução cria um diretório em `artifacts/desenvolvimento/baselines/`, ignorado pelo Git. Nele são geradas a base de auditoria, as conciliações, os cortes UTC e os resultados por GP, piloto e temporada; `relatorio.md` resume os números, `inspecao_2024.md` permite conferir provas individualmente, `entradas.json` identifica os arquivos por hash e `manifest.json` registra o contexto da execução. O [dicionário](dados.md) detalha as saídas.
+A execução cria um diretório em `artifacts/desenvolvimento/baselines/`, ignorado pelo Git. Nele ficam os resultados por GP, piloto e temporada; `relatorio.md` resume os números, `inspecao_2024.md` permite conferir provas individualmente, `entradas.json` identifica os arquivos por hash e `manifest.json` registra o contexto da execução. O [dicionário](dados.md) detalha as saídas.
 
-A implementação para diante de casos não conciliados ou de linhas sem posição e sem status. Divergências nos valores de controle acima da tolerância fazem os testes falharem. Existem limitações de reconstrução de horários e de procedência dos CSVs que devem continuar visíveis.
+A montagem da tabela para diante de correções que não batem com o valor original e de linhas ambíguas. Divergências nos valores de controle acima da tolerância fazem os testes falharem. Existem limitações de reconstrução de horários e de procedência dos CSVs que devem continuar visíveis.
 
 ## 7. Organização e reprodução dos experimentos
 
@@ -187,7 +201,7 @@ A estrutura evolui com o projeto; não é necessário criar diretórios vazios.
 | Caminho | Conteúdo |
 | --- | --- |
 | `artigos/` | Catálogo de referências e BibTeX, sem PDFs |
-| `data/` | Fontes originais, referência, tabela processada e procedência |
+| `data/` | Fontes originais, referência, tabela única e procedência |
 | `docs/` | Visão do projeto, protocolo, dicionário e controle de acesso |
 | `notebooks/` | Introdução, fundamentos, fontes e análises que acompanham a pesquisa |
 | `src/`, `tests/` | Implementação modular e testes automatizados |

@@ -1,0 +1,481 @@
+﻿ano,rodada,gp,circuito,piloto,equipe,equipe_2025,elegivel,posicao_classificacao,q1,q2,q3,posicao_sprint,pontos_sprint,grid,largada_boxes,posicao,status,pontos
+2025,1,Australia,Albert Park,ALB,Williams,Williams,True,6,76.245,76.017,75.737,,,6,False,5,TERMINOU,10.0
+2025,1,Australia,Albert Park,ALO,Aston Martin,Aston Martin,True,12,76.288,76.453,,,,12,False,,DNF,0.0
+2025,1,Australia,Albert Park,ANT,Mercedes,Mercedes,True,16,76.525,,,,,16,False,4,TERMINOU,12.0
+2025,1,Australia,Albert Park,BEA,Haas,Haas,True,,,,,,,20,True,14,TERMINOU,0.0
+2025,1,Australia,Albert Park,BOR,Kick Sauber,Kick Sauber,True,15,76.516,77.52,,,,15,False,,DNF,0.0
+2025,1,Australia,Albert Park,DOO,Alpine,Alpine,True,14,76.315,76.863,,,,14,False,,DNF,0.0
+2025,1,Australia,Albert Park,GAS,Alpine,Alpine,True,9,76.328,76.112,75.98,,,9,False,11,TERMINOU,0.0
+2025,1,Australia,Albert Park,HAD,Racing Bulls,Racing Bulls,True,11,76.354,76.175,,,,11,False,,DNF,0.0
+2025,1,Australia,Albert Park,HAM,Ferrari,Ferrari,True,8,76.213,75.919,75.973,,,8,False,10,TERMINOU,1.0
+2025,1,Australia,Albert Park,HUL,Kick Sauber,Kick Sauber,True,17,76.579,,,,,17,False,7,TERMINOU,6.0
+2025,1,Australia,Albert Park,LAW,Red Bull,Red Bull,True,18,77.094,,,,,18,False,,DNF,0.0
+2025,1,Australia,Albert Park,LEC,Ferrari,Ferrari,True,7,76.029,75.827,75.755,,,7,False,8,TERMINOU,4.0
+2025,1,Australia,Albert Park,NOR,McLaren,McLaren,True,1,75.912,75.415,75.096,,,1,False,1,TERMINOU,25.0
+2025,1,Australia,Albert Park,OCO,Haas,Haas,True,19,77.147,,,,,19,False,13,TERMINOU,0.0
+2025,1,Australia,Albert Park,PIA,McLaren,McLaren,True,2,76.062,75.468,75.18,,,2,False,9,TERMINOU,2.0
+2025,1,Australia,Albert Park,RUS,Mercedes,Mercedes,True,4,75.971,75.798,75.546,,,4,False,3,TERMINOU,15.0
+2025,1,Australia,Albert Park,SAI,Williams,Williams,True,10,76.36,75.931,76.062,,,10,False,,DNF,0.0
+2025,1,Australia,Albert Park,STR,Aston Martin,Aston Martin,True,13,76.369,76.483,,,,13,False,6,TERMINOU,8.0
+2025,1,Australia,Albert Park,TSU,Racing Bulls,Racing Bulls,True,5,76.225,76.009,75.67,,,5,False,12,TERMINOU,0.0
+2025,1,Australia,Albert Park,VER,Red Bull,Red Bull,True,3,76.018,75.565,75.481,,,3,False,2,TERMINOU,18.0
+2025,2,China,Shanghai,ALB,Williams,Williams,True,10,91.503,91.595,91.706,11,0.0,10,False,7,TERMINOU,6.0
+2025,2,China,Shanghai,ALO,Aston Martin,Aston Martin,True,13,91.719,91.688,,10,0.0,13,False,,DNF,0.0
+2025,2,China,Shanghai,ANT,Mercedes,Mercedes,True,8,91.676,91.59,91.103,7,2.0,8,False,6,TERMINOU,8.0
+2025,2,China,Shanghai,BEA,Haas,Haas,True,17,92.018,,,15,0.0,17,False,8,TERMINOU,4.0
+2025,2,China,Shanghai,BOR,Kick Sauber,Kick Sauber,True,19,92.141,,,18,0.0,19,False,14,TERMINOU,0.0
+2025,2,China,Shanghai,DOO,Alpine,Alpine,True,18,92.092,,,20,0.0,18,False,13,TERMINOU,0.0
+2025,2,China,Shanghai,GAS,Alpine,Alpine,True,16,91.992,,,12,0.0,16,False,,DSQ,0.0
+2025,2,China,Shanghai,HAD,Racing Bulls,Racing Bulls,True,7,91.162,91.253,91.079,13,0.0,7,False,11,TERMINOU,0.0
+2025,2,China,Shanghai,HAM,Ferrari,Ferrari,True,5,91.69,91.501,90.927,1,8.0,5,False,,DSQ,0.0
+2025,2,China,Shanghai,HUL,Kick Sauber,Kick Sauber,True,12,91.921,91.632,,19,0.0,12,False,15,TERMINOU,0.0
+2025,2,China,Shanghai,LAW,Red Bull,Red Bull,True,20,92.174,,,14,0.0,20,True,12,TERMINOU,0.0
+2025,2,China,Shanghai,LEC,Ferrari,Ferrari,True,6,91.579,91.45,91.021,5,4.0,6,False,,DSQ,0.0
+2025,2,China,Shanghai,NOR,McLaren,McLaren,True,3,90.983,90.787,90.793,8,1.0,3,False,2,TERMINOU,18.0
+2025,2,China,Shanghai,OCO,Haas,Haas,True,11,91.876,91.625,,16,0.0,11,False,5,TERMINOU,10.0
+2025,2,China,Shanghai,PIA,McLaren,McLaren,True,1,91.591,91.2,90.641,2,7.0,1,False,1,TERMINOU,25.0
+2025,2,China,Shanghai,RUS,Mercedes,Mercedes,True,2,91.295,91.307,90.723,4,5.0,2,False,3,TERMINOU,15.0
+2025,2,China,Shanghai,SAI,Williams,Williams,True,15,91.628,91.84,,17,0.0,15,False,10,TERMINOU,1.0
+2025,2,China,Shanghai,STR,Aston Martin,Aston Martin,True,14,91.923,91.773,,9,0.0,14,False,9,TERMINOU,2.0
+2025,2,China,Shanghai,TSU,Racing Bulls,Racing Bulls,True,9,91.238,91.26,91.638,6,3.0,9,False,16,TERMINOU,0.0
+2025,2,China,Shanghai,VER,Red Bull,Red Bull,True,4,91.424,91.142,90.817,3,6.0,4,False,4,TERMINOU,12.0
+2025,3,Japan,Suzuka,ALB,Williams,Williams,True,9,88.218,87.783,87.615,,,9,False,9,TERMINOU,2.0
+2025,3,Japan,Suzuka,ALO,Aston Martin,Aston Martin,True,13,88.337,87.897,,,,12,False,11,TERMINOU,0.0
+2025,3,Japan,Suzuka,ANT,Mercedes,Mercedes,True,6,87.968,87.639,87.555,,,6,False,6,TERMINOU,8.0
+2025,3,Japan,Suzuka,BEA,Haas,Haas,True,10,88.228,87.711,87.867,,,10,False,10,TERMINOU,1.0
+2025,3,Japan,Suzuka,BOR,Kick Sauber,Kick Sauber,True,17,88.622,,,,,17,False,19,TERMINOU,0.0
+2025,3,Japan,Suzuka,DOO,Alpine,Alpine,True,19,88.877,,,,,19,False,15,TERMINOU,0.0
+2025,3,Japan,Suzuka,GAS,Alpine,Alpine,True,11,88.186,87.822,,,,11,False,13,TERMINOU,0.0
+2025,3,Japan,Suzuka,HAD,Racing Bulls,Racing Bulls,True,7,88.278,87.775,87.569,,,7,False,8,TERMINOU,4.0
+2025,3,Japan,Suzuka,HAM,Ferrari,Ferrari,True,8,87.942,87.61,87.61,,,8,False,7,TERMINOU,6.0
+2025,3,Japan,Suzuka,HUL,Kick Sauber,Kick Sauber,True,16,88.57,,,,,16,False,16,TERMINOU,0.0
+2025,3,Japan,Suzuka,LAW,Racing Bulls,Racing Bulls,True,14,88.554,87.906,,,,13,False,17,TERMINOU,0.0
+2025,3,Japan,Suzuka,LEC,Ferrari,Ferrari,True,4,87.92,87.555,87.299,,,4,False,4,TERMINOU,12.0
+2025,3,Japan,Suzuka,NOR,McLaren,McLaren,True,2,87.845,87.146,86.995,,,2,False,2,TERMINOU,18.0
+2025,3,Japan,Suzuka,OCO,Haas,Haas,True,18,88.696,,,,,18,False,18,TERMINOU,0.0
+2025,3,Japan,Suzuka,PIA,McLaren,McLaren,True,3,87.687,87.507,87.027,,,3,False,3,TERMINOU,15.0
+2025,3,Japan,Suzuka,RUS,Mercedes,Mercedes,True,5,87.843,87.4,87.318,,,5,False,5,TERMINOU,10.0
+2025,3,Japan,Suzuka,SAI,Williams,Williams,True,12,88.209,87.836,,,,15,False,14,TERMINOU,0.0
+2025,3,Japan,Suzuka,STR,Aston Martin,Aston Martin,True,20,89.271,,,,,20,False,20,TERMINOU,0.0
+2025,3,Japan,Suzuka,TSU,Red Bull,Red Bull,True,15,87.967,88.0,,,,14,False,12,TERMINOU,0.0
+2025,3,Japan,Suzuka,VER,Red Bull,Red Bull,True,1,87.943,87.502,86.983,,,1,False,1,TERMINOU,25.0
+2025,4,Bahrain,Sakhir,ALB,Williams,Williams,True,15,92.04,,,,,15,False,12,TERMINOU,0.0
+2025,4,Bahrain,Sakhir,ALO,Aston Martin,Aston Martin,True,13,91.634,91.886,,,,13,False,15,TERMINOU,0.0
+2025,4,Bahrain,Sakhir,ANT,Mercedes,Mercedes,True,4,91.415,90.716,90.213,,,5,False,11,TERMINOU,0.0
+2025,4,Bahrain,Sakhir,BEA,Haas,Haas,True,20,92.373,,,,,20,False,10,TERMINOU,1.0
+2025,4,Bahrain,Sakhir,BOR,Kick Sauber,Kick Sauber,True,18,92.186,,,,,18,False,18,TERMINOU,0.0
+2025,4,Bahrain,Sakhir,DOO,Alpine,Alpine,True,11,91.414,91.245,,,,11,False,14,TERMINOU,0.0
+2025,4,Bahrain,Sakhir,GAS,Alpine,Alpine,True,5,91.462,90.643,90.216,,,4,False,7,TERMINOU,6.0
+2025,4,Bahrain,Sakhir,HAD,Racing Bulls,Racing Bulls,True,12,91.591,91.271,,,,12,False,13,TERMINOU,0.0
+2025,4,Bahrain,Sakhir,HAM,Ferrari,Ferrari,True,9,91.219,91.009,90.772,,,9,False,5,TERMINOU,10.0
+2025,4,Bahrain,Sakhir,HUL,Kick Sauber,Kick Sauber,True,16,92.067,,,,,16,False,,DSQ,0.0
+2025,4,Bahrain,Sakhir,LAW,Racing Bulls,Racing Bulls,True,17,92.165,,,,,17,False,16,TERMINOU,0.0
+2025,4,Bahrain,Sakhir,LEC,Ferrari,Ferrari,True,3,91.454,90.724,90.175,,,2,False,4,TERMINOU,12.0
+2025,4,Bahrain,Sakhir,NOR,McLaren,McLaren,True,6,91.107,90.56,90.267,,,6,False,3,TERMINOU,15.0
+2025,4,Bahrain,Sakhir,OCO,Haas,Haas,True,14,91.594,,,,,14,False,8,TERMINOU,4.0
+2025,4,Bahrain,Sakhir,PIA,McLaren,McLaren,True,1,91.392,90.454,89.841,,,1,False,1,TERMINOU,25.0
+2025,4,Bahrain,Sakhir,RUS,Mercedes,Mercedes,True,2,91.494,90.664,90.009,,,3,False,2,TERMINOU,18.0
+2025,4,Bahrain,Sakhir,SAI,Williams,Williams,True,8,91.591,90.844,90.68,,,8,False,,DNF,0.0
+2025,4,Bahrain,Sakhir,STR,Aston Martin,Aston Martin,True,19,92.283,,,,,19,False,17,TERMINOU,0.0
+2025,4,Bahrain,Sakhir,TSU,Red Bull,Red Bull,True,10,91.751,91.228,91.303,,,10,False,9,TERMINOU,2.0
+2025,4,Bahrain,Sakhir,VER,Red Bull,Red Bull,True,7,91.303,91.019,90.423,,,7,False,6,TERMINOU,8.0
+2025,5,Saudi Arabia,Jeddah,ALB,Williams,Williams,True,11,88.279,88.109,,,,11,False,9,TERMINOU,2.0
+2025,5,Saudi Arabia,Jeddah,ALO,Aston Martin,Aston Martin,True,13,88.548,88.303,,,,13,False,11,TERMINOU,0.0
+2025,5,Saudi Arabia,Jeddah,ANT,Mercedes,Mercedes,True,5,88.128,87.798,87.866,,,5,False,6,TERMINOU,8.0
+2025,5,Saudi Arabia,Jeddah,BEA,Haas,Haas,True,15,88.536,88.648,,,,15,False,13,TERMINOU,0.0
+2025,5,Saudi Arabia,Jeddah,BOR,Kick Sauber,Kick Sauber,True,20,89.462,,,,,20,False,18,TERMINOU,0.0
+2025,5,Saudi Arabia,Jeddah,DOO,Alpine,Alpine,True,17,88.739,,,,,17,False,17,TERMINOU,0.0
+2025,5,Saudi Arabia,Jeddah,GAS,Alpine,Alpine,True,9,88.421,88.025,88.367,,,9,False,,DNF,0.0
+2025,5,Saudi Arabia,Jeddah,HAD,Racing Bulls,Racing Bulls,True,14,88.571,88.418,,,,14,False,10,TERMINOU,1.0
+2025,5,Saudi Arabia,Jeddah,HAM,Ferrari,Ferrari,True,7,88.372,88.102,88.201,,,7,False,7,TERMINOU,6.0
+2025,5,Saudi Arabia,Jeddah,HUL,Kick Sauber,Kick Sauber,True,18,88.782,,,,,18,False,15,TERMINOU,0.0
+2025,5,Saudi Arabia,Jeddah,LAW,Racing Bulls,Racing Bulls,True,12,88.561,88.191,,,,12,False,12,TERMINOU,0.0
+2025,5,Saudi Arabia,Jeddah,LEC,Ferrari,Ferrari,True,4,88.552,87.866,87.67,,,4,False,3,TERMINOU,15.0
+2025,5,Saudi Arabia,Jeddah,NOR,McLaren,McLaren,True,10,87.805,87.481,,,,10,False,4,TERMINOU,12.0
+2025,5,Saudi Arabia,Jeddah,OCO,Haas,Haas,True,19,89.092,,,,,19,False,14,TERMINOU,0.0
+2025,5,Saudi Arabia,Jeddah,PIA,McLaren,McLaren,True,2,87.901,87.545,87.304,,,2,False,1,TERMINOU,25.0
+2025,5,Saudi Arabia,Jeddah,RUS,Mercedes,Mercedes,True,3,88.282,87.599,87.407,,,3,False,5,TERMINOU,10.0
+2025,5,Saudi Arabia,Jeddah,SAI,Williams,Williams,True,6,88.354,88.024,88.164,,,6,False,8,TERMINOU,4.0
+2025,5,Saudi Arabia,Jeddah,STR,Aston Martin,Aston Martin,True,16,88.645,,,,,16,False,16,TERMINOU,0.0
+2025,5,Saudi Arabia,Jeddah,TSU,Red Bull,Red Bull,True,8,88.226,87.99,88.204,,,8,False,,DNF,0.0
+2025,5,Saudi Arabia,Jeddah,VER,Red Bull,Red Bull,True,1,87.778,87.529,87.294,,,1,False,2,TERMINOU,18.0
+2025,6,Miami,Miami,ALB,Williams,Williams,True,7,87.042,86.855,86.682,11,0.0,7,False,5,TERMINOU,10.0
+2025,6,Miami,Miami,ALO,Aston Martin,Aston Martin,True,17,87.604,,,,0.0,17,False,15,TERMINOU,0.0
+2025,6,Miami,Miami,ANT,Mercedes,Mercedes,True,3,87.077,86.606,86.271,7,2.0,3,False,6,TERMINOU,8.0
+2025,6,Miami,Miami,BEA,Haas,Haas,True,20,87.999,,,14,0.0,19,False,,DNF,0.0
+2025,6,Miami,Miami,BOR,Kick Sauber,Kick Sauber,True,13,87.343,87.151,,15,0.0,13,False,,DNF,0.0
+2025,6,Miami,Miami,DOO,Alpine,Alpine,True,14,87.422,87.186,,16,0.0,14,False,,DNF,0.0
+2025,6,Miami,Miami,GAS,Alpine,Alpine,True,18,87.71,,,8,1.0,20,True,13,TERMINOU,0.0
+2025,6,Miami,Miami,HAD,Racing Bulls,Racing Bulls,True,11,87.301,86.987,,10,0.0,11,False,11,TERMINOU,0.0
+2025,6,Miami,Miami,HAM,Ferrari,Ferrari,True,12,87.279,87.006,,3,6.0,12,False,8,TERMINOU,4.0
+2025,6,Miami,Miami,HUL,Kick Sauber,Kick Sauber,True,16,87.473,,,9,0.0,16,False,14,TERMINOU,0.0
+2025,6,Miami,Miami,LAW,Racing Bulls,Racing Bulls,True,15,87.444,87.363,,13,0.0,15,False,,DNF,0.0
+2025,6,Miami,Miami,LEC,Ferrari,Ferrari,True,8,87.417,86.948,86.754,,0.0,8,False,7,TERMINOU,6.0
+2025,6,Miami,Miami,NOR,McLaren,McLaren,True,2,86.955,86.499,86.269,1,8.0,2,False,2,TERMINOU,18.0
+2025,6,Miami,Miami,OCO,Haas,Haas,True,9,87.45,86.967,86.824,12,0.0,9,False,12,TERMINOU,0.0
+2025,6,Miami,Miami,PIA,McLaren,McLaren,True,4,87.006,86.269,86.375,2,7.0,4,False,1,TERMINOU,25.0
+2025,6,Miami,Miami,RUS,Mercedes,Mercedes,True,5,87.014,86.575,86.385,4,5.0,5,False,3,TERMINOU,15.0
+2025,6,Miami,Miami,SAI,Williams,Williams,True,6,87.098,86.847,86.569,,0.0,6,False,9,TERMINOU,2.0
+2025,6,Miami,Miami,STR,Aston Martin,Aston Martin,True,19,87.83,,,5,4.0,18,False,16,TERMINOU,0.0
+2025,6,Miami,Miami,TSU,Red Bull,Red Bull,True,10,87.298,86.959,86.943,6,3.0,10,False,10,TERMINOU,1.0
+2025,6,Miami,Miami,VER,Red Bull,Red Bull,True,1,86.87,86.643,86.204,17,0.0,1,False,4,TERMINOU,12.0
+2025,7,Emilia Romagna,Imola,ALB,Williams,Williams,True,7,76.123,75.521,75.473,,,7,False,5,TERMINOU,10.0
+2025,7,Emilia Romagna,Imola,ALO,Aston Martin,Aston Martin,True,5,75.695,75.442,75.431,,,5,False,11,TERMINOU,0.0
+2025,7,Emilia Romagna,Imola,ANT,Mercedes,Mercedes,True,13,75.943,75.772,,,,13,False,,DNF,0.0
+2025,7,Emilia Romagna,Imola,BEA,Haas,Haas,True,19,76.918,,,,,19,False,17,TERMINOU,0.0
+2025,7,Emilia Romagna,Imola,BOR,Kick Sauber,Kick Sauber,True,14,76.34,76.26,,,,14,False,18,TERMINOU,0.0
+2025,7,Emilia Romagna,Imola,COL,Alpine,Alpine,True,15,76.256,,,,,16,False,16,TERMINOU,0.0
+2025,7,Emilia Romagna,Imola,GAS,Alpine,Alpine,True,10,75.937,75.505,75.787,,,10,False,13,TERMINOU,0.0
+2025,7,Emilia Romagna,Imola,HAD,Racing Bulls,Racing Bulls,True,9,76.253,75.51,75.746,,,9,False,9,TERMINOU,2.0
+2025,7,Emilia Romagna,Imola,HAM,Ferrari,Ferrari,True,12,76.163,75.765,,,,12,False,4,TERMINOU,12.0
+2025,7,Emilia Romagna,Imola,HUL,Kick Sauber,Kick Sauber,True,17,76.518,,,,,17,False,12,TERMINOU,0.0
+2025,7,Emilia Romagna,Imola,LAW,Racing Bulls,Racing Bulls,True,16,76.379,,,,,15,False,14,TERMINOU,0.0
+2025,7,Emilia Romagna,Imola,LEC,Ferrari,Ferrari,True,11,76.108,75.604,,,,11,False,6,TERMINOU,8.0
+2025,7,Emilia Romagna,Imola,NOR,McLaren,McLaren,True,4,75.894,75.261,74.962,,,4,False,2,TERMINOU,18.0
+2025,7,Emilia Romagna,Imola,OCO,Haas,Haas,True,18,76.613,,,,,18,False,,DNF,0.0
+2025,7,Emilia Romagna,Imola,PIA,McLaren,McLaren,True,1,75.5,75.214,74.67,,,1,False,3,TERMINOU,15.0
+2025,7,Emilia Romagna,Imola,RUS,Mercedes,Mercedes,True,3,75.852,75.334,74.807,,,3,False,7,TERMINOU,6.0
+2025,7,Emilia Romagna,Imola,SAI,Williams,Williams,True,6,75.987,75.198,75.432,,,6,False,8,TERMINOU,4.0
+2025,7,Emilia Romagna,Imola,STR,Aston Martin,Aston Martin,True,8,75.817,75.497,75.581,,,8,False,15,TERMINOU,0.0
+2025,7,Emilia Romagna,Imola,TSU,Red Bull,Red Bull,True,,,,,,,20,True,10,TERMINOU,1.0
+2025,7,Emilia Romagna,Imola,VER,Red Bull,Red Bull,True,2,75.175,75.394,74.704,,,2,False,1,TERMINOU,25.0
+2025,8,Monaco,Monaco,ALB,Williams,Williams,True,10,71.629,70.732,71.213,,,10,False,9,TERMINOU,2.0
+2025,8,Monaco,Monaco,ALO,Aston Martin,Aston Martin,True,7,71.674,71.182,70.924,,,6,False,,DNF,0.0
+2025,8,Monaco,Monaco,ANT,Mercedes,Mercedes,True,15,71.88,,,,,15,False,18,TERMINOU,0.0
+2025,8,Monaco,Monaco,BEA,Haas,Haas,True,17,71.979,,,,,20,False,12,TERMINOU,0.0
+2025,8,Monaco,Monaco,BOR,Kick Sauber,Kick Sauber,True,16,71.902,,,,,16,False,14,TERMINOU,0.0
+2025,8,Monaco,Monaco,COL,Alpine,Alpine,True,20,72.597,,,,,18,False,13,TERMINOU,0.0
+2025,8,Monaco,Monaco,GAS,Alpine,Alpine,True,18,71.994,,,,,17,False,,DNF,0.0
+2025,8,Monaco,Monaco,HAD,Racing Bulls,Racing Bulls,True,6,71.811,71.04,70.923,,,5,False,6,TERMINOU,8.0
+2025,8,Monaco,Monaco,HAM,Ferrari,Ferrari,True,4,71.575,70.883,70.382,,,7,False,5,TERMINOU,10.0
+2025,8,Monaco,Monaco,HUL,Kick Sauber,Kick Sauber,True,13,71.871,71.596,,,,13,False,16,TERMINOU,0.0
+2025,8,Monaco,Monaco,LAW,Racing Bulls,Racing Bulls,True,9,71.818,71.25,71.129,,,9,False,8,TERMINOU,4.0
+2025,8,Monaco,Monaco,LEC,Ferrari,Ferrari,True,2,71.229,70.581,70.063,,,2,False,2,TERMINOU,18.0
+2025,8,Monaco,Monaco,NOR,McLaren,McLaren,True,1,71.285,70.57,69.954,,,1,False,1,TERMINOU,25.0
+2025,8,Monaco,Monaco,OCO,Haas,Haas,True,8,71.839,71.262,70.942,,,8,False,7,TERMINOU,6.0
+2025,8,Monaco,Monaco,PIA,McLaren,McLaren,True,3,71.308,70.858,70.129,,,3,False,3,TERMINOU,15.0
+2025,8,Monaco,Monaco,RUS,Mercedes,Mercedes,True,14,71.507,,,,,14,False,11,TERMINOU,0.0
+2025,8,Monaco,Monaco,SAI,Williams,Williams,True,11,71.707,71.362,,,,11,False,10,TERMINOU,1.0
+2025,8,Monaco,Monaco,STR,Aston Martin,Aston Martin,True,19,72.563,,,,,19,False,15,TERMINOU,0.0
+2025,8,Monaco,Monaco,TSU,Red Bull,Red Bull,True,12,71.8,71.415,,,,12,False,17,TERMINOU,0.0
+2025,8,Monaco,Monaco,VER,Red Bull,Red Bull,True,5,71.431,70.875,70.669,,,4,False,4,TERMINOU,12.0
+2025,9,Spain,Barcelona,ALB,Williams,Williams,True,11,73.044,72.641,,,,11,False,,DNF,0.0
+2025,9,Spain,Barcelona,ALO,Aston Martin,Aston Martin,True,10,73.102,72.523,72.284,,,10,False,9,TERMINOU,2.0
+2025,9,Spain,Barcelona,ANT,Mercedes,Mercedes,True,6,72.815,72.585,72.111,,,6,False,,DNF,0.0
+2025,9,Spain,Barcelona,BEA,Haas,Haas,True,15,73.074,73.315,,,,14,False,17,TERMINOU,0.0
+2025,9,Spain,Barcelona,BOR,Kick Sauber,Kick Sauber,True,12,73.045,72.756,,,,12,False,12,TERMINOU,0.0
+2025,9,Spain,Barcelona,COL,Alpine,Alpine,True,19,73.334,,,,,18,False,15,TERMINOU,0.0
+2025,9,Spain,Barcelona,GAS,Alpine,Alpine,True,8,73.081,72.611,72.199,,,8,False,8,TERMINOU,4.0
+2025,9,Spain,Barcelona,HAD,Racing Bulls,Racing Bulls,True,9,73.139,72.461,72.252,,,9,False,7,TERMINOU,6.0
+2025,9,Spain,Barcelona,HAM,Ferrari,Ferrari,True,5,73.058,72.447,72.045,,,5,False,6,TERMINOU,8.0
+2025,9,Spain,Barcelona,HUL,Kick Sauber,Kick Sauber,True,16,73.19,,,,,15,False,5,TERMINOU,10.0
+2025,9,Spain,Barcelona,LAW,Racing Bulls,Racing Bulls,True,13,73.039,72.763,,,,13,False,11,TERMINOU,0.0
+2025,9,Spain,Barcelona,LEC,Ferrari,Ferrari,True,7,73.014,72.495,72.131,,,7,False,3,TERMINOU,15.0
+2025,9,Spain,Barcelona,NOR,McLaren,McLaren,True,2,72.799,72.056,71.755,,,2,False,2,TERMINOU,18.0
+2025,9,Spain,Barcelona,OCO,Haas,Haas,True,17,73.201,,,,,16,False,16,TERMINOU,0.0
+2025,9,Spain,Barcelona,PIA,McLaren,McLaren,True,1,72.551,71.998,71.546,,,1,False,1,TERMINOU,25.0
+2025,9,Spain,Barcelona,RUS,Mercedes,Mercedes,True,4,72.806,72.407,71.848,,,4,False,4,TERMINOU,12.0
+2025,9,Spain,Barcelona,SAI,Williams,Williams,True,18,73.203,,,,,17,False,14,TERMINOU,0.0
+2025,9,Spain,Barcelona,STR,Aston Martin,Aston Martin,False,14,73.038,73.058,,,,,False,,DNS,0.0
+2025,9,Spain,Barcelona,TSU,Red Bull,Red Bull,True,20,73.385,,,,,19,True,13,TERMINOU,0.0
+2025,9,Spain,Barcelona,VER,Red Bull,Red Bull,True,3,72.798,72.358,71.848,,,3,False,10,TERMINOU,1.0
+2025,10,Canada,Gilles Villeneuve,ALB,Williams,Williams,True,10,72.09,71.892,71.907,,,9,False,,DNF,0.0
+2025,10,Canada,Gilles Villeneuve,ALO,Aston Martin,Aston Martin,True,6,72.073,71.805,71.586,,,6,False,7,TERMINOU,6.0
+2025,10,Canada,Gilles Villeneuve,ANT,Mercedes,Mercedes,True,4,72.279,71.974,71.391,,,4,False,3,TERMINOU,15.0
+2025,10,Canada,Gilles Villeneuve,BEA,Haas,Haas,True,14,72.306,72.34,,,,13,False,11,TERMINOU,0.0
+2025,10,Canada,Gilles Villeneuve,BOR,Kick Sauber,Kick Sauber,True,16,72.385,,,,,15,False,14,TERMINOU,0.0
+2025,10,Canada,Gilles Villeneuve,COL,Alpine,Alpine,True,12,72.234,72.142,,,,10,False,13,TERMINOU,0.0
+2025,10,Canada,Gilles Villeneuve,GAS,Alpine,Alpine,True,20,72.667,,,,,20,True,15,TERMINOU,0.0
+2025,10,Canada,Gilles Villeneuve,HAD,Racing Bulls,Racing Bulls,True,9,72.211,72.003,71.867,,,12,False,16,TERMINOU,0.0
+2025,10,Canada,Gilles Villeneuve,HAM,Ferrari,Ferrari,True,5,71.952,71.885,71.526,,,5,False,6,TERMINOU,8.0
+2025,10,Canada,Gilles Villeneuve,HUL,Kick Sauber,Kick Sauber,True,13,72.323,72.183,,,,11,False,8,TERMINOU,4.0
+2025,10,Canada,Gilles Villeneuve,LAW,Racing Bulls,Racing Bulls,True,19,72.525,,,,,20,True,,DNF,0.0
+2025,10,Canada,Gilles Villeneuve,LEC,Ferrari,Ferrari,True,8,72.038,71.626,71.682,,,8,False,5,TERMINOU,10.0
+2025,10,Canada,Gilles Villeneuve,NOR,McLaren,McLaren,True,7,71.826,71.599,71.625,,,7,False,18,DNF,0.0
+2025,10,Canada,Gilles Villeneuve,OCO,Haas,Haas,True,15,72.378,72.634,,,,14,False,9,TERMINOU,2.0
+2025,10,Canada,Gilles Villeneuve,PIA,McLaren,McLaren,True,3,71.939,71.715,71.12,,,3,False,4,TERMINOU,12.0
+2025,10,Canada,Gilles Villeneuve,RUS,Mercedes,Mercedes,True,1,72.075,71.57,70.899,,,1,False,1,TERMINOU,25.0
+2025,10,Canada,Gilles Villeneuve,SAI,Williams,Williams,True,17,72.398,,,,,16,False,10,TERMINOU,1.0
+2025,10,Canada,Gilles Villeneuve,STR,Aston Martin,Aston Martin,True,18,72.517,,,,,17,False,17,TERMINOU,0.0
+2025,10,Canada,Gilles Villeneuve,TSU,Red Bull,Red Bull,True,11,72.334,72.102,,,,18,False,12,TERMINOU,0.0
+2025,10,Canada,Gilles Villeneuve,VER,Red Bull,Red Bull,True,2,72.054,71.638,71.059,,,2,False,2,TERMINOU,18.0
+2025,11,Austria,Red Bull Ring,ALB,Williams,Williams,True,12,65.143,65.205,,,,12,False,,DNF,0.0
+2025,11,Austria,Red Bull Ring,ALO,Aston Martin,Aston Martin,True,11,65.197,65.128,,,,11,False,7,TERMINOU,6.0
+2025,11,Austria,Red Bull Ring,ANT,Mercedes,Mercedes,True,9,65.178,65.052,65.276,,,9,False,,DNF,0.0
+2025,11,Austria,Red Bull Ring,BEA,Haas,Haas,True,15,65.218,65.312,,,,15,False,11,TERMINOU,0.0
+2025,11,Austria,Red Bull Ring,BOR,Kick Sauber,Kick Sauber,True,8,65.123,64.846,65.132,,,8,False,8,TERMINOU,4.0
+2025,11,Austria,Red Bull Ring,COL,Alpine,Alpine,True,14,65.278,65.288,,,,14,False,15,TERMINOU,0.0
+2025,11,Austria,Red Bull Ring,GAS,Alpine,Alpine,True,10,65.054,64.846,65.649,,,10,False,13,TERMINOU,0.0
+2025,11,Austria,Red Bull Ring,HAD,Racing Bulls,Racing Bulls,True,13,65.063,65.226,,,,13,False,12,TERMINOU,0.0
+2025,11,Austria,Red Bull Ring,HAM,Ferrari,Ferrari,True,4,65.115,64.896,64.582,,,4,False,4,TERMINOU,12.0
+2025,11,Austria,Red Bull Ring,HUL,Kick Sauber,Kick Sauber,True,20,65.606,,,,,20,False,9,TERMINOU,2.0
+2025,11,Austria,Red Bull Ring,LAW,Racing Bulls,Racing Bulls,True,6,65.017,65.041,64.926,,,6,False,6,TERMINOU,8.0
+2025,11,Austria,Red Bull Ring,LEC,Ferrari,Ferrari,True,2,65.197,64.734,64.492,,,2,False,3,TERMINOU,15.0
+2025,11,Austria,Red Bull Ring,NOR,McLaren,McLaren,True,1,64.672,64.41,63.971,,,1,False,1,TERMINOU,25.0
+2025,11,Austria,Red Bull Ring,OCO,Haas,Haas,True,17,65.364,,,,,17,False,10,TERMINOU,1.0
+2025,11,Austria,Red Bull Ring,PIA,McLaren,McLaren,True,3,64.966,64.556,64.554,,,3,False,2,TERMINOU,18.0
+2025,11,Austria,Red Bull Ring,RUS,Mercedes,Mercedes,True,5,65.189,64.86,64.763,,,5,False,5,TERMINOU,10.0
+2025,11,Austria,Red Bull Ring,SAI,Williams,Williams,True,19,65.582,,,,,19,False,,DNS,0.0
+2025,11,Austria,Red Bull Ring,STR,Aston Martin,Aston Martin,True,16,65.329,,,,,16,False,14,TERMINOU,0.0
+2025,11,Austria,Red Bull Ring,TSU,Red Bull,Red Bull,True,18,65.369,,,,,18,False,16,TERMINOU,0.0
+2025,11,Austria,Red Bull Ring,VER,Red Bull,Red Bull,True,7,65.106,64.836,64.929,,,7,False,,DNF,0.0
+2025,12,Great Britain,Silverstone,ALB,Williams,Williams,True,14,86.093,85.889,,,,13,False,8,TERMINOU,4.0
+2025,12,Great Britain,Silverstone,ALO,Aston Martin,Aston Martin,True,9,86.108,85.593,85.621,,,7,False,9,TERMINOU,2.0
+2025,12,Great Britain,Silverstone,ANT,Mercedes,Mercedes,True,7,86.265,85.62,85.374,,,10,False,,DNF,0.0
+2025,12,Great Britain,Silverstone,BEA,Haas,Haas,True,8,86.005,85.534,85.471,,,18,False,11,TERMINOU,0.0
+2025,12,Great Britain,Silverstone,BOR,Kick Sauber,Kick Sauber,True,17,86.446,,,,,16,False,,DNF,0.0
+2025,12,Great Britain,Silverstone,COL,Alpine,Alpine,True,20,87.06,,,,,20,True,,DNS,0.0
+2025,12,Great Britain,Silverstone,GAS,Alpine,Alpine,True,10,86.328,85.711,85.785,,,8,False,6,TERMINOU,8.0
+2025,12,Great Britain,Silverstone,HAD,Racing Bulls,Racing Bulls,True,13,86.177,85.864,,,,12,False,,DNF,0.0
+2025,12,Great Britain,Silverstone,HAM,Ferrari,Ferrari,True,5,86.296,85.084,85.095,,,5,False,4,TERMINOU,12.0
+2025,12,Great Britain,Silverstone,HUL,Kick Sauber,Kick Sauber,True,19,86.574,,,,,19,False,3,TERMINOU,15.0
+2025,12,Great Britain,Silverstone,LAW,Racing Bulls,Racing Bulls,True,16,86.44,,,,,15,False,,DNF,0.0
+2025,12,Great Britain,Silverstone,LEC,Ferrari,Ferrari,True,6,86.186,85.133,85.121,,,6,False,14,TERMINOU,0.0
+2025,12,Great Britain,Silverstone,NOR,McLaren,McLaren,True,3,86.123,85.231,85.01,,,3,False,1,TERMINOU,25.0
+2025,12,Great Britain,Silverstone,OCO,Haas,Haas,True,15,86.136,85.95,,,,14,False,13,TERMINOU,0.0
+2025,12,Great Britain,Silverstone,PIA,McLaren,McLaren,True,2,85.963,85.316,84.995,,,2,False,2,TERMINOU,18.0
+2025,12,Great Britain,Silverstone,RUS,Mercedes,Mercedes,True,4,86.236,85.637,85.029,,,4,False,10,TERMINOU,1.0
+2025,12,Great Britain,Silverstone,SAI,Williams,Williams,True,11,86.175,85.746,,,,9,False,12,TERMINOU,0.0
+2025,12,Great Britain,Silverstone,STR,Aston Martin,Aston Martin,True,18,86.504,,,,,17,False,7,TERMINOU,6.0
+2025,12,Great Britain,Silverstone,TSU,Red Bull,Red Bull,True,12,86.275,85.826,,,,11,False,15,TERMINOU,0.0
+2025,12,Great Britain,Silverstone,VER,Red Bull,Red Bull,True,1,85.886,85.316,84.892,,,1,False,5,TERMINOU,10.0
+2025,13,Belgium,Spa-Francorchamps,ALB,Williams,Williams,True,5,101.772,101.505,101.201,16,0.0,5,False,6,TERMINOU,8.0
+2025,13,Belgium,Spa-Francorchamps,ALO,Aston Martin,Aston Martin,True,19,102.385,,,14,0.0,20,True,17,TERMINOU,0.0
+2025,13,Belgium,Spa-Francorchamps,ANT,Mercedes,Mercedes,True,18,102.139,,,17,0.0,20,True,16,TERMINOU,0.0
+2025,13,Belgium,Spa-Francorchamps,BEA,Haas,Haas,True,12,101.617,101.617,,7,2.0,12,False,11,TERMINOU,0.0
+2025,13,Belgium,Spa-Francorchamps,BOR,Kick Sauber,Kick Sauber,True,10,101.908,101.336,102.387,9,0.0,10,False,9,TERMINOU,2.0
+2025,13,Belgium,Spa-Francorchamps,COL,Alpine,Alpine,True,17,102.022,,,19,0.0,15,False,19,TERMINOU,0.0
+2025,13,Belgium,Spa-Francorchamps,GAS,Alpine,Alpine,True,13,101.8,101.633,,,0.0,13,False,10,TERMINOU,1.0
+2025,13,Belgium,Spa-Francorchamps,HAD,Racing Bulls,Racing Bulls,True,8,101.572,101.281,101.31,8,1.0,8,False,20,TERMINOU,0.0
+2025,13,Belgium,Spa-Francorchamps,HAM,Ferrari,Ferrari,True,16,101.939,,,15,0.0,20,True,7,TERMINOU,6.0
+2025,13,Belgium,Spa-Francorchamps,HUL,Kick Sauber,Kick Sauber,True,14,101.844,101.707,,18,0.0,14,False,12,TERMINOU,0.0
+2025,13,Belgium,Spa-Francorchamps,LAW,Racing Bulls,Racing Bulls,True,9,101.748,101.297,101.328,10,0.0,9,False,8,TERMINOU,4.0
+2025,13,Belgium,Spa-Francorchamps,LEC,Ferrari,Ferrari,True,3,101.635,101.084,100.9,4,5.0,3,False,3,TERMINOU,15.0
+2025,13,Belgium,Spa-Francorchamps,NOR,McLaren,McLaren,True,1,101.01,100.715,100.562,3,6.0,1,False,2,TERMINOU,18.0
+2025,13,Belgium,Spa-Francorchamps,OCO,Haas,Haas,True,11,101.884,101.525,,5,4.0,11,False,15,TERMINOU,0.0
+2025,13,Belgium,Spa-Francorchamps,PIA,McLaren,McLaren,True,2,101.201,100.626,100.647,2,7.0,2,False,1,TERMINOU,25.0
+2025,13,Belgium,Spa-Francorchamps,RUS,Mercedes,Mercedes,True,6,101.784,101.254,101.26,12,0.0,6,False,5,TERMINOU,10.0
+2025,13,Belgium,Spa-Francorchamps,SAI,Williams,Williams,True,15,101.691,101.758,,6,3.0,20,True,18,TERMINOU,0.0
+2025,13,Belgium,Spa-Francorchamps,STR,Aston Martin,Aston Martin,True,20,102.502,,,13,0.0,16,False,14,TERMINOU,0.0
+2025,13,Belgium,Spa-Francorchamps,TSU,Red Bull,Red Bull,True,7,101.84,101.245,101.284,11,0.0,7,False,13,TERMINOU,0.0
+2025,13,Belgium,Spa-Francorchamps,VER,Red Bull,Red Bull,True,4,101.334,100.951,100.903,1,8.0,4,False,4,TERMINOU,12.0
+2025,14,Hungary,Hungaroring,ALB,Williams,Williams,True,20,76.223,,,,,19,False,15,TERMINOU,0.0
+2025,14,Hungary,Hungaroring,ALO,Aston Martin,Aston Martin,True,5,75.281,75.395,75.481,,,5,False,5,TERMINOU,10.0
+2025,14,Hungary,Hungaroring,ANT,Mercedes,Mercedes,True,15,75.782,76.386,,,,15,False,10,TERMINOU,1.0
+2025,14,Hungary,Hungaroring,BEA,Haas,Haas,True,11,75.75,75.694,,,,11,False,,DNF,0.0
+2025,14,Hungary,Hungaroring,BOR,Kick Sauber,Kick Sauber,True,7,75.586,75.687,75.725,,,7,False,6,TERMINOU,8.0
+2025,14,Hungary,Hungaroring,COL,Alpine,Alpine,True,14,75.875,76.159,,,,14,False,18,TERMINOU,0.0
+2025,14,Hungary,Hungaroring,GAS,Alpine,Alpine,True,17,75.966,,,,,16,False,19,TERMINOU,0.0
+2025,14,Hungary,Hungaroring,HAD,Racing Bulls,Racing Bulls,True,10,75.516,75.469,75.915,,,10,False,11,TERMINOU,0.0
+2025,14,Hungary,Hungaroring,HAM,Ferrari,Ferrari,True,12,75.733,75.702,,,,12,False,12,TERMINOU,0.0
+2025,14,Hungary,Hungaroring,HUL,Kick Sauber,Kick Sauber,True,19,76.081,,,,,18,False,13,TERMINOU,0.0
+2025,14,Hungary,Hungaroring,LAW,Racing Bulls,Racing Bulls,True,9,75.849,75.63,75.821,,,9,False,8,TERMINOU,4.0
+2025,14,Hungary,Hungaroring,LEC,Ferrari,Ferrari,True,1,75.582,75.455,75.372,,,1,False,4,TERMINOU,12.0
+2025,14,Hungary,Hungaroring,NOR,McLaren,McLaren,True,3,75.523,74.89,75.413,,,3,False,1,TERMINOU,25.0
+2025,14,Hungary,Hungaroring,OCO,Haas,Haas,True,18,76.023,,,,,17,False,16,TERMINOU,0.0
+2025,14,Hungary,Hungaroring,PIA,McLaren,McLaren,True,2,75.211,74.941,75.398,,,2,False,2,TERMINOU,18.0
+2025,14,Hungary,Hungaroring,RUS,Mercedes,Mercedes,True,4,75.627,75.201,75.425,,,4,False,3,TERMINOU,15.0
+2025,14,Hungary,Hungaroring,SAI,Williams,Williams,True,13,75.652,75.781,,,,13,False,14,TERMINOU,0.0
+2025,14,Hungary,Hungaroring,STR,Aston Martin,Aston Martin,True,6,75.673,75.129,75.498,,,6,False,7,TERMINOU,6.0
+2025,14,Hungary,Hungaroring,TSU,Red Bull,Red Bull,True,16,75.899,,,,,20,True,17,TERMINOU,0.0
+2025,14,Hungary,Hungaroring,VER,Red Bull,Red Bull,True,8,75.736,75.547,75.728,,,8,False,9,TERMINOU,2.0
+2025,15,Netherlands,Zandvoort,ALB,Williams,Williams,True,15,69.792,69.652,,,,15,False,5,TERMINOU,10.0
+2025,15,Netherlands,Zandvoort,ALO,Aston Martin,Aston Martin,True,10,69.95,69.366,69.63,,,10,False,8,TERMINOU,4.0
+2025,15,Netherlands,Zandvoort,ANT,Mercedes,Mercedes,True,11,69.845,69.493,,,,11,False,16,TERMINOU,0.0
+2025,15,Netherlands,Zandvoort,BEA,Haas,Haas,True,19,70.262,,,,,20,True,6,TERMINOU,8.0
+2025,15,Netherlands,Zandvoort,BOR,Kick Sauber,Kick Sauber,True,13,70.037,69.622,,,,13,False,15,TERMINOU,0.0
+2025,15,Netherlands,Zandvoort,COL,Alpine,Alpine,True,16,70.104,,,,,16,False,11,TERMINOU,0.0
+2025,15,Netherlands,Zandvoort,GAS,Alpine,Alpine,True,14,69.894,69.637,,,,14,False,17,TERMINOU,0.0
+2025,15,Netherlands,Zandvoort,HAD,Racing Bulls,Racing Bulls,True,4,69.966,69.439,69.208,,,4,False,3,TERMINOU,15.0
+2025,15,Netherlands,Zandvoort,HAM,Ferrari,Ferrari,True,7,69.9,69.261,69.39,,,7,False,,DNF,0.0
+2025,15,Netherlands,Zandvoort,HUL,Kick Sauber,Kick Sauber,True,17,70.195,,,,,17,False,14,TERMINOU,0.0
+2025,15,Netherlands,Zandvoort,LAW,Racing Bulls,Racing Bulls,True,8,69.779,69.383,69.5,,,8,False,12,TERMINOU,0.0
+2025,15,Netherlands,Zandvoort,LEC,Ferrari,Ferrari,True,6,69.906,69.304,69.34,,,6,False,,DNF,0.0
+2025,15,Netherlands,Zandvoort,NOR,McLaren,McLaren,True,2,69.469,68.874,68.674,,,2,False,18,DNF,0.0
+2025,15,Netherlands,Zandvoort,OCO,Haas,Haas,True,18,70.197,,,,,18,False,10,TERMINOU,1.0
+2025,15,Netherlands,Zandvoort,PIA,McLaren,McLaren,True,1,69.338,68.964,68.662,,,1,False,1,TERMINOU,25.0
+2025,15,Netherlands,Zandvoort,RUS,Mercedes,Mercedes,True,5,69.676,69.313,69.255,,,5,False,4,TERMINOU,12.0
+2025,15,Netherlands,Zandvoort,SAI,Williams,Williams,True,9,69.98,69.472,69.505,,,9,False,13,TERMINOU,0.0
+2025,15,Netherlands,Zandvoort,STR,Aston Martin,Aston Martin,True,,,,,,,19,False,7,TERMINOU,6.0
+2025,15,Netherlands,Zandvoort,TSU,Red Bull,Red Bull,True,12,69.954,69.622,,,,12,False,9,TERMINOU,2.0
+2025,15,Netherlands,Zandvoort,VER,Red Bull,Red Bull,True,3,69.696,69.122,68.925,,,3,False,2,TERMINOU,18.0
+2025,16,Italy,Monza,ALB,Williams,Williams,True,14,79.837,79.583,,,,14,False,7,TERMINOU,6.0
+2025,16,Italy,Monza,ALO,Aston Martin,Aston Martin,True,9,79.658,79.362,79.424,,,8,False,,DNF,0.0
+2025,16,Italy,Monza,ANT,Mercedes,Mercedes,True,7,79.747,79.245,79.2,,,6,False,9,TERMINOU,2.0
+2025,16,Italy,Monza,BEA,Haas,Haas,True,11,79.688,79.446,,,,11,False,12,TERMINOU,0.0
+2025,16,Italy,Monza,BOR,Kick Sauber,Kick Sauber,True,8,79.688,79.323,79.39,,,7,False,8,TERMINOU,4.0
+2025,16,Italy,Monza,COL,Alpine,Alpine,True,18,79.992,,,,,17,False,17,TERMINOU,0.0
+2025,16,Italy,Monza,GAS,Alpine,Alpine,True,19,80.103,,,,,20,True,16,TERMINOU,0.0
+2025,16,Italy,Monza,HAD,Racing Bulls,Racing Bulls,True,16,79.917,,,,,20,True,10,TERMINOU,1.0
+2025,16,Italy,Monza,HAM,Ferrari,Ferrari,True,5,79.765,79.371,79.124,,,10,False,6,TERMINOU,8.0
+2025,16,Italy,Monza,HUL,Kick Sauber,Kick Sauber,True,12,79.777,79.498,,,,12,False,,DNS,0.0
+2025,16,Italy,Monza,LAW,Racing Bulls,Racing Bulls,True,20,80.279,,,,,18,False,14,TERMINOU,0.0
+2025,16,Italy,Monza,LEC,Ferrari,Ferrari,True,4,79.689,79.31,79.007,,,4,False,4,TERMINOU,12.0
+2025,16,Italy,Monza,NOR,McLaren,McLaren,True,2,79.517,79.293,78.869,,,2,False,2,TERMINOU,18.0
+2025,16,Italy,Monza,OCO,Haas,Haas,True,15,79.816,79.707,,,,15,False,15,TERMINOU,0.0
+2025,16,Italy,Monza,PIA,McLaren,McLaren,True,3,79.711,79.286,78.982,,,3,False,3,TERMINOU,15.0
+2025,16,Italy,Monza,RUS,Mercedes,Mercedes,True,6,79.414,79.287,79.157,,,5,False,5,TERMINOU,10.0
+2025,16,Italy,Monza,SAI,Williams,Williams,True,13,79.644,79.528,,,,13,False,11,TERMINOU,0.0
+2025,16,Italy,Monza,STR,Aston Martin,Aston Martin,True,17,79.948,,,,,16,False,18,TERMINOU,0.0
+2025,16,Italy,Monza,TSU,Red Bull,Red Bull,True,10,79.619,79.433,79.519,,,9,False,13,TERMINOU,0.0
+2025,16,Italy,Monza,VER,Red Bull,Red Bull,True,1,79.455,79.14,78.792,,,1,False,1,TERMINOU,25.0
+2025,17,Azerbaijan,Baku,ALB,Williams,Williams,True,19,103.778,,,,,19,False,13,TERMINOU,0.0
+2025,17,Azerbaijan,Baku,ALO,Aston Martin,Aston Martin,True,11,102.211,101.857,,,,11,False,15,TERMINOU,0.0
+2025,17,Azerbaijan,Baku,ANT,Mercedes,Mercedes,True,4,102.247,101.464,101.717,,,4,False,4,TERMINOU,12.0
+2025,17,Azerbaijan,Baku,BEA,Haas,Haas,True,15,102.666,,,,,15,False,12,TERMINOU,0.0
+2025,17,Azerbaijan,Baku,BOR,Kick Sauber,Kick Sauber,True,13,102.511,102.277,,,,13,False,11,TERMINOU,0.0
+2025,17,Azerbaijan,Baku,COL,Alpine,Alpine,True,16,102.779,,,,,16,False,19,TERMINOU,0.0
+2025,17,Azerbaijan,Baku,GAS,Alpine,Alpine,True,18,103.139,,,,,18,False,18,TERMINOU,0.0
+2025,17,Azerbaijan,Baku,HAD,Racing Bulls,Racing Bulls,True,8,101.656,101.647,102.372,,,8,False,10,TERMINOU,1.0
+2025,17,Azerbaijan,Baku,HAM,Ferrari,Ferrari,True,12,101.821,102.183,,,,12,False,8,TERMINOU,4.0
+2025,17,Azerbaijan,Baku,HUL,Kick Sauber,Kick Sauber,True,17,102.916,,,,,17,False,16,TERMINOU,0.0
+2025,17,Azerbaijan,Baku,LAW,Racing Bulls,Racing Bulls,True,3,102.257,101.537,101.707,,,3,False,5,TERMINOU,10.0
+2025,17,Azerbaijan,Baku,LEC,Ferrari,Ferrari,True,10,101.458,101.519,,,,10,False,9,TERMINOU,2.0
+2025,17,Azerbaijan,Baku,NOR,McLaren,McLaren,True,7,101.322,101.396,102.239,,,7,False,7,TERMINOU,6.0
+2025,17,Azerbaijan,Baku,OCO,Haas,Haas,True,,,,,,,20,False,14,TERMINOU,0.0
+2025,17,Azerbaijan,Baku,PIA,McLaren,McLaren,True,9,101.839,101.414,,,,9,False,,DNF,0.0
+2025,17,Azerbaijan,Baku,RUS,Mercedes,Mercedes,True,5,101.646,101.455,102.07,,,5,False,2,TERMINOU,18.0
+2025,17,Azerbaijan,Baku,SAI,Williams,Williams,True,2,102.635,101.675,101.595,,,2,False,3,TERMINOU,15.0
+2025,17,Azerbaijan,Baku,STR,Aston Martin,Aston Martin,True,14,102.101,103.061,,,,14,False,17,TERMINOU,0.0
+2025,17,Azerbaijan,Baku,TSU,Red Bull,Red Bull,True,6,102.347,101.788,102.143,,,6,False,6,TERMINOU,8.0
+2025,17,Azerbaijan,Baku,VER,Red Bull,Red Bull,True,1,101.331,101.255,101.117,,,1,False,1,TERMINOU,25.0
+2025,18,Singapore,Marina Bay,ALB,Williams,Williams,True,,,90.202,,,,20,True,14,TERMINOU,0.0
+2025,18,Singapore,Marina Bay,ALO,Aston Martin,Aston Martin,True,10,90.745,90.054,89.955,,,10,False,7,TERMINOU,6.0
+2025,18,Singapore,Marina Bay,ANT,Mercedes,Mercedes,True,4,90.036,89.649,89.537,,,4,False,5,TERMINOU,10.0
+2025,18,Singapore,Marina Bay,BEA,Haas,Haas,True,9,90.42,90.076,89.868,,,9,False,9,TERMINOU,2.0
+2025,18,Singapore,Marina Bay,BOR,Kick Sauber,Kick Sauber,True,14,90.82,,,,,14,False,17,TERMINOU,0.0
+2025,18,Singapore,Marina Bay,COL,Alpine,Alpine,True,16,90.982,,,,,16,False,16,TERMINOU,0.0
+2025,18,Singapore,Marina Bay,GAS,Alpine,Alpine,True,18,91.261,,,,,20,True,19,TERMINOU,0.0
+2025,18,Singapore,Marina Bay,HAD,Racing Bulls,Racing Bulls,True,8,90.214,90.016,89.846,,,8,False,11,TERMINOU,0.0
+2025,18,Singapore,Marina Bay,HAM,Ferrari,Ferrari,True,6,89.765,89.936,89.688,,,6,False,8,TERMINOU,4.0
+2025,18,Singapore,Marina Bay,HUL,Kick Sauber,Kick Sauber,True,11,90.715,90.141,,,,11,False,20,TERMINOU,0.0
+2025,18,Singapore,Marina Bay,LAW,Racing Bulls,Racing Bulls,True,12,90.681,90.32,,,,12,False,15,TERMINOU,0.0
+2025,18,Singapore,Marina Bay,LEC,Ferrari,Ferrari,True,7,90.37,89.914,89.784,,,7,False,6,TERMINOU,8.0
+2025,18,Singapore,Marina Bay,NOR,McLaren,McLaren,True,5,89.932,89.809,89.586,,,5,False,3,TERMINOU,15.0
+2025,18,Singapore,Marina Bay,OCO,Haas,Haas,True,17,90.989,,,,,17,False,18,TERMINOU,0.0
+2025,18,Singapore,Marina Bay,PIA,McLaren,McLaren,True,3,90.313,89.813,89.524,,,3,False,4,TERMINOU,12.0
+2025,18,Singapore,Marina Bay,RUS,Mercedes,Mercedes,True,1,89.928,89.562,89.158,,,1,False,1,TERMINOU,25.0
+2025,18,Singapore,Marina Bay,SAI,Williams,Williams,True,,,90.235,,,,18,False,10,TERMINOU,1.0
+2025,18,Singapore,Marina Bay,STR,Aston Martin,Aston Martin,True,15,90.949,,,,,15,False,13,TERMINOU,0.0
+2025,18,Singapore,Marina Bay,TSU,Red Bull,Red Bull,True,13,90.574,90.353,,,,13,False,12,TERMINOU,0.0
+2025,18,Singapore,Marina Bay,VER,Red Bull,Red Bull,True,2,90.028,89.572,89.34,,,2,False,2,TERMINOU,18.0
+2025,19,United States,Austin,ALB,Williams,Williams,True,19,94.69,,,6,3.0,18,False,14,TERMINOU,0.0
+2025,19,United States,Austin,ALO,Aston Martin,Aston Martin,True,10,93.741,93.237,93.16,,0.0,10,False,10,TERMINOU,1.0
+2025,19,United States,Austin,ANT,Mercedes,Mercedes,True,7,93.501,93.044,93.114,8,1.0,7,False,13,TERMINOU,0.0
+2025,19,United States,Austin,BEA,Haas,Haas,True,8,93.921,93.238,93.139,15,0.0,8,False,9,TERMINOU,2.0
+2025,19,United States,Austin,BOR,Kick Sauber,Kick Sauber,True,16,94.125,,,11,0.0,16,False,18,TERMINOU,0.0
+2025,19,United States,Austin,COL,Alpine,Alpine,True,15,94.039,94.044,,14,0.0,15,False,17,TERMINOU,0.0
+2025,19,United States,Austin,GAS,Alpine,Alpine,True,14,93.599,93.651,,10,0.0,14,False,19,TERMINOU,0.0
+2025,19,United States,Austin,HAD,Racing Bulls,Racing Bulls,True,,,,,12,0.0,20,False,16,TERMINOU,0.0
+2025,19,United States,Austin,HAM,Ferrari,Ferrari,True,5,93.685,92.914,92.912,4,5.0,5,False,4,TERMINOU,12.0
+2025,19,United States,Austin,HUL,Kick Sauber,Kick Sauber,True,11,93.551,93.334,,13,0.0,11,False,8,TERMINOU,4.0
+2025,19,United States,Austin,LAW,Racing Bulls,Racing Bulls,True,12,93.549,93.36,,9,0.0,12,False,11,TERMINOU,0.0
+2025,19,United States,Austin,LEC,Ferrari,Ferrari,True,3,93.525,92.869,92.807,5,4.0,3,False,3,TERMINOU,15.0
+2025,19,United States,Austin,NOR,McLaren,McLaren,True,2,93.843,92.876,92.801,,0.0,2,False,2,TERMINOU,18.0
+2025,19,United States,Austin,OCO,Haas,Haas,True,17,94.136,,,,0.0,17,False,15,TERMINOU,0.0
+2025,19,United States,Austin,PIA,McLaren,McLaren,True,6,93.746,93.228,93.084,,0.0,6,False,5,TERMINOU,10.0
+2025,19,United States,Austin,RUS,Mercedes,Mercedes,True,4,93.311,93.058,92.826,2,7.0,4,False,6,TERMINOU,8.0
+2025,19,United States,Austin,SAI,Williams,Williams,True,9,93.739,93.124,93.15,3,6.0,9,False,,DNF,0.0
+2025,19,United States,Austin,STR,Aston Martin,Aston Martin,True,18,94.54,,,,0.0,19,False,12,TERMINOU,0.0
+2025,19,United States,Austin,TSU,Red Bull,Red Bull,True,13,93.935,93.466,,7,2.0,13,False,7,TERMINOU,6.0
+2025,19,United States,Austin,VER,Red Bull,Red Bull,True,1,93.207,92.701,92.51,1,8.0,1,False,1,TERMINOU,25.0
+2025,20,Mexico,Hermanos Rodríguez,ALB,Williams,Williams,True,17,77.49,,,,,17,False,12,TERMINOU,0.0
+2025,20,Mexico,Hermanos Rodríguez,ALO,Aston Martin,Aston Martin,True,14,77.232,77.103,,,,14,False,,DNF,0.0
+2025,20,Mexico,Hermanos Rodríguez,ANT,Mercedes,Mercedes,True,6,77.291,76.773,76.118,,,6,False,6,TERMINOU,8.0
+2025,20,Mexico,Hermanos Rodríguez,BEA,Haas,Haas,True,10,77.04,76.787,76.46,,,9,False,4,TERMINOU,12.0
+2025,20,Mexico,Hermanos Rodríguez,BOR,Kick Sauber,Kick Sauber,True,16,77.412,,,,,16,False,10,TERMINOU,1.0
+2025,20,Mexico,Hermanos Rodríguez,COL,Alpine,Alpine,True,20,77.67,,,,,20,False,16,TERMINOU,0.0
+2025,20,Mexico,Hermanos Rodríguez,GAS,Alpine,Alpine,True,18,77.546,,,,,18,False,15,TERMINOU,0.0
+2025,20,Mexico,Hermanos Rodríguez,HAD,Racing Bulls,Racing Bulls,True,9,76.733,76.804,76.252,,,8,False,13,TERMINOU,0.0
+2025,20,Mexico,Hermanos Rodríguez,HAM,Ferrari,Ferrari,True,3,76.736,76.458,75.938,,,3,False,8,TERMINOU,4.0
+2025,20,Mexico,Hermanos Rodríguez,HUL,Kick Sauber,Kick Sauber,True,13,77.251,77.016,,,,13,False,,DNF,0.0
+2025,20,Mexico,Hermanos Rodríguez,LAW,Racing Bulls,Racing Bulls,True,15,76.961,78.072,,,,15,False,,DNF,0.0
+2025,20,Mexico,Hermanos Rodríguez,LEC,Ferrari,Ferrari,True,2,77.024,76.658,75.848,,,2,False,2,TERMINOU,18.0
+2025,20,Mexico,Hermanos Rodríguez,NOR,McLaren,McLaren,True,1,76.899,76.252,75.586,,,1,False,1,TERMINOU,25.0
+2025,20,Mexico,Hermanos Rodríguez,OCO,Haas,Haas,True,12,76.948,76.837,,,,11,False,9,TERMINOU,2.0
+2025,20,Mexico,Hermanos Rodríguez,PIA,McLaren,McLaren,True,8,77.158,76.737,76.174,,,7,False,5,TERMINOU,10.0
+2025,20,Mexico,Hermanos Rodríguez,RUS,Mercedes,Mercedes,True,4,76.895,76.537,76.034,,,4,False,7,TERMINOU,6.0
+2025,20,Mexico,Hermanos Rodríguez,SAI,Williams,Williams,True,7,77.171,76.607,76.172,,,12,False,17,DNF,0.0
+2025,20,Mexico,Hermanos Rodríguez,STR,Aston Martin,Aston Martin,True,19,77.606,,,,,19,False,14,TERMINOU,0.0
+2025,20,Mexico,Hermanos Rodríguez,TSU,Red Bull,Red Bull,True,11,77.234,76.816,,,,10,False,11,TERMINOU,0.0
+2025,20,Mexico,Hermanos Rodríguez,VER,Red Bull,Red Bull,True,5,77.076,76.605,76.07,,,5,False,3,TERMINOU,15.0
+2025,21,Brazil,Interlagos,ALB,Williams,Williams,True,12,70.115,70.053,,17,0.0,12,False,11,TERMINOU,0.0
+2025,21,Brazil,Interlagos,ALO,Aston Martin,Aston Martin,True,11,70.181,70.001,,6,3.0,11,False,14,TERMINOU,0.0
+2025,21,Brazil,Interlagos,ANT,Mercedes,Mercedes,True,2,70.192,69.774,69.685,2,7.0,2,False,2,TERMINOU,18.0
+2025,21,Brazil,Interlagos,BEA,Haas,Haas,True,8,69.891,69.755,69.977,12,0.0,8,False,6,TERMINOU,8.0
+2025,21,Brazil,Interlagos,BOR,Kick Sauber,Kick Sauber,True,,,,,18,0.0,18,False,,DNF,0.0
+2025,21,Brazil,Interlagos,COL,Alpine,Alpine,True,18,70.632,,,,0.0,16,False,15,TERMINOU,0.0
+2025,21,Brazil,Interlagos,GAS,Alpine,Alpine,True,9,69.885,69.857,70.002,8,1.0,9,False,10,TERMINOU,1.0
+2025,21,Brazil,Interlagos,HAD,Racing Bulls,Racing Bulls,True,5,70.083,69.97,69.931,10,0.0,5,False,8,TERMINOU,4.0
+2025,21,Brazil,Interlagos,HAM,Ferrari,Ferrari,True,13,70.016,70.1,,7,2.0,13,False,,DNF,0.0
+2025,21,Brazil,Interlagos,HUL,Kick Sauber,Kick Sauber,True,10,70.337,69.985,70.039,15,0.0,10,False,9,TERMINOU,2.0
+2025,21,Brazil,Interlagos,LAW,Racing Bulls,Racing Bulls,True,7,70.108,69.95,69.962,16,0.0,7,False,7,TERMINOU,6.0
+2025,21,Brazil,Interlagos,LEC,Ferrari,Ferrari,True,3,69.934,69.801,69.805,5,4.0,3,False,,DNF,0.0
+2025,21,Brazil,Interlagos,NOR,McLaren,McLaren,True,1,69.656,69.616,69.511,1,8.0,1,False,1,TERMINOU,25.0
+2025,21,Brazil,Interlagos,OCO,Haas,Haas,True,17,70.438,,,11,0.0,20,True,12,TERMINOU,0.0
+2025,21,Brazil,Interlagos,PIA,McLaren,McLaren,True,4,69.928,69.835,69.886,,0.0,4,False,5,TERMINOU,10.0
+2025,21,Brazil,Interlagos,RUS,Mercedes,Mercedes,True,6,69.935,69.88,69.942,3,6.0,6,False,4,TERMINOU,12.0
+2025,21,Brazil,Interlagos,SAI,Williams,Williams,True,15,70.184,70.472,,14,0.0,15,False,13,TERMINOU,0.0
+2025,21,Brazil,Interlagos,STR,Aston Martin,Aston Martin,True,14,70.041,70.161,,9,0.0,14,False,16,TERMINOU,0.0
+2025,21,Brazil,Interlagos,TSU,Red Bull,Red Bull,True,19,70.711,,,13,0.0,17,False,17,TERMINOU,0.0
+2025,21,Brazil,Interlagos,VER,Red Bull,Red Bull,True,16,70.403,,,4,5.0,20,True,3,TERMINOU,15.0
+2025,22,Las Vegas,Las Vegas,ALB,Williams,Williams,True,16,116.22,,,,,16,False,,DNF,0.0
+2025,22,Las Vegas,Las Vegas,ALO,Aston Martin,Aston Martin,True,7,113.739,111.865,109.466,,,7,False,11,TERMINOU,0.0
+2025,22,Las Vegas,Las Vegas,ANT,Mercedes,Mercedes,True,17,116.314,,,,,17,False,3,TERMINOU,15.0
+2025,22,Las Vegas,Las Vegas,BEA,Haas,Haas,True,14,116.016,113.094,,,,14,False,10,TERMINOU,1.0
+2025,22,Las Vegas,Las Vegas,BOR,Kick Sauber,Kick Sauber,True,18,116.674,,,,,18,False,,DNF,0.0
+2025,22,Las Vegas,Las Vegas,COL,Alpine,Alpine,True,15,114.847,113.683,,,,15,False,15,TERMINOU,0.0
+2025,22,Las Vegas,Las Vegas,GAS,Alpine,Alpine,True,10,114.432,111.76,111.54,,,10,False,13,TERMINOU,0.0
+2025,22,Las Vegas,Las Vegas,HAD,Racing Bulls,Racing Bulls,True,8,115.613,111.12,109.554,,,8,False,6,TERMINOU,8.0
+2025,22,Las Vegas,Las Vegas,HAM,Ferrari,Ferrari,True,20,117.115,,,,,19,False,8,TERMINOU,4.0
+2025,22,Las Vegas,Las Vegas,HUL,Kick Sauber,Kick Sauber,True,11,114.555,112.781,,,,11,False,7,TERMINOU,6.0
+2025,22,Las Vegas,Las Vegas,LAW,Racing Bulls,Racing Bulls,True,6,114.828,111.621,109.062,,,6,False,14,TERMINOU,0.0
+2025,22,Las Vegas,Las Vegas,LEC,Ferrari,Ferrari,True,9,114.814,111.952,109.872,,,9,False,4,TERMINOU,12.0
+2025,22,Las Vegas,Las Vegas,NOR,McLaren,McLaren,True,1,115.473,111.379,107.934,,,1,False,,DSQ,0.0
+2025,22,Las Vegas,Las Vegas,OCO,Haas,Haas,True,13,114.635,112.987,,,,13,False,9,TERMINOU,2.0
+2025,22,Las Vegas,Las Vegas,PIA,McLaren,McLaren,True,5,114.544,112.126,108.961,,,5,False,,DSQ,0.0
+2025,22,Las Vegas,Las Vegas,RUS,Mercedes,Mercedes,True,4,113.144,110.935,108.803,,,4,False,2,TERMINOU,18.0
+2025,22,Las Vegas,Las Vegas,SAI,Williams,Williams,True,3,114.873,111.144,108.296,,,3,False,5,TERMINOU,10.0
+2025,22,Las Vegas,Las Vegas,STR,Aston Martin,Aston Martin,True,12,114.416,112.85,,,,12,False,,DNF,0.0
+2025,22,Las Vegas,Las Vegas,TSU,Red Bull,Red Bull,True,19,116.798,,,,,20,True,12,TERMINOU,0.0
+2025,22,Las Vegas,Las Vegas,VER,Red Bull,Red Bull,True,2,113.458,111.593,108.257,,,2,False,1,TERMINOU,25.0
+2025,23,Qatar,Lusail,ALB,Williams,Williams,True,15,80.629,80.629,,10,0.0,14,False,11,TERMINOU,0.0
+2025,23,Qatar,Lusail,ALO,Aston Martin,Aston Martin,True,8,80.598,80.219,80.418,7,2.0,8,False,7,TERMINOU,6.0
+2025,23,Qatar,Lusail,ANT,Mercedes,Mercedes,True,5,80.576,80.084,79.846,6,3.0,5,False,5,TERMINOU,10.0
+2025,23,Qatar,Lusail,BEA,Haas,Haas,True,13,80.548,80.438,,12,0.0,13,False,,DNF,0.0
+2025,23,Qatar,Lusail,BOR,Kick Sauber,Kick Sauber,True,14,80.653,80.534,,11,0.0,19,False,13,TERMINOU,0.0
+2025,23,Qatar,Lusail,COL,Alpine,Alpine,True,20,81.137,,,20,0.0,20,True,14,TERMINOU,0.0
+2025,23,Qatar,Lusail,GAS,Alpine,Alpine,True,9,80.681,80.324,80.477,18,0.0,9,False,16,TERMINOU,0.0
+2025,23,Qatar,Lusail,HAD,Racing Bulls,Racing Bulls,True,6,80.603,80.35,80.114,9,0.0,6,False,18,DNF,0.0
+2025,23,Qatar,Lusail,HAM,Ferrari,Ferrari,True,18,80.907,,,17,0.0,17,False,12,TERMINOU,0.0
+2025,23,Qatar,Lusail,HUL,Kick Sauber,Kick Sauber,True,11,80.63,80.353,,16,0.0,11,False,,DNF,0.0
+2025,23,Qatar,Lusail,LAW,Racing Bulls,Racing Bulls,True,12,80.539,80.433,,14,0.0,12,False,9,TERMINOU,2.0
+2025,23,Qatar,Lusail,LEC,Ferrari,Ferrari,True,10,80.564,80.343,80.561,13,0.0,10,False,8,TERMINOU,4.0
+2025,23,Qatar,Lusail,NOR,McLaren,McLaren,True,2,80.157,79.861,79.495,3,6.0,2,False,4,TERMINOU,12.0
+2025,23,Qatar,Lusail,OCO,Haas,Haas,True,17,80.864,,,15,0.0,16,False,15,TERMINOU,0.0
+2025,23,Qatar,Lusail,PIA,McLaren,McLaren,True,1,80.234,79.65,79.387,1,8.0,1,False,2,TERMINOU,18.0
+2025,23,Qatar,Lusail,RUS,Mercedes,Mercedes,True,4,80.074,80.186,79.662,2,7.0,4,False,6,TERMINOU,8.0
+2025,23,Qatar,Lusail,SAI,Williams,Williams,True,7,80.52,80.251,80.287,8,1.0,7,False,3,TERMINOU,15.0
+2025,23,Qatar,Lusail,STR,Aston Martin,Aston Martin,True,19,81.058,,,19,0.0,18,False,17,DNF,0.0
+2025,23,Qatar,Lusail,TSU,Red Bull,Red Bull,True,16,80.761,,,5,4.0,15,False,10,TERMINOU,1.0
+2025,23,Qatar,Lusail,VER,Red Bull,Red Bull,True,3,80.472,79.985,79.651,4,5.0,3,False,1,TERMINOU,25.0
+2025,24,Abu Dhabi,Yas Marina,ALB,Williams,Williams,True,17,83.416,,,,,17,False,16,TERMINOU,0.0
+2025,24,Abu Dhabi,Yas Marina,ALO,Aston Martin,Aston Martin,True,6,83.071,82.861,82.902,,,6,False,6,TERMINOU,8.0
+2025,24,Abu Dhabi,Yas Marina,ANT,Mercedes,Mercedes,True,14,82.894,83.08,,,,14,False,15,TERMINOU,0.0
+2025,24,Abu Dhabi,Yas Marina,BEA,Haas,Haas,True,11,83.254,83.041,,,,11,False,12,TERMINOU,0.0
+2025,24,Abu Dhabi,Yas Marina,BOR,Kick Sauber,Kick Sauber,True,7,83.374,82.874,82.904,,,7,False,11,TERMINOU,0.0
+2025,24,Abu Dhabi,Yas Marina,COL,Alpine,Alpine,True,20,83.89,,,,,20,False,20,TERMINOU,0.0
+2025,24,Abu Dhabi,Yas Marina,GAS,Alpine,Alpine,True,19,83.468,,,,,19,False,19,TERMINOU,0.0
+2025,24,Abu Dhabi,Yas Marina,HAD,Racing Bulls,Racing Bulls,True,9,83.373,82.997,83.072,,,9,False,17,TERMINOU,0.0
+2025,24,Abu Dhabi,Yas Marina,HAM,Ferrari,Ferrari,True,16,83.394,,,,,16,False,8,TERMINOU,4.0
+2025,24,Abu Dhabi,Yas Marina,HUL,Kick Sauber,Kick Sauber,True,18,83.45,,,,,18,False,9,TERMINOU,2.0
+2025,24,Abu Dhabi,Yas Marina,LAW,Racing Bulls,Racing Bulls,True,13,83.265,83.077,,,,13,False,18,TERMINOU,0.0
+2025,24,Abu Dhabi,Yas Marina,LEC,Ferrari,Ferrari,True,5,83.163,82.948,82.73,,,5,False,4,TERMINOU,12.0
+2025,24,Abu Dhabi,Yas Marina,NOR,McLaren,McLaren,True,2,83.178,82.804,82.408,,,2,False,3,TERMINOU,15.0
+2025,24,Abu Dhabi,Yas Marina,OCO,Haas,Haas,True,8,83.334,83.023,82.913,,,8,False,7,TERMINOU,6.0
+2025,24,Abu Dhabi,Yas Marina,PIA,McLaren,McLaren,True,3,82.605,83.021,82.437,,,3,False,2,TERMINOU,18.0
+2025,24,Abu Dhabi,Yas Marina,RUS,Mercedes,Mercedes,True,4,83.247,82.73,82.645,,,4,False,5,TERMINOU,10.0
+2025,24,Abu Dhabi,Yas Marina,SAI,Williams,Williams,True,12,83.187,83.042,,,,12,False,13,TERMINOU,0.0
+2025,24,Abu Dhabi,Yas Marina,STR,Aston Martin,Aston Martin,True,15,83.316,83.097,,,,15,False,10,TERMINOU,1.0
+2025,24,Abu Dhabi,Yas Marina,TSU,Red Bull,Red Bull,True,10,83.386,83.034,,,,10,False,14,TERMINOU,0.0
+2025,24,Abu Dhabi,Yas Marina,VER,Red Bull,Red Bull,True,1,82.877,82.752,82.207,,,1,False,1,TERMINOU,25.0
