@@ -8,7 +8,7 @@ Este documento mostra de onde vêm os dados, como eles são tratados e o que sig
 
 ~~~text
 data/
-├── formula1-datasets/   Season2019 a Season2025, nomes da fonte
+├── formula1-datasets/   Season2019 a Season2025, nomes da fonte, e a licença dela
 ├── openf1/              Dados da API, de 2023 a 2025, um arquivo por tipo e ano
 ├── reference/           Informações reunidas pelo projeto: horários, classificação oficial e 108 correções
 ├── processed/           Tabela única por piloto e GP, a única lida pelos modelos
@@ -36,7 +36,7 @@ As fontes de pequeno volume ficam versionadas para permitir a reprodução quand
 | FIA | Grid final, documentos e regulamentos oficiais |
 | Fórmula 1 | Horários das sessões, classificações, grids e notas oficiais |
 
-Em 29/12/2026, os 34 arquivos de 2019 a 2024 foram comparados com os da Formula1 Datasets: o conteúdo é igual, e só muda o fim de linha. No mesmo dia, os oito arquivos de 2025 foram trocados pelos da fonte, na versão de 19/12/2026 (commit `6800e53`), e [conferidos com a FIA](#conferência-de-2025). A fonte declara licença GPL-3.0; a data da extração original não foi registrada. O catálogo anterior também mencionava [Kaggle](https://www.kaggle.com/datasets/rohanrao/formula-1-world-championship-1950-2020), que nenhum arquivo atual usa. Os hashes de `entradas.json` identificam a cópia efetivamente lida em cada execução.
+Em 29/12/2026, os 34 arquivos de 2019 a 2024 foram comparados com os da Formula1 Datasets: o conteúdo é igual, e só muda o fim de linha. No mesmo dia, os oito arquivos de 2025 foram trocados pelos da fonte, na versão de 19/12/2026 (commit `6800e53`), e [conferidos com a FIA](#conferência-de-2025). A fonte usa a licença GPL-3.0, e uma cópia fica junto dos arquivos, em [`LICENSE.md`](../data/formula1-datasets/LICENSE.md). A data da extração original não foi registrada. O catálogo anterior também mencionava [Kaggle](https://www.kaggle.com/datasets/rohanrao/formula-1-world-championship-1950-2020), que nenhum arquivo atual usa. Os hashes de `entradas.json` identificam a cópia efetivamente lida em cada execução.
 
 Em caso de divergência, conservar o valor original, registrar a decisão e sua evidência, indicar a diferença entre horário do evento, publicação e consulta, e distinguir o que já era conhecido no corte. Consulta posterior não prova disponibilidade prévia. A cobertura da OpenF1 usada no P3 deve ser medida após conciliação dos eventos e não pressuposta. Preservar sessões distintas: o arquivo histórico `sprintQualifyingResults.csv`, por exemplo, tem semântica diferente conforme o ano (resultado da Sprint em 2021, classificação para a Sprint em 2024); o tratamento não deve presumir que o nome define a mesma sessão em toda temporada.
 
