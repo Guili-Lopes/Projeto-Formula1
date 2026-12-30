@@ -246,7 +246,10 @@ def montar_base(
     """Monta a tabela por piloto e GP com os casos aplicados e fonte registrada."""
     resultados = carregar_resultados() if resultados is None else resultados
     casos = carregar_casos() if casos is None else casos
-    corridas = (carregar_corridas() if corridas is None else corridas).copy()
+    corridas = carregar_corridas() if corridas is None else corridas
+    # As tabelas de referência cobrem mais anos do que os carregados, como 2025.
+    anos = resultados["ano"].unique()
+    casos, corridas = casos[casos["ano"].isin(anos)], corridas[corridas["ano"].isin(anos)].copy()
 
     cortes = [corte.instante(c) for _, c in corridas.iterrows()]
     corridas["corte_antes_utc"] = pd.to_datetime(corridas["classificacao_utc"], utc=True)

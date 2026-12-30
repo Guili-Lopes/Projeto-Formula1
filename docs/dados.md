@@ -10,7 +10,7 @@ Este documento descreve a organização acordada para os dados e as convenções
 data/
 ├── formula1-datasets/   Season2019 a Season2025, nomes da fonte
 ├── openf1/              Dados da API, de 2023 a 2025, um arquivo por tipo e ano
-├── reference/           Informações produzidas pelo projeto: horários e 165 correções
+├── reference/           Informações produzidas pelo projeto: horários e 188 correções
 ├── processed/           Tabela canônica tratada, única camada lida pelos novos modelos
 └── manifest.json        Origem, data e impressão digital de cada arquivo baixado
 ~~~
@@ -32,12 +32,12 @@ As fontes de pequeno volume ficam versionadas para permitir a reprodução quand
 | Fonte | Conteúdo e utilização |
 | --- | --- |
 | [Formula1 Datasets](https://github.com/toUpperCase78/formula1-datasets) | Histórico de resultados e outros registros por temporada, primeira fonte usada pelo projeto |
-| [OpenF1](https://openf1.org/) | Informações obtidas por API sobre eventos e sessões, de 2023 em diante. Coleta refeita em 29/12/2026, de 2023 a 2025; conciliação com os CSVs pendente. O site permite uso pessoal, de estudo e de pesquisa, sem fim comercial |
+| [OpenF1](https://openf1.org/) | Informações obtidas por API sobre eventos e sessões, de 2023 em diante. Coleta refeita em 29/12/2026, de 2023 a 2025, e comparada com os CSVs. O site permite uso pessoal, de estudo e de pesquisa, sem fim comercial |
 | FIA | Grid final, documentos e regulamentos oficiais |
 | Fórmula 1 | Classificações, grids e notas oficiais |
 | Jolpica | Usada só na conferência inicial do calendário e do grid; sai no tratamento dos dados |
 
-Em 29/12/2026, os 34 arquivos de 2019 a 2024 foram comparados com os da Formula1 Datasets: o conteúdo é igual, e só muda o fim de linha. No mesmo dia, os oito arquivos de 2025 foram trocados pelos da fonte, na versão de 19/12/2026 (commit `6800e53`); o grid, a Sprint e a classificação desse ano ainda serão conferidos. A fonte declara licença GPL-3.0; a data da extração original não foi registrada. O catálogo anterior também mencionava [Kaggle](https://www.kaggle.com/datasets/rohanrao/formula-1-world-championship-1950-2020), que nenhum arquivo atual usa. Os hashes de `entradas.json` identificam a cópia efetivamente lida em cada execução.
+Em 29/12/2026, os 34 arquivos de 2019 a 2024 foram comparados com os da Formula1 Datasets: o conteúdo é igual, e só muda o fim de linha. No mesmo dia, os oito arquivos de 2025 foram trocados pelos da fonte, na versão de 19/12/2026 (commit `6800e53`), e [conferidos com a FIA](#conferência-de-2025). A fonte declara licença GPL-3.0; a data da extração original não foi registrada. O catálogo anterior também mencionava [Kaggle](https://www.kaggle.com/datasets/rohanrao/formula-1-world-championship-1950-2020), que nenhum arquivo atual usa. Os hashes de `entradas.json` identificam a cópia efetivamente lida em cada execução.
 
 Em caso de divergência, conservar o valor original, registrar a decisão e sua evidência, indicar a diferença entre horário do evento, publicação e consulta, e distinguir o que já era conhecido no corte. Consulta posterior não prova disponibilidade prévia. A cobertura da OpenF1 usada no P3 deve ser medida após conciliação dos eventos e não pressuposta. Preservar sessões distintas: o arquivo histórico `sprintQualifyingResults.csv`, por exemplo, tem semântica diferente conforme o ano (resultado da Sprint em 2021, classificação para a Sprint em 2024); o tratamento não deve presumir que o nome define a mesma sessão em toda temporada.
 
@@ -67,6 +67,24 @@ python -m src.f1_prediction.data.openf1 2023 2024 2025
 
 O comando para com erro, sem gravar o ano, se vier sessão sem resultado, piloto repetido ou linha de outra temporada. O download de 2026 é recusado enquanto o ano não estiver no [registro de acesso](registro_acesso_reservados.md).
 
+### Conferência de 2025
+
+Em 29/12/2026, as duas fontes foram comparadas linha a linha, e as diferenças foram levadas aos documentos da FIA. Nenhuma previsão ou métrica de 2025 foi calculada.
+
+| Dado | Formula1 Datasets | OpenF1 | O que vale |
+| --- | --- | --- | --- |
+| Grid da corrida | 1 erro em 479 linhas: Hülkenberg no Brasil, com o grid e as voltas trocados | 17 erros, em seis corridas com largada dos boxes | Formula1 Datasets, com as correções |
+| Resultado da corrida | Só voltas: Hülkenberg no Brasil e Sainz em Singapura | Hadjar na Austrália como DNS; a FIA registra DNF | Formula1 Datasets |
+| Resultado da Sprint | Sem erro | 4 erros em São Paulo, sem a punição de Lawson | Formula1 Datasets |
+| Grid da Sprint | Bélgica inteira errada | Sem erro, mas falta São Paulo | Conferir antes de usar |
+| Tempos de classificação | 19 erros de digitação, 5 deles na da Sprint | Sem erro nos 18 que a FIA permite conferir | OpenF1 |
+
+- **O grid da Sprint da Bélgica na Formula1 Datasets traz a ordem de chegada da corrida de domingo.** A Sprint é no sábado: usar essa coluna levaria o resultado para dentro da previsão.
+- Os erros continuam nos arquivos originais. Em `corrections.csv` entram só os que mudam o grid: Hülkenberg e as 22 largadas dos boxes do grid final da FIA.
+- Lawson também largou dos boxes na Austrália, mas o aviso da FIA saiu às 14:02, dois minutos depois do grid final. Pela regra do corte, ele conta em 18º.
+- Em 2025, o grid final saiu cerca de uma hora antes da largada. De 2022 a 2024, saía cerca de duas horas antes.
+- O documento da FIA com o resultado da Áustria não tem texto legível. Nessa corrida, vale a concordância entre as duas fontes.
+
 ### Arquivos lidos hoje
 
 Os caminhos abaixo são os que o código lê hoje. Não indicam que todas as temporadas existentes nesses diretórios foram autorizadas.
@@ -74,9 +92,11 @@ Os caminhos abaixo são os que o código lê hoje. Não indicam que todas as tem
 | Arquivo de origem | Granularidade | Função |
 | --- | --- | --- |
 | `data/formula1-datasets/SeasonAAAA/*raceResults.csv` | Piloto por corrida | Seis arquivos lidos entre 2019–2024; preservar colocações e capitalização |
-| `data/reference/race_times.csv` | Ano e rodada | Horários UTC, indicadores de reconstrução, links e datas de consulta |
-| `data/reference/corrections.csv` | Ocorrência | Valor original, verificação, tratamento, fonte e momento da decisão |
+| `data/reference/race_times.csv` | Ano e rodada, com 2025 | Horários UTC, indicadores de reconstrução, links e datas de consulta |
+| `data/reference/corrections.csv` | Ocorrência, com 2025 | Valor original, verificação, tratamento, fonte e momento da decisão |
 | `tests/fixtures/expected_values_by_race.csv` | GP | Referências independentes de conferência, lidas só pelos testes; nunca usar como preditor |
+
+As linhas de 2025 das tabelas de referência ficam de fora enquanto o ano estiver bloqueado.
 
 ## 3. Chaves e convenções
 
@@ -174,7 +194,7 @@ Na rodada 21 de 2024, ALB e STR estavam entre os candidatos antes da classifica�
 ## 6. Qualidade, disponibilidade e limites
 
 - Os horários de classificação de 2019–2021 que tinham somente a data foram reconstruídos no início do dia. A reconstrução deve continuar marcada, sem precisão artificial. O grid final da Grã-Bretanha de 2021 foi reconstruído como uma hora antes da volta de apresentação. A avaliação histórica registra a sensibilidade a essa limitação.
-- Os 165 casos tratados são ocorrências, não 165 pilotos distintos.
+- Os 188 casos tratados, 165 de 2019 a 2024 e 23 de 2025, são ocorrências, não pilotos distintos.
 - Os rótulos DNF, DNS e DSQ devem ser auditados antes de criar modelos individuais de risco. Um DNF classificado não deve virar S.
 - Preservar as chaves de evento, sessão e participante ao consolidar OpenF1 e manter diferenciação entre corrida, Sprint, treinos e classificações. Não usar medições, clima observado ou incidentes posteriores ao corte.
 - Verificar duplicatas, tipos, nulidade, fusos, junções, cobertura, normalização de probabilidades, disponibilidade temporal e conciliação de casos. Registrar as exclusões.

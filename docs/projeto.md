@@ -63,7 +63,7 @@ A fundamentação bibliográfica está catalogada em [artigos/](../artigos/). Os
 | Fonte | Papel no projeto |
 | --- | --- |
 | [Formula1 Datasets](https://github.com/toUpperCase78/formula1-datasets) | Primeiro conjunto histórico utilizado e base de referência |
-| [OpenF1](https://openf1.org/) | Fonte de dados para atualizar e enriquecer o projeto, de 2023 em diante; coleta refeita em 29/12/2026 e conciliação prevista |
+| [OpenF1](https://openf1.org/) | Fonte de dados para atualizar e enriquecer o projeto, de 2023 em diante; coleta refeita em 29/12/2026 e comparada com os CSVs |
 | [FIA](https://www.fia.com/) e [Fórmula 1](https://www.formula1.com/) | Evidências oficiais para classificação, grid, regulamentos e correções |
 | Jolpica | Usada só na conferência inicial do calendário e do grid; sai no tratamento dos dados |
 
